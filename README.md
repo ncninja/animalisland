@@ -1,4 +1,4 @@
-# Animal Islands
+# Enzuo Animal Islands
 
 A cartoon music game in one web page. It works offline once loaded and can be installed on Android as an app.
 
