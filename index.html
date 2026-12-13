@@ -2797,7 +2797,7 @@ function mcStart(){
     for(let i=0;i<(MC_X/MC_CH)*(MC_Z/MC_CH);i++)mc.chunks.push({op:{},tr:{}});for(let cz=0;cz<MC_Z/MC_CH;cz++)for(let cx=0;cx<MC_X/MC_CH;cx++)mcMeshChunk(cx,cz);
     mc.P=mcProg(gl,MCVS,MCFS);mc.S=mcProg(gl,MCSVS,MCSFS);
     const mk=arr=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.STATIC_DRAW);return {b,n:arr.length/6}};
-    mc.trac=mk(mcTractor());{const o=[];mcBox(o,-220,MC_SEA+.6,-220,MC_X+220,MC_SEA+.78,MC_Z+220,'#3f9df5');mc.sea=mk(o)}mc.hh=mk(mcHands(1.5,.2,0,'#2b1d0e'));mc.mh=mk(mcHands(2.2,.13,.12,'#c1272d'));mc.pend=mk(mcPend());mc.mouse={t:-1,tex:mcTex('creepy:4')};mc.cloud=mk(mcClouds());mc.quad=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,mc.quad);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-.5,0,.5,0,.5,1,-.5,0,.5,1,-.5,1]),gl.STATIC_DRAW);
+    mc.trac=mk(mcTractor());{const o=[];mcBox(o,-220,MC_SEA+.6,-220,MC_X+220,MC_SEA+.78,MC_Z+220,'#3f9df5');mc.sea=mk(o)}mc.hh=mk(mcHands(1.5,.2,0,'#2b1d0e'));mc.mh=mk(mcHands(2.2,.13,.12,'#c1272d'));mc.pend=mk(mcPend());mc.climb=[];mc.cloud=mk(mcClouds());mc.quad=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,mc.quad);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-.5,0,.5,0,.5,1,-.5,0,.5,1,-.5,1]),gl.STATIC_DRAW);
     mc.fly=false;mc.lineup=false;mc.line=[];mc.trail=[];mc.run=null;mc.xp=+(localStorage.getItem('ai-mc-xp')||0)||0;mc.an=mcAnimals();try{for(const q of JSON.parse(localStorage.getItem('ai-mc-ani-v1')||'[]'))if(byKey(q.k))mc.an.push(mcMakeAnimal(q.k,q.x,q.z,true))}catch(e){}mc.tr={i:0,t:0,x:10,z:54,a:0,hop:0};mc.trail=[];mcTeleport('farm',true)}
   mc.on=true;mc.keys={};mc.joy={x:0,y:0};mcLvlUI();mcLineUI();$('mcDown').hidden=!mc.fly;$('mcFly').setAttribute('aria-pressed',!!mc.fly);mc.last=performance.now();mcHotbar();$('mcZones').innerHTML=Object.entries(MCZ).map(([k,Z])=>`<button class="mcz" data-z="${k}" aria-label="${Z.n}">${Z.e}</button>`).join('')+`<button class="mcz" data-z="night" aria-label="Day or night">${mc.night?'☀️':'🌙'}</button>`;
   requestAnimationFrame(mcFrame);mcToast('Walk with the circle · drag to look · tap to build!');sayKid('Welcome to the 3D world! Walk around and build!');
@@ -2854,8 +2854,11 @@ function mcFrame(now){
   gl.uniform1f(G.U.lit,mc.night?.35:1);draw(mc.cloud,M4.tr(((now/1000*.6)%140)-20,0,0),1);gl.uniform1f(G.U.lit,lit);
   const S=mc.S;gl.useProgram(S.p);gl.uniformMatrix4fv(S.U.vp,false,vp);gl.uniform3fv(S.U.eye,eye);gl.uniform3fv(S.U.rgt,mc.r);gl.uniform3fv(S.U.fogc,sky);gl.uniform1f(S.U.fn,fogN);gl.uniform1f(S.U.ff,fogF);gl.uniform1f(S.U.lit,lit);
   gl.bindBuffer(gl.ARRAY_BUFFER,mc.quad);gl.enableVertexAttribArray(S.A.q);gl.vertexAttribPointer(S.A.q,2,gl.FLOAT,false,8,0);gl.activeTexture(gl.TEXTURE0);gl.uniform1i(S.U.tx,0);
-  {const Mo=mc.mouse;if(Mo.t>=0){Mo.t+=dt;const H=13,t=Mo.t,h=t<2.2?t/2.2*H:t<3.4?H:Math.max(0,H-(t-3.4)/1.4*H);if(t>2.2&&!Mo.bong){Mo.bong=1;mcBong(1);sayKid('The clock struck one!')}if(t>3.4&&!Mo.down){Mo.down=1;sayKid('The mouse ran down!')}if(t>4.8){Mo.t=-1}
-   else{gl.bindTexture(gl.TEXTURE_2D,Mo.tex);gl.uniform3fv(S.U.ctr,[MC_CLK.x+.5,MC_CLK.g+1+h,MC_CLK.z+3.4]);gl.uniform2fv(S.U.sz,[1.1,1.1]);gl.uniform1f(S.U.flip,0);gl.drawArrays(gl.TRIANGLES,0,6)}}}
+  for(const Mo of mc.climb){Mo.t+=dt;const H=12.5,t=Mo.t,h=t<2.4?t/2.4*H:t<3.6?H+Math.abs(Math.sin(t*9))*.3:Math.max(0,H-(t-3.6)/1.3*H);
+    if(t>2.4&&!Mo.bong){Mo.bong=1;mcBong(1);kidCall(byKey(Mo.k).a,.5);if(Mo===mc.climb[mc.climb.length-1])sayKid('The clock struck one!')}
+    if(t>3.6&&!Mo.down){Mo.down=1;if(Mo===mc.climb[mc.climb.length-1])sayKid(`The ${Mo.n.toLowerCase()} ran down!`)}
+    gl.bindTexture(gl.TEXTURE_2D,Mo.tex);gl.uniform3fv(S.U.ctr,[MC_CLK.x+.5+Mo.dx,MC_CLK.g+1+h,MC_CLK.z+3.4+Mo.dz]);gl.uniform2fv(S.U.sz,[Mo.sz,Mo.sz]);gl.uniform1f(S.U.flip,t>3.6?1:0);gl.drawArrays(gl.TRIANGLES,0,6)}
+  mc.climb=mc.climb.filter(Mo=>Mo.t<5.2);
   for(const a of mc.an){if(Math.hypot(a.x-eye[0],a.z-eye[2])>fogF)continue;gl.bindTexture(gl.TEXTURE_2D,a.tex);gl.uniform3fv(S.U.ctr,[a.x,a.y,a.z]);gl.uniform2fv(S.U.sz,[a.sz,a.sz]);gl.uniform1f(S.U.flip,a.flip);gl.drawArrays(gl.TRIANGLES,0,6)}
   gl.useProgram(G.p);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);for(const C of mc.chunks)draw(C.tr,M4.I,.62);gl.depthMask(true);
   if(mc.zoneHold>0)mc.zoneHold-=dt;const zk=mcZoneAt(P.x,P.z);if(zk!==mc.zone&&!(mc.zoneHold>0)){mc.zone=zk;$('mcWhere').textContent=zk?MCZ[zk].e+' '+MCZ[zk].n:'🌍 Open world'}
@@ -2869,10 +2872,11 @@ function mcTap(sx,sy){if(mc.run)return;const d=mcRay(sx,sy),e=mc.eye;
   /* voxel walk */
   let x=Math.floor(e[0]),y=Math.floor(e[1]),z=Math.floor(e[2]),px=x,py=y,pz=z;const st=[Math.sign(d[0]),Math.sign(d[1]),Math.sign(d[2])],td=d.map(v=>Math.abs(1/v));
   let tm=[(st[0]>0?x+1-e[0]:e[0]-x)*td[0],(st[1]>0?y+1-e[1]:e[1]-y)*td[1],(st[2]>0?z+1-e[2]:e[2]-z)*td[2]],t=0,hit=null;
-  while(t<9){px=x;py=y;pz=z;if(tm[0]<tm[1]&&tm[0]<tm[2]){x+=st[0];t=tm[0];tm[0]+=td[0]}else if(tm[1]<tm[2]){y+=st[1];t=tm[1];tm[1]+=td[1]}else{z+=st[2];t=tm[2];tm[2]+=td[2]}if(mcSolid(mcGet(x,y,z))){hit=[x,y,z,px,py,pz,t];break}}
+  while(t<40){px=x;py=y;pz=z;if(tm[0]<tm[1]&&tm[0]<tm[2]){x+=st[0];t=tm[0];tm[0]+=td[0]}else if(tm[1]<tm[2]){y+=st[1];t=tm[1];tm[1]+=td[1]}else{z+=st[2];t=tm[2];tm[2]+=td[2]}if(mcSolid(mcGet(x,y,z))){hit=[x,y,z,px,py,pz,t];break}}
   if(best&&(!hit||bt<hit[6]+.5)){if(best===T){T.hop=1;mcHonk();mcToast('🚜 Beep beep!');sayKid('Beep beep! Tractor!')}else if(mc.lineup&&!best.line){best.hop=1;mc.line.push(best);best.line=mc.line.length;kidCall(byKey(best.k).a,.55);mcToast(`${best.n} joined the line! (${best.line})`);sayKid(best.n+', follow me!');mcXP(3);mcLineUI()}else{best.hop=1;kidCall(byKey(best.k).a,.55);mcToast(best.n+'!');sayKid(best.n+'!');mcXP(1)}return}
   if(!hit)return;const [hx,hy,hz,qx,qy,qz]=hit;
   if(mc.clockSet&&mc.clockSet.has(mcI(hx,hy,hz))){mcClockTap();mcXP(2);return}
+  if(hit[6]>10)return;
   if(typeof mc.sel==='string'){const a=mcMakeAnimal(mc.sel,qx+.5,qz+.5,true);mc.an.push(a);const pl=mc.an.filter(b=>b.placed);if(pl.length>40)mc.an.splice(mc.an.indexOf(pl[0]),1);
     kidCall(byKey(a.k).a,.55);mcToast(a.n+'!');mcXP(2);try{localStorage.setItem('ai-mc-ani-v1',JSON.stringify(mc.an.filter(b=>b.placed).map(b=>({k:b.k,x:+b.x.toFixed(1),z:+b.z.toFixed(1)}))))}catch(e){}return}
   if(mc.sel===0){if(hy<=0)return;mcEdit(hx,hy,hz,0);bwSnd('break');mcXP(1)}
@@ -2881,7 +2885,9 @@ function mcEdit(x,y,z,t){mcSet(x,y,z,t);const i=mcI(x,y,z);mc.edits.set(i,t);con
   for(const [a,b] of [[cx,cz],[Math.floor((x+1)/MC_CH),cz],[Math.floor((x-1)/MC_CH),cz],[cx,Math.floor((z+1)/MC_CH)],[cx,Math.floor((z-1)/MC_CH)]]){if(a<0||b<0||a>=MC_X/MC_CH||b>=MC_Z/MC_CH||done.has(a+','+b))continue;done.add(a+','+b);mcMeshChunk(a,b)}
   clearTimeout(mcEdit.t);mcEdit.t=setTimeout(()=>{try{localStorage.setItem('ai-mc-v1',JSON.stringify([...mc.edits].slice(-6000)))}catch(e){}},800)}
 function mcBong(n){if(!kidSound||!audio())return;ac.resume();for(let i=0;i<n;i++){const t=ac.currentTime+.02+i*1.1;one({w:'sine',f:[196]},t,1.8,.3*kidSound,1);one({w:'sine',f:[392]},t,1.1,.12*kidSound,1);one({w:'triangle',f:[587]},t,.6,.05*kidSound,1)}}
-function mcClockTap(){if(mc.mouse.t>=0)return;mc.mouse={t:0,tex:mc.mouse.tex};mcToast('🕰️ Hickory dickory dock!');sayKid('Hickory dickory dock! The mouse ran up the clock!');tickTock()}
+function mcClockTap(){if(mc.climb.length>=8)return;const x=pick(ALL),n=x.a.n,big=MCBIG.test(n)||n==='Longneck'||n==='T. rex';mc.tex=mc.tex||{};const tex=mc.tex[x.key]||(mc.tex[x.key]=mcTex(x.key));
+  mc.climb.push({k:x.key,n,t:0,tex,sz:big?1.7:MCSMALL.test(n)?.9:1.2,dx:(Math.random()*2-1)*1.6,dz:mc.climb.length*.05});
+  mcToast(`🕰️ Hickory dickory dock! ${n}!`);sayKid(`Hickory dickory dock! The ${n.toLowerCase()} ran up the clock!`);tickTock()}
 function tickTock(){if(!kidSound||!audio())return;ac.resume();for(let i=0;i<4;i++)one({n:1,d:.03,fl:['bandpass',i%2?2400:1800,6]},ac.currentTime+.02+i*.5,.03,.25*kidSound,1)}
 function mcGroundFor(a,now){const x=Math.floor(a.x),z=Math.floor(a.z),wt=mcGet(x,MC_SEA,z)===5&&mcTopY(a.x,a.z)<=MC_SEA+1;return (wt?MC_SEA+.55:mcTopY(a.x,a.z))+(a.mode==='fly'?2.2+Math.sin(now/500+a.z)*.4:0)}
 function mcTrailAt(dist){const T=mc.trail;let acc=0;for(let i=T.length-1;i>0;i--){const d=Math.hypot(T[i][0]-T[i-1][0],T[i][2]-T[i-1][2]);if(acc+d>=dist){const k=(dist-acc)/d;return [T[i][0]+(T[i-1][0]-T[i][0])*k,T[i][1],T[i][2]+(T[i-1][2]-T[i][2])*k]}acc+=d}return T[0]||[mc.p.x,mc.p.y,mc.p.z]}

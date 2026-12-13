@@ -5,3 +5,4 @@
 - 2026-12-13: 3D World tab: open-world block game (farm with barn and tractor, mountains, ocean, forest, dino valley, spooky woods) with walking animals; joystick, drag to look, tap to build or break.
 - 2026-12-13: 3D World: big Hickory Dickory grandfather clock in the middle (real-time hands, pendulum, mouse runs up when tapped), safari area, more animals, and a 🐾 picker to place any of the 102 animals.
 - 2026-12-13: 3D World: fly mode, line-up animals that follow you, Big Run race round a track with a chase camera, levels and stars, sea to the horizon.
+- 2026-12-13: 3D World clock: every tap sends a random animal up and down the clock; several can climb at once.
