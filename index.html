@@ -444,6 +444,18 @@ h1{font:700 clamp(34px,5.4vw,54px)/1.05 Fredoka,system-ui,sans-serif;letter-spac
 #spStage:has(.keys:not([hidden])) #spName{top:104px}
 .keys button{min-width:34px;min-height:32px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){#hScene *{animation:none!important}.sway,.cloudA,.cloudB,.flyA,.flyB,.flap,.ember,.waves,.mwaves,.bob,.ani .body,.zzz{animation:none!important}.playing .ani.on .body,.ani.hit .body,.note,.view.enter{animation:none}.wisle .lift{transition:none}}
+
+/* slim tune writer: one thin strip under the island */
+.comp{grid-template-columns:minmax(0,1fr);padding:8px 10px;gap:6px;border-radius:18px}
+.comp-side{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px}
+.comp-who{font-size:17px;gap:6px;margin-right:4px}
+.comp-who .big{width:34px;height:34px}
+.comp-who small{font-size:11px}
+.comp .row2{display:flex;gap:6px}
+.comp .btn{min-height:34px;font-size:13px;padding:0 10px;border-width:3px;box-shadow:0 3px 0 var(--o)}
+.comp .seg button{min-height:30px;font-size:13px;padding:0 10px}
+.comp-note{font-size:12px;flex-basis:100%}
+.staff,.comp .staff{min-height:0;height:118px;border-width:3px;border-radius:12px}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="sprites"></defs></svg>
@@ -1195,7 +1207,7 @@ function enterIsle(id){
     busy=false;(sp?$('spBack'):$('back')).focus({preventScroll:true});
   });
 }
-function showWorld(){
+function showWorld(){speechTok++;try{speechSynthesis.cancel()}catch(e){}
   if(busy)return;busy=true;const fid=state.view==='special'?state.spId:state.view==='x'?state.xId:state.view==='g'?state.gId:state.view==='h'?state.hId:state.view==='f'?'myfarm':state.isle;gClear();clearTimeout(hwMusicTO);if(master)master.gain.value=.55;try{speechSynthesis.cancel()}catch(e){}
   stop();spStop();closeComp();state.view='world';
   $('isleView').hidden=true;$('spView').hidden=true;$('xView').hidden=true;$('gView').hidden=true;$('hView').hidden=true;$('fView').hidden=true;$('worldView').hidden=false;
@@ -1303,19 +1315,20 @@ const COUNTRIES=[
 ];
 const COUNTRY=Object.fromEntries(COUNTRIES.map(c=>[c.id,c]));
 /* A short welcome in the local language, plus English for the caption and for tablets without that voice */
+/* Friendly spoken welcome per country: [local sentence, English caption, animal index to light up] */
 const INTRO={
- china:['你好！这里是中国。我们这里有熊猫、金丝猴和丹顶鹤。','Hello! This is China. Here we have pandas, golden monkeys and red-crowned cranes.'],
- japan:['こんにちは！ここは日本です。サルとツルとコイがいます。','Hello! This is Japan. We have snow monkeys, cranes and koi fish.'],
- india:['नमस्ते! यह भारत है। यहाँ बाघ, हाथी और मोर रहते हैं।','Hello! This is India. Tigers, elephants and peacocks live here.'],
- egypt:['أهلاً! هذه مصر. عندنا الجمل والتمساح والصقر.','Hello! This is Egypt. We have camels, crocodiles and falcons.'],
- kenya:['Jambo! Hii ni Kenya. Tuna simba, twiga na punda milia.','Hello! This is Kenya. We have lions, giraffes and zebras.'],
- france:["Bonjour ! Ici, c'est la France. Nous avons des coqs, des chevaux et des canards.",'Hello! This is France. We have roosters, horses and ducks.'],
- italy:["Ciao! Questa è l'Italia. Qui vivono lupi, capre e volpi.",'Hello! This is Italy. Wolves, goats and foxes live here.'],
- uk:['Hello! This is the United Kingdom. Here we have foxes, owls and sheep.',''],
- usa:['Hi there! This is the United States. We have bald eagles, bears and raccoons.',''],
- mexico:['¡Hola! Esto es México. Aquí viven ajolotes, jaguares y águilas.','Hello! This is Mexico. Axolotls, jaguars and eagles live here.'],
- brazil:['Olá! Aqui é o Brasil. Temos tucanos, araras e preguiças.','Hello! This is Brazil. We have toucans, macaws and sloths.'],
- australia:["G'day, mate! This is Australia. We have kangaroos, koalas and platypuses.",'']
+ china:[['你好呀，小朋友！','Hi there, little friend!'],['欢迎来到中国。','Welcome to China.'],['你看，那是长城，弯弯曲曲的，像一条长长的龙。','Look, that is the Great Wall. It twists and turns like a long, long dragon.'],['这是大熊猫，它最爱吃竹子，吃饱了就抱着树睡大觉。','This is the panda. It loves bamboo, and after eating it hugs a tree and naps.',0],['这是金丝猴，毛是金黄色的，跳来跳去可调皮了。','This is the golden monkey. Its fur is golden and it loves to jump around.',1],['这是丹顶鹤，头上戴着一顶小红帽，跳起舞来可漂亮了。','This is the red-crowned crane. It wears a little red cap and dances beautifully.',2],['点一点它们，跟它们打个招呼吧！','Tap them and say hello!']],
+ japan:[['こんにちは！','Hello!'],['ようこそ、日本へ。','Welcome to Japan.'],['あの大きな山は富士山。てっぺんに、白い雪のぼうしをかぶっているよ。','That big mountain is Mount Fuji. It wears a white snow hat on top.'],['このおサルさんは、寒い日に温泉にはいるのが大好き。','This monkey loves to sit in a hot spring on cold days.',0],['ツルは、長い足でそっと歩いて、きれいに踊るんだよ。','The crane walks softly on long legs and dances so prettily.',1],['コイは、池の中をゆらゆら泳いでいるよ。','The koi swims slowly around the pond.',2],['タッチして、あいさつしてみてね！','Tap them and say hello!']],
+ india:[['नमस्ते, छोटे दोस्त!','Namaste, little friend!'],['भारत में आपका स्वागत है।','Welcome to India.'],['वो सफ़ेद महल ताज महल है, धूप में चमकता है।','That white palace is the Taj Mahal. It shines in the sun.'],['यह बाघ है। इसकी धारियाँ नारंगी और काली हैं।','This is the tiger. Its stripes are orange and black.',0],['यह हाथी है। अपनी लंबी सूँड से पानी उछालता है।','This is the elephant. It splashes water with its long trunk.',1],['और यह मोर है। खुश होता है तो सुंदर पंख फैलाकर नाचता है।','And this is the peacock. When it is happy it spreads its feathers and dances.',2],['इन्हें छूकर नमस्ते बोलो!','Tap them and say hello!']],
+ egypt:[['أهلاً يا صديقي الصغير!','Hello, little friend!'],['أهلاً بك في مصر.','Welcome to Egypt.'],['شوف الأهرامات! كبيرة جداً، وعمرها آلاف السنين.','Look at the pyramids! They are huge and thousands of years old.'],['هذا هو الجمل. يمشي في الصحراء أياماً كثيرة بدون ماء.','This is the camel. It walks in the desert for days without water.',0],['وهذا التمساح. يحب أن ينام تحت الشمس على شاطئ النيل.','This is the crocodile. It loves to sleep in the sun by the Nile.',1],['وهذا الصقر. يطير عالياً، عالياً في السماء.','And this is the falcon. It flies high, high in the sky.',2],['اضغط عليهم وقل لهم مرحباً!','Tap them and say hello!']],
+ kenya:[['Jambo, rafiki mdogo!','Hello, little friend!'],['Karibu Kenya.','Welcome to Kenya.'],['Kutoka hapa tunaona Mlima Kilimanjaro. Juu kabisa kuna theluji nyeupe.','From here we can see Mount Kilimanjaro. Right on top there is white snow.'],['Huyu ni simba, mfalme wa porini. Ananguruma kwa sauti kubwa!','This is the lion, king of the wild. He roars so loud!',0],['Huyu ni twiga. Shingo yake ni ndefu sana, anakula majani juu ya miti.','This is the giraffe. Its neck is so long it eats leaves from the treetops.',1],['Na huyu ni punda milia, mwenye mistari nyeusi na nyeupe.','And this is the zebra, with black and white stripes.',2],['Waguse useme jambo!','Tap them and say hello!']],
+ france:[['Coucou, mon petit !','Hi there, little one!'],['Bienvenue en France.','Welcome to France.'],["Regarde, c'est la tour Eiffel ! Elle est très, très haute.",'Look, that is the Eiffel Tower! It is very, very tall.'],['Voici le coq. Tous les matins, il chante cocorico !','Here is the rooster. Every morning he sings cock-a-doodle-doo!',0],["Voici le cheval. Il adore galoper dans les grands champs.",'Here is the horse. It loves to gallop in big fields.',1],['Et voici le canard. Il fait coin-coin et nage dans la mare.','And here is the duck. It quacks and swims in the pond.',2],['Touche-les pour leur dire bonjour !','Tap them to say hello!']],
+ italy:[['Ciao, piccolino!','Hi there, little one!'],['Benvenuto in Italia.','Welcome to Italy.'],['Guarda, quello è il Colosseo. È vecchissimo, e tutto tondo.','Look, that is the Colosseum. It is very old and all round.'],['Questo è il lupo. Di notte canta alla luna: auuu!','This is the wolf. At night it sings to the moon: awooo!',0],['Questa è la capra. Si arrampica sulle montagne, su e giù.','This is the goat. It climbs up and down the mountains.',1],['E questa è la volpe, con la sua coda morbida e arancione.','And this is the fox, with its soft orange tail.',2],['Toccali per salutarli!','Tap them to say hello!']],
+ uk:[['Hello there, little one!'],['Welcome to the United Kingdom.'],["Can you hear the big clock? That's Big Ben. Bong, bong!"],['This is the fox. It has a fluffy tail and tiptoes about at night.',,0],['This is the owl. It sleeps all day, and says hoo-hoo when the moon comes out.',,1],['And this is the sheep. Its wool keeps us warm and cosy.',,2],['Give them a tap and say hello!']],
+ usa:[['Hi there, buddy!'],['Welcome to the United States.'],["See the big green lady holding a torch? That's the Statue of Liberty."],['This is the bald eagle. It soars way up high on big, strong wings.',,0],['This is the bear. It loves honey, and it sleeps all winter long.',,1],['And this is the raccoon. It wears a little mask, like a tiny superhero!',,2],['Tap them and say hi!']],
+ mexico:[['¡Hola, amiguito!','Hi, little friend!'],['Bienvenido a México.','Welcome to Mexico.'],['Mira esa pirámide. Se llama Chichén Itzá, y es muy, muy antigua.','Look at that pyramid. It is called Chichén Itzá, and it is very, very old.'],['Este es el ajolote. Siempre está sonriendo, ¿lo ves?','This is the axolotl. It is always smiling, see?',0],['Este es el jaguar. Tiene manchitas y corre rapidísimo por la selva.','This is the jaguar. It has little spots and runs super fast through the jungle.',1],['Y esta es el águila. ¡Vuela muy alto en el cielo!','And this is the eagle. It flies very high in the sky!',2],['¡Tócalos para saludarlos!','Tap them to say hello!']],
+ brazil:[['Oi, amiguinho!','Hi, little friend!'],['Bem-vindo ao Brasil.','Welcome to Brazil.'],['Lá em cima do morro está o Cristo Redentor, de braços abertos.','Up on the hill is Christ the Redeemer, with open arms.'],['Este é o tucano, com um bico grandão e colorido.','This is the toucan, with a big colorful beak.',0],['Esta é a arara. Ela é vermelha, azul e amarela, e adora conversar.','This is the macaw. It is red, blue and yellow, and loves to chat.',1],['E esta é a preguiça. Ela faz tudo bem devagarinho.','And this is the sloth. It does everything very, very slowly.',2],['Toque neles para dizer oi!','Tap them to say hi!']],
+ australia:[["G'day, little mate!"],['Welcome to Australia.'],["See the building by the water? It looks like big white sails. That's the Sydney Opera House."],['This is the kangaroo. It hops, hops, hops, and carries its baby in a pouch.',,0],['This is the koala. It munches gum leaves and naps nearly all day.',,1],['And this is the platypus. It has a duck bill and swims in the river.',,2],['Give them a tap and say hello!']]
 };
 COUNTRIES.forEach(c=>{
   SCENE[c.id]={sky:`<circle cx="860" cy="70" r="40" fill="#fff6c2"/>${P.cloud(120,40,.8)}${P.cloud(560,30,.6)}`,
@@ -1669,12 +1682,26 @@ function clockPose(sq,wob,boomOn,bk,now=0){
 /* ---------- PAGES 2 + 3: country and egg stages ---------- */
 function hasVoice(lang){try{const p=lang.toLowerCase().slice(0,2);return speechSynthesis.getVoices().some(v=>(v.lang||'').toLowerCase().replace('_','-').startsWith(p))}catch(e){return false}}
 try{if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
+const FEMALE=/female|woman|xiaoxiao|xiaoyi|xiaohan|xiaomo|huihui|yaoyao|ting-?ting|mei-?jia|sin-?ji|hiumaan|kyoko|nanami|ayumi|haruka|o-?ren|swara|kalpana|lekha|salma|zariyah|hoda|laila|amina|zuri|rehema|denise|am[eé]lie|julie|hortense|elsa|isabella|alice|federica|sonia|libby|hazel|susan|kate|serena|martha|aria|jenny|michelle|samantha|zira|ava|allison|nicky|dalia|paulina|sabina|m[oó]nica|francisca|luciana|fernanda|maria|natasha|karen|catherine|joana|vit[oó]ria/i;
+const MALE=/\bmale\b|yunxi|yunyang|yunjian|kangkang|keita|ichiro|otoya|madhur|hemant|prabhat|rishi|shakir|naayf|rafiki|daudi|henri|paul\b|thomas|diego|cosimo|ryan|george|daniel|guy\b|davis|jorge|ra[uú]l|antonio|william|james|fred\b|alex\b|aaron|reed|eddy|rocko|grandpa|ralph|albert|bruce|junior|oliver|arthur|gordon|felipe|juan/i;
 function pickVoice(lang){const L=lang.toLowerCase(),p=L.slice(0,2),vs=speechSynthesis.getVoices().map(v=>[v,(v.lang||'').replace('_','-').toLowerCase()]);
-  const score=([v,l])=>(l===L?4:l.startsWith(p)?2:0)+(/google|natural|neural|online/i.test(v.name)?1:0);
+  const score=([v,l])=>(l===L?6:0)+(/natural|neural|online|premium|enhanced/i.test(v.name)?4:/google/i.test(v.name)?3:0)+(FEMALE.test(v.name)?5:0)-(MALE.test(v.name)?8:0);
   const best=vs.filter(x=>x[1].startsWith(p)).sort((a,b)=>score(b)-score(a))[0];return best&&best[0]}
+let speechTok=0;
+function utter(text,lang,rate,pitch){const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=rate;u.pitch=pitch;u.volume=1;const v=pickVoice(lang);if(v)u.voice=v;return u}
+/* Say sentences one by one with a little breath between, like a person talking */
+function speakSeq(lines,lang,onLine,onDone){
+  try{if(!window.speechSynthesis)return;const tok=++speechTok;speechSynthesis.cancel();
+    const run=i=>{if(tok!==speechTok)return;if(i>=lines.length){onDone&&onDone();return}
+      const t=lines[i],u=utter(t,lang,.9,1.04);let next=false;const go=()=>{if(next||tok!==speechTok)return;next=true;setTimeout(()=>run(i+1),i<2?260:420)};
+      u.onend=go;u.onerror=go;onLine&&onLine(i);speechSynthesis.speak(u);
+      setTimeout(go,1800+t.length*(/[\u3000-\u9fff]/.test(t)?260:85))};
+    const start=()=>run(0);if(speechSynthesis.getVoices().length)start();else{let d=false;const once=()=>{if(d)return;d=true;start()};speechSynthesis.addEventListener('voiceschanged',once,{once:true});setTimeout(once,1200)}
+  }catch(e){}
+}
 function speak(text,lang,rate=.9){
-  try{if(!window.speechSynthesis)return false;
-    const go=()=>{const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=rate;u.pitch=1.15;const v=pickVoice(lang);if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)};
+  try{if(!window.speechSynthesis)return false;speechTok++;
+    const go=()=>{const u=utter(text,lang,rate,1.06);speechSynthesis.cancel();speechSynthesis.speak(u)};
     if(speechSynthesis.getVoices().length)go();else{let done=false;const once=()=>{if(done)return;done=true;go()};speechSynthesis.addEventListener('voiceschanged',once,{once:true});setTimeout(once,1200)}
     return true}catch(e){return false}
 }
@@ -1696,11 +1723,12 @@ function renderX(){
 }
 let spotT=[];
 function hello(){
-  const c=COUNTRY[state.xId];if(!c)return;const [loc,en]=INTRO[c.id];
-  sayBubble(c.hello,[c.roman,en].filter(Boolean).join(' · '),loc,9000);
-  speak(loc,c.lang,.88);
+  const c=COUNTRY[state.xId];if(!c)return;const lines=INTRO[c.id],id=c.id;spotT.forEach(clearTimeout);spotT=[];
+  const show=i=>{const [loc,en,a]=lines[i];sayBubble(c.hello,en&&en!==loc?en:'',loc,60000);
+    if(a!==undefined){const b=$('xHerd').children[a];if(b){b.classList.remove('spot');void b.offsetWidth;b.classList.add('spot')}}};
+  show(0);
+  speakSeq(lines.map(l=>l[0]),c.lang,i=>{if(state.xId===id&&state.view==='x')show(i);else speechTok++},()=>{clearTimeout(sayBubble.t);sayBubble.t=setTimeout(()=>$('xSay').hidden=true,2500)});
   try{if(speechSynthesis.getVoices().length&&!hasVoice(c.lang))$('xInfo').textContent=`To hear ${c.name} speak, add its voice: tablet Settings → Text-to-speech → Install voice data.`}catch(e){}
-  spotT.forEach(clearTimeout);spotT=[0,1,2].map(k=>setTimeout(()=>{const b=$('xHerd').children[k];if(!b||state.xId!==c.id)return;b.classList.remove('spot');void b.offsetWidth;b.classList.add('spot')},2200+k*1300));
 }
 function tapCountry(k){
   const c=COUNTRY[state.xId],[ref,loc,rom,en]=c.animals[k],x=byKey(ref);
@@ -2033,7 +2061,7 @@ function openComp(k){
 function closeComp(){ed=null;$('comp').hidden=true}
 function drawStaff(){
   const box=$('staff'),svg=$('staffSvg');if(!ed||!box.clientWidth)return;
-  const isl=cur(),W=box.clientWidth,H=box.clientHeight,L=W<520?16:60,R=14,T=16,B=16;
+  const isl=cur(),W=box.clientWidth,H=box.clientHeight,L=W<520?16:44,R=10,T=6,B=6;
   const half=(H-T-B)/(POS+1),cw=(W-L-R)/16,y=p=>H-B-half*(p+1),x=s=>L+cw*(s+.5);
   let h='';
   for(let s=0;s<16;s++){if(Math.floor(s/4)%2)h+=`<rect x="${L+cw*s}" y="0" width="${cw}" height="${H}" fill="#f3e8cf"/>`}
@@ -2041,7 +2069,7 @@ function drawStaff(){
   [3,5,7,9,11].forEach(p=>h+=`<line x1="${L-6}" x2="${W-R}" y1="${y(p)}" y2="${y(p)}" stroke="${O}" stroke-width="2.5"/>`);
   h+=`<line x1="${W-R}" x2="${W-R}" y1="${y(11)}" y2="${y(3)}" stroke="${O}" stroke-width="5"/>`;
   if(L>40)h+=`<text x="10" y="${y(5)+half*1.4}" font-size="${half*8.6}" fill="${O}" font-family="serif">𝄞</text>`;
-  for(let s=0;s<16;s+=4)h+=`<text x="${x(s)}" y="${T+4}" text-anchor="middle" font-size="12" font-weight="800" fill="#8a7a6a" font-family="Nunito,sans-serif">${s/4+1}</text>`;
+  if(H>180)for(let s=0;s<16;s+=4)h+=`<text x="${x(s)}" y="${T+4}" text-anchor="middle" font-size="12" font-weight="800" fill="#8a7a6a" font-family="Nunito,sans-serif">${s/4+1}</text>`;
   const rx=Math.min(cw*.4,half*1.25),ry=half*.95;
   ed.n.forEach((p,s)=>{if(p==null)return;const cx=x(s),cy=y(p);
     if(p<=1)h+=`<line x1="${cx-rx*1.6}" x2="${cx+rx*1.6}" y1="${y(1)}" y2="${y(1)}" stroke="${O}" stroke-width="2.5"/>`;
