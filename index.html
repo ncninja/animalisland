@@ -419,6 +419,60 @@ h1{font:700 clamp(34px,5.4vw,54px)/1.05 Fredoka,system-ui,sans-serif;letter-spac
 .card b{display:block;font:700 clamp(54px,9vw,96px)/1 Fredoka,sans-serif;color:#e63946}
 .card .ca{width:clamp(110px,18vw,180px);height:auto;aspect-ratio:1;overflow:visible}
 .card span{display:block;font:700 clamp(20px,3vw,30px) Fredoka,sans-serif;color:var(--o)}
+/* Daily Fun: Number Monster + Pattern Train */
+.dmon{position:absolute;inset:19% 3% 3%;display:grid;grid-template-columns:1fr 1.1fr;gap:3%;z-index:1;align-items:center}
+.dmL{position:relative;height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px;justify-items:center;min-height:0}
+.dsay{background:#fff;border:4px solid var(--o);border-radius:22px;padding:6px 18px;font:700 clamp(20px,3vw,34px) Fredoka,sans-serif;color:var(--o);box-shadow:0 5px 0 var(--o);white-space:nowrap}
+.dsay.pop{animation:pop .45s}
+.dmonb{border:0;background:none;padding:0;cursor:pointer;height:100%;min-height:0;aspect-ratio:1;max-width:100%}
+.dmonb svg{width:100%;height:100%;overflow:visible}
+.dmonb .mbody{transform-origin:50% 90%;animation:breathe 2.4s ease-in-out infinite}
+.dmonb.chomp .mouth{animation:chomp .35s ease-in-out}
+@keyframes chomp{50%{transform:scaleY(.15)}}
+.dmonb .mouth{transform-origin:100px 128px;transform-box:view-box}
+.dmonb.yay .mbody{animation:jig .9s ease-in-out 2}
+.dmonb.wig{animation:wig .5s ease-in-out}
+.dmR{display:grid;grid-template-rows:auto auto auto;gap:clamp(6px,1.4vw,14px);justify-items:center;height:100%;min-height:0;align-content:center}
+.dtgt{display:flex;align-items:center;gap:14px;background:#fffaf0;border:4px solid var(--o);border-radius:22px;padding:8px 16px}
+.dtgt b{font:700 clamp(44px,7vw,72px)/1 Fredoka,sans-serif;color:#e63946;min-width:1.1em;text-align:center}
+.dslots{display:grid;grid-template-columns:repeat(5,clamp(24px,3.4vw,38px));gap:6px}
+.dslot{aspect-ratio:1;border-radius:50%;border:3px dashed var(--o);background:#fff;display:grid;place-items:center;font-size:clamp(16px,2.4vw,26px);line-height:1}
+.dslot.on{border-style:solid;background:var(--sun);animation:pop .4s}
+.dfood{display:grid;grid-template-columns:repeat(5,minmax(64px,1fr));gap:10px;width:100%;max-width:560px}
+.dfb{min-height:66px;aspect-ratio:1;border:4px solid var(--o);border-radius:20px;background:#fff;font-size:clamp(34px,4.6vw,50px);cursor:pointer;box-shadow:0 5px 0 var(--o);padding:0}
+.dfb:active{transform:translateY(4px);box-shadow:0 1px 0 var(--o)}
+.dfb.gone{visibility:hidden}
+.dfly{position:fixed;z-index:20;font-size:48px;pointer-events:none;transform:translate(-50%,-50%)}
+.dlv{display:flex;gap:10px;z-index:3}
+.dtrain{position:absolute;inset:16% 2% 4%;display:grid;grid-template-rows:1fr auto auto;justify-items:center;align-items:end;z-index:1;gap:10px}
+.dtq{font:700 clamp(20px,3vw,32px) Fredoka,sans-serif;color:var(--o);background:#fff;border:4px solid var(--o);border-radius:20px;padding:4px 18px;box-shadow:0 5px 0 var(--o);align-self:center}
+.drail{position:relative;width:100%;display:flex;justify-content:center;align-items:flex-end;gap:.6%;padding-bottom:14px}
+.drail::after{content:'';position:absolute;left:-5%;right:-5%;bottom:0;height:10px;background:repeating-linear-gradient(90deg,#8a5a32 0 22px,transparent 22px 34px),#555;border-top:3px solid var(--o);border-radius:4px}
+.dcars{display:flex;align-items:flex-end;gap:.8%;width:100%;justify-content:center}
+.dcars.go{animation:choo 2.2s ease-in forwards}
+.dcars.come{animation:chooin 1.1s ease-out}
+@keyframes choo{20%{transform:translateX(-2%)}to{transform:translateX(120vw)}}
+@keyframes chooin{from{transform:translateX(-120vw)}to{transform:none}}
+.dcar{position:relative;flex:0 1 12.5%;max-width:150px;aspect-ratio:1/1;border:0;background:none;padding:0;cursor:pointer}
+.dcar .box{position:absolute;left:4%;right:4%;bottom:12%;height:48%;background:var(--c);border:4px solid var(--o);border-radius:14px}
+.dcar .wh{position:absolute;bottom:0;width:24%;aspect-ratio:1;border-radius:50%;background:#444;border:4px solid var(--o)}
+.dcar .wh.a{left:14%}.dcar .wh.b{right:14%}
+.dcar svg{position:absolute;left:12%;bottom:34%;width:76%;height:auto;aspect-ratio:1;overflow:visible}
+.dcar .qm{position:absolute;left:0;right:0;bottom:36%;text-align:center;font:700 clamp(40px,6vw,70px) Fredoka,sans-serif;color:#fff;-webkit-text-stroke:3px var(--o);animation:dpulse 1.4s ease-in-out infinite}
+.dcar.eng{flex-basis:14%}
+.dcar.eng .box{height:60%;background:#e63946}
+.dcar.eng .cab{position:absolute;right:8%;bottom:60%;width:40%;height:28%;background:#4361ee;border:4px solid var(--o);border-radius:8px 8px 0 0}
+.dcar.eng .chim{position:absolute;left:16%;bottom:60%;width:16%;height:26%;background:#333;border:4px solid var(--o);border-radius:4px 4px 0 0}
+.dcar.eng .smk{position:absolute;left:12%;bottom:88%;font-size:clamp(22px,3vw,36px);animation:bub2 1.6s ease-out infinite}
+.dcar.hop svg{animation:hop .5s ease-in-out}
+.dopts{display:flex;gap:4%;width:100%;justify-content:center}
+.dopt{flex:0 1 18%;max-width:150px;min-height:80px;aspect-ratio:1.2;border:4px solid var(--o);border-radius:24px;background:#fff;cursor:pointer;box-shadow:0 6px 0 var(--o);padding:4px}
+.dopt svg{width:100%;height:100%;overflow:visible}
+.dopt.right{background:var(--sun)}
+.dopt.wig{animation:wig .5s ease-in-out}
+@keyframes dpulse{50%{transform:scale(1.12)}}
+@media(max-aspect-ratio:1/1) and (min-width:701px){.dmon{grid-template-columns:1fr 1.25fr}}
+@media(max-width:700px){.dmon{grid-template-columns:1fr;grid-template-rows:1fr auto;inset:14% 3% 4%}.dmL{grid-template-rows:auto minmax(0,1fr)}.dfood{grid-template-columns:repeat(5,minmax(52px,1fr));gap:6px}.dfb{min-height:56px}.dcar{flex-basis:16%}}
 @media(max-width:700px){
 .world{aspect-ratio:3/4}
 .peek{grid-template-columns:repeat(2,minmax(0,1fr));top:20%}
@@ -1008,7 +1062,7 @@ const LAYOUT={
 const WORLD={...LAYOUT.l};
 function useLayout(m){const L=LAYOUT[m],slots=Object.values(L.at);Object.assign(WORLD,L);WORLD.at={...L.at};
   COUNTRIES.forEach((c,i)=>WORLD.at[c.id]=slots[i]);
-  const ep=m==='p'?[[440,560],[1200,560],[440,1580],[1200,1580]]:[[600,480],[1640,480],[600,1210],[1640,1210]];EGGI.forEach((e,i)=>WORLD.at[e.id]=ep[i]);const gp=m==='p'?[[300,420],[820,420],[1340,420],[300,1100],[820,1100],[1340,1100],[820,1780]]:[[330,470],[880,470],[1420,470],[1960,470],[600,1200],[1150,1200],[1700,1200]];GAMES.forEach((g,i)=>WORLD.at[g.id]=gp[i]);PUZZLES.forEach((g,i)=>WORLD.at[g.id]=gp[i]);ZHL.forEach((g,i)=>WORLD.at[g.id]=gp[i]);WHYC.forEach((g,i)=>WORLD.at[g.id]=gp[i]);WORLD.at.castle=m==='p'?[L.w/2,L.h*.28]:[L.w*.28,L.h/2-60];WORLD.at.ship=m==='p'?[L.w/2,L.h*.68]:[L.w*.72,L.h/2-40];WORLD.at.myfarm=[L.w/2,L.h/2-60]}
+  const ep=m==='p'?[[440,560],[1200,560],[440,1580],[1200,1580]]:[[600,480],[1640,480],[600,1210],[1640,1210]];EGGI.forEach((e,i)=>WORLD.at[e.id]=ep[i]);const gp=m==='p'?[[300,420],[820,420],[1340,420],[300,1100],[820,1100],[1340,1100],[820,1780]]:[[330,470],[880,470],[1420,470],[1960,470],[600,1200],[1150,1200],[1700,1200]];GAMES.forEach((g,i)=>WORLD.at[g.id]=gp[i]);PUZZLES.forEach((g,i)=>WORLD.at[g.id]=gp[i]);ZHL.forEach((g,i)=>WORLD.at[g.id]=gp[i]);WHYC.forEach((g,i)=>WORLD.at[g.id]=gp[i]);DAILY.forEach((g,i)=>WORLD.at[g.id]=(DAILY.length<=7?gp:slots)[i]);WORLD.at.castle=m==='p'?[L.w/2,L.h*.28]:[L.w*.28,L.h/2-60];WORLD.at.ship=m==='p'?[L.w/2,L.h*.68]:[L.w*.72,L.h/2-40];WORLD.at.myfarm=[L.w/2,L.h/2-60]}
 /* Special islands: they borrow animals from every other island */
 const SPECIAL={
  stampede:{id:'stampede',name:'Stampede Island',blurb:'Pick a herd and run together',max:Infinity,def:['farm:5','safari:3','safari:1','ice:5','stone:2','farm:0'],
@@ -1067,7 +1121,7 @@ function renderMap(){
     ${n?`<g transform="translate(118 122)"><circle r="24" fill="#ffd23f" stroke="${O}" stroke-width="5"/><text y="9" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="24" fill="${O}">♪${n}</text></g>`:''}
    </g></g>`}).join('')}`;
 }
-function pageTiles(){return state.page===1?COUNTRIES.map(c=>({...c,label:`${c.flag} ${c.name}`})):state.page===2?EGGI.map(e=>({...e,sz:1.3})):state.page===3?GAMES.map(g=>({...g,sz:1})):state.page===4?[{...HWCAST,sz:1.6},{...HWSHIP,sz:1.6}]:state.page===5?[{...FARMTILE,sz:2}]:state.page===6?PUZZLES.map(z=>({...z,sz:1})):state.page===7?ZHL.map(z=>({...z,sz:1})):state.page===8?WHYC.map(z=>({...z,sz:1})):[...ISLANDS,...Object.values(SPECIAL)]}
+function pageTiles(){return state.page===1?COUNTRIES.map(c=>({...c,label:`${c.flag} ${c.name}`})):state.page===2?EGGI.map(e=>({...e,sz:1.3})):state.page===3?GAMES.map(g=>({...g,sz:1})):state.page===4?[{...HWCAST,sz:1.6},{...HWSHIP,sz:1.6}]:state.page===5?[{...FARMTILE,sz:2}]:state.page===6?PUZZLES.map(z=>({...z,sz:1})):state.page===7?ZHL.map(z=>({...z,sz:1})):state.page===8?WHYC.map(z=>({...z,sz:1})):state.page===9?DAILY.map(z=>({...z,sz:1})):[...ISLANDS,...Object.values(SPECIAL)]}
 function renderMini(){
   $('miniSvg').innerHTML=`${[...ISLANDS,...Object.values(SPECIAL)].map(i=>{const [x,y]=WORLD.at[i.id];return `<ellipse cx="${x}" cy="${y+10}" rx="200" ry="95" fill="${i.ground}" stroke="${O}" stroke-width="22"/>`}).join('')}<rect id="miniCam" fill="none" stroke="#ffd23f" stroke-width="30" rx="40"/>`;
 }
@@ -1245,7 +1299,7 @@ function render(){
   $('play').textContent=timer?'■ Stop':'▶ Play song';
   $('count').textContent=`${n} of ${isl.animals.length} singing`;
   $('tempo').textContent=`${isl.bpm} bpm`;
-  $('sub').textContent=state.view==='x'?(COUNTRY[state.xId]?'Meet the animals and hear how people say hello here.':'Crack the eggs to see which dinosaurs hatch.'):state.view==='world'?['Pick an island on the map to visit its animals.','Tour the world: tap a country to visit.','Find the dinosaur eggs: tap an island.','Simple, calm games: tap one to play.','A spooky castle and a pirate ship: tap one to go in.','Your own farm: feed the animals every day and watch them grow.','Animal puzzles: start with 4 pieces, then try 8, 16 or 32.','Teacher Panda says a word in Chinese and English. Then you say it!','Big questions with simple answers, pictures and a quick quiz.'][state.page||0]:state.view==='f'?'Pick a food, then tap a hungry animal. Feed everyone once a day.':state.view==='h'?'Tap everything: windows, pumpkins, the door, the moon and all the friends.':state.view==='g'?'Play at your own pace. There is no wrong answer here.':state.view==='special'?(state.spId==='stampede'?'Choose a herd from every island and let them run.':'Choose who climbs the clock, then listen for the strikes.'):'Tap an animal, write its tune on the staff, then save it to the island song.';
+  $('sub').textContent=state.view==='x'?(COUNTRY[state.xId]?'Meet the animals and hear how people say hello here.':'Crack the eggs to see which dinosaurs hatch.'):state.view==='world'?['Pick an island on the map to visit its animals.','Tour the world: tap a country to visit.','Find the dinosaur eggs: tap an island.','Simple, calm games: tap one to play.','A spooky castle and a pirate ship: tap one to go in.','Your own farm: feed the animals every day and watch them grow.','Animal puzzles: start with 4 pieces, then try 8, 16 or 32.','Teacher Panda says a word in Chinese and English. Then you say it!','Big questions with simple answers, pictures and a quick quiz.','New little games to try. Tap one to play.'][state.page||0]:state.view==='f'?'Pick a food, then tap a hungry animal. Feed everyone once a day.':state.view==='h'?'Tap everything: windows, pumpkins, the door, the moon and all the friends.':state.view==='g'?'Play at your own pace. There is no wrong answer here.':state.view==='special'?(state.spId==='stampede'?'Choose a herd from every island and let them run.':'Choose who climbs the clock, then listen for the strikes.'):'Tap an animal, write its tune on the staff, then save it to the island song.';
 }
 function bounce(k,notes=true){
   const b=$('ani-'+k);if(!b)return;
@@ -1816,14 +1870,14 @@ function enterX(id){
   if(busy)return;busy=true;state.xId=id;
   animVB(cam,isleBox(id),700,()=>{state.view='x';$('worldView').hidden=true;const v=$('xView');v.hidden=false;v.classList.remove('enter');void v.offsetWidth;v.classList.add('enter');renderX();render();busy=false;$('xBack').focus({preventScroll:true})});
 }
-const PAGES=['Animal Islands','World Tour','Dino Eggs','Play Time','Halloween','My Farm','Puzzles','Learn Chinese','Why? Why?'];
+const PAGES=['Animal Islands','World Tour','Dino Eggs','Play Time','Halloween','My Farm','Puzzles','Learn Chinese','Why? Why?','Daily Fun'];
 function goPage(n){
   if(busy)return;state.page=(n+PAGES.length)%PAGES.length;renderMap();setCam(fitAll());
   $('map').classList.remove('flip');void $('map').getBoundingClientRect();$('map').classList.add('flip');
   pagerUI();render();
 }
 function pagerUI(){
-  $('chip').textContent=[`Drag to explore · tap an island to sail there`,`World Tour · tap a country to say hello`,`Dino Eggs · tap an island, then hatch the eggs`,`Play Time · tap a game to play`,`Halloween · tap the castle or the pirate ship`,`My Farm · tap the farm to feed your animals`,`Puzzles · pick an animal puzzle`,`Learn Chinese · 跟熊猫老师说中文`,`Why? Why? · pick a topic to explore`][state.page];
+  $('chip').textContent=[`Drag to explore · tap an island to sail there`,`World Tour · tap a country to say hello`,`Dino Eggs · tap an island, then hatch the eggs`,`Play Time · tap a game to play`,`Halloween · tap the castle or the pirate ship`,`My Farm · tap the farm to feed your animals`,`Puzzles · pick an animal puzzle`,`Learn Chinese · 跟熊猫老师说中文`,`Why? Why? · pick a topic to explore`,`Daily Fun · something new to play`][state.page];
   $('dots').innerHTML=PAGES.map((n,i)=>`<button aria-current="${i===state.page}">${n}</button>`).join('');
 }
 
@@ -1865,6 +1919,7 @@ function renderG(){
   if(PZ[g.id]){startPuzzle();return}
   if(ZH[g.id]){startZh();return}
   if(WHY[g.id]){startWhy();return}
+  if(DF[g.id]){({dMonster:startMonster,dTrain:startTrain})[g.id]();return}
   ({gBubble:startBubbles,gPeek:startPeek,gShadow:startShadow,gPiano:startPiano,gMath:startMath,gABC:startABC,gRoll:startRoll})[g.id]();
 }
 /* Roll the Ball: push an animal ball along a track, level by level */
@@ -2238,6 +2293,83 @@ const WG=['#cdd7ff','#c7f0d8','#ffd1e8','#cfeeff','#ffe0c2','#e3d7ff','#fff0b3']
 WHYC.forEach((c,i)=>{Object.assign(c,{ground:WG[i],edge:'#fffaf0',sky:['#fff2d6','#fffaf0'],pad:WPAL[i],hint:'Tap Tell me! to find out.'});
   MINI[c.id]=`<g font-family="Fredoka,sans-serif" text-anchor="middle"><text x="-55" y="0" font-size="110">${c.e}</text><text x="75" y="-6" font-size="100" font-weight="700" fill="#ffd23f" stroke="${O}" stroke-width="4" paint-order="stroke">?</text></g>`});
 const WHY=Object.fromEntries(WHYC.map(c=>[c.id,c]));Object.assign(GAME,WHY);
+
+/* ---------- PAGE 10: DAILY FUN (a new little game most days) ---------- */
+const DAILY=[
+ {id:'dMonster',name:'Number Monster',ground:'#d9c7ff',edge:'#f3edff',sky:['#cdb8ff','#f5f0ff'],pad:['#9b5de5','#5a2a9a'],hint:'Feed the monster just the right number of snacks.'},
+ {id:'dTrain',name:'Pattern Train',ground:'#ffd6a5',edge:'#fff1e0',sky:['#bfe9ff','#f0fbff'],pad:['#e63946','#8a1c24'],hint:'What comes next? Finish the pattern.'}];
+const DF=Object.fromEntries(DAILY.map(g=>[g.id,g]));Object.assign(GAME,DF);
+MINI.dMonster=`<g transform="translate(-60 -130) scale(.62)">${''}<ellipse cx="100" cy="120" rx="80" ry="74" fill="#9b5de5" stroke="${O}" stroke-width="7"/><circle cx="100" cy="88" r="28" fill="#fff" stroke="${O}" stroke-width="6"/><circle cx="104" cy="92" r="12" fill="${O}"/><ellipse cx="100" cy="146" rx="34" ry="20" fill="#3a1450" stroke="${O}" stroke-width="6"/></g><g font-family="Fredoka,sans-serif" font-weight="700" font-size="64" text-anchor="middle" stroke="${O}" stroke-width="4" paint-order="stroke"><text x="130" y="-14" fill="#ffd23f">3</text></g><text x="-150" y="-10" font-size="50" text-anchor="middle">🍎</text>`;
+MINI.dTrain=`${[-150,-60,30,120].map((x,i)=>`<rect x="${x}" y="-60" width="80" height="50" rx="10" fill="${['#e63946','#ffd23f','#4cc9f0','#ffd23f'][i]}"/><circle cx="${x+18}" cy="-6" r="12" fill="#444"/><circle cx="${x+62}" cy="-6" r="12" fill="#444"/>`).join('')}<text x="160" y="-26" font-family="Fredoka,sans-serif" font-weight="700" font-size="44" text-anchor="middle" fill="#fff" stroke="${O}" stroke-width="4" paint-order="stroke">?</text>`;
+
+/* Number Monster: count snacks one by one into a friendly monster's mouth */
+const MONCOL=['#9b5de5','#57cc99','#f4a261','#4cc9f0','#ff8fab'],MONFOOD=[['🍎','apples'],['🍌','bananas'],['🍪','cookies'],['🍓','strawberries'],['🥕','carrots'],['🧁','cupcakes'],['🍇','grapes'],['🍩','donuts']];
+let dMax=5,dm=null;
+function monSvg(c){return `<svg viewBox="0 0 200 210" aria-hidden="true"><g class="mbody" stroke="${O}" stroke-width="6" stroke-linejoin="round">
+ <path d="M52 48l10-34 22 26M148 48l-10-34-22 26" fill="#ffd23f"/>
+ <path d="M22 124c0-58 34-92 78-92s78 34 78 92-30 76-78 76-78-18-78-76z" fill="${c}"/>
+ <path d="M24 120c-16 4-20 22-12 30M176 120c16 4 20 22 12 30" fill="none" stroke-width="7" stroke-linecap="round"/>
+ <ellipse cx="70" cy="200" rx="20" ry="9" fill="${c}"/><ellipse cx="130" cy="200" rx="20" ry="9" fill="${c}"/>
+ <circle cx="100" cy="82" r="30" fill="#fff"/><circle cx="104" cy="86" r="14" fill="${O}" stroke="none"/><circle cx="109" cy="80" r="5" fill="#fff" stroke="none"/>
+ <circle cx="56" cy="104" r="8" fill="#ff8fab" stroke="none" opacity=".7"/><circle cx="144" cy="104" r="8" fill="#ff8fab" stroke="none" opacity=".7"/>
+ <g class="mouth"><path d="M60 122q40 46 80 0z" fill="#3a1450"/><path d="M78 150q22 14 44 0q-22-12-44 0z" fill="#ff6b8b" stroke="none"/><path d="M74 123l7 12 7-12M112 123l7 12 7-12" fill="#fff" stroke-width="3"/></g>
+</g></svg>`}
+function startMonster(){
+  const n=1+Math.floor(Math.random()*dMax),f=pick(MONFOOD),c=pick(MONCOL);
+  dm={n,got:0,f,done:false};
+  $('gArea').innerHTML=`<div class="dmon"><div class="dmL"><button class="dmonb" data-d="mon" aria-label="The number monster">${monSvg(c)}</button><div class="dlv"><button class="lvl" data-d="mlv" data-m="5" aria-pressed="${dMax===5}">Up to 5</button><button class="lvl" data-d="mlv" data-m="10" aria-pressed="${dMax===10}">Up to 10</button></div></div>
+  <div class="dmR"><div class="dsay" id="dSay">Feed me ${n} ${f[0]}</div><div class="dtgt"><b id="dCnt">0</b><div class="dslots">${Array.from({length:n},()=>`<span class="dslot"></span>`).join('')}</div></div>
+  <div class="dfood">${Array.from({length:10},(_,i)=>`<button class="dfb" data-d="food" aria-label="${f[1]}">${f[0]}</button>`).join('')}</div></div></div>`;
+  gTimers.push(setTimeout(()=>{if(state.gId==='dMonster')talk([{t:`I am hungry! Please feed me ${NUMW[n]} ${n===1?f[1].replace(/ies$/,'y').replace(/s$/,''):f[1]}.`,lang:'en-US'}])},400));
+}
+function monFeed(b){
+  if(!dm||dm.done||b.classList.contains('gone'))return;
+  const m=$('gArea').querySelector('.dmonb'),r=b.getBoundingClientRect(),mr=m.getBoundingClientRect();
+  b.classList.add('gone');dm.got++;const k=dm.got;
+  const fly=document.createElement('span');fly.className='dfly';fly.textContent=dm.f[0];fly.style.left=(r.left+r.width/2)+'px';fly.style.top=(r.top+r.height/2)+'px';document.body.appendChild(fly);
+  const dx=mr.left+mr.width*.5-(r.left+r.width/2),dy=mr.top+mr.height*.66-(r.top+r.height/2);
+  const an=fly.animate([{transform:'translate(-50%,-50%) scale(1)'},{transform:`translate(calc(-50% + ${dx*.5}px),calc(-50% + ${dy*.5-90}px)) scale(1.1)`},{transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(.3)`}],{duration:520,easing:'ease-in'});
+  an.onfinish=()=>{fly.remove();if(!dm||state.gId!=='dMonster')return;m.classList.remove('chomp');void m.offsetWidth;m.classList.add('chomp');softPop();
+    const sl=$('gArea').querySelectorAll('.dslot')[k-1];if(sl){sl.classList.add('on');sl.textContent=dm.f[0]}$('dCnt').textContent=k;
+    if(k<dm.n){try{speechSynthesis.cancel()}catch(e){}sayKid(NUMW[k])}
+    else{dm.done=true;$('gArea').querySelectorAll('.dfb').forEach(x=>x.disabled=true);m.classList.add('yay');
+      const s=$('dSay');s.textContent=`Yum! ${dm.n} ${dm.f[0]} Thank you!`;s.classList.remove('pop');void s.offsetWidth;s.classList.add('pop');
+      celebrate();addStar();talk([{t:NUMW[k]+'!',lang:'en-US',pause:200},{t:`Yum yum! ${NUMW[dm.n]}! Thank you, I am full!`,lang:'en-US'}]);
+      const R=mr,ar=$('gArea').getBoundingClientRect();sparkle(R.left-ar.left+R.width/2,R.top-ar.top+20);
+      gTimers.push(setTimeout(()=>{if(state.gId==='dMonster')startMonster()},5200))}};
+}
+function monTap(m){m.classList.remove('wig');void m.offsetWidth;m.classList.add('wig');softPop();if(dm&&!dm.done){try{speechSynthesis.cancel()}catch(e){}sayKid(pick(['Hee hee! That tickles!',`I want ${NUMW[dm.n]}!`,'Yummy snacks, please!']))}}
+
+/* Pattern Train: finish the animal pattern on the train cars */
+const DPATS=[[0,1,0,1,0],[0,0,1,0,0],[0,1,1,0,1],[0,1,2,0,1],[0,1,0,1,0],[0,1,2,0,1]],ANS={'0,1,0,1,0':1,'0,0,1,0,0':1,'0,1,1,0,1':1,'0,1,2,0,1':2};
+const CARCOL=['#ffd23f','#4cc9f0','#57cc99','#ff8fab','#f4a261'];
+let dt=null,dtRound=0;
+function startTrain(){
+  const p=DPATS[dtRound%DPATS.length],ans=ANS[p.join()],three=[...FRIENDLY].sort(()=>Math.random()-.5).slice(0,3);
+  dt={p,ans,keys:three,done:false};
+  const car=(k,i)=>`<button class="dcar" data-d="car" data-i="${i}" style="--c:${CARCOL[i]}" aria-label="${byKey(three[k]).a.n}"><span class="box"></span>${spr(three[k])}<span class="wh a"></span><span class="wh b"></span></button>`;
+  const opts=[0,1,2].sort(()=>Math.random()-.5);
+  $('gArea').innerHTML=`<div class="dtrain">
+  <div class="drail"><div class="dcars come" id="dCars">${p.map(car).join('')}<button class="dcar" data-d="slot" style="--c:${CARCOL[4]}" aria-label="Empty car"><span class="box"></span><span class="qm">?</span><span class="wh a"></span><span class="wh b"></span></button><button class="dcar eng" data-d="eng" aria-label="Engine"><span class="box"></span><span class="cab"></span><span class="chim"></span><span class="smk">💨</span><span class="wh a"></span><span class="wh b"></span></button></div></div>
+  <div class="dtq">What comes next?</div><div class="dopts">${opts.map(k=>`<button class="dopt" data-d="opt" data-k="${k}" aria-label="${byKey(three[k]).a.n}">${spr(three[k])}</button>`).join('')}</div></div>`;
+  const names=p.map(k=>byKey(three[k]).a.n);
+  gTimers.push(setTimeout(()=>{if(state.gId==='dTrain'&&dt&&!dt.done)talk([{t:names.join(', ')+', and…?',lang:'en-US',rate:.85},{t:'What comes next?',lang:'en-US'}])},900));
+}
+function trainPick(b){
+  if(!dt||dt.done)return;const k=+b.dataset.k;
+  if(k!==dt.ans){b.classList.remove('wig');void b.offsetWidth;b.classList.add('wig');try{speechSynthesis.cancel()}catch(e){}sayKid('Hmm, try again! Listen to the pattern.');return}
+  dt.done=true;b.classList.add('right');chime();addStar();
+  const s=$('gArea').querySelector('[data-d="slot"]');s.querySelector('.qm').remove();s.insertAdjacentHTML('beforeend',spr(dt.keys[k]));s.classList.add('hop');
+  const r=s.getBoundingClientRect(),ar=$('gArea').getBoundingClientRect();sparkle(r.left-ar.left+r.width/2,r.top-ar.top);
+  const all=[...dt.p,k],names=all.map(x=>byKey(dt.keys[x]).a.n),cars=[...$('gArea').querySelectorAll('#dCars .dcar:not(.eng)')];
+  const items=all.map((x,i)=>({t:names[i],lang:'en-US',pause:120,show:()=>{const c=cars[i];if(c){c.classList.remove('hop');void c.offsetWidth;c.classList.add('hop')}}}));
+  talk([{t:'Yes! Great job!',lang:'en-US'},...items,{t:'Choo choo!',lang:'en-US',show:()=>{toot();const d=$('dCars');if(d){d.classList.remove('come');d.classList.add('go')}}}],()=>{celebrate();dtRound++;gTimers.push(setTimeout(()=>{if(state.gId==='dTrain')startTrain()},2400))});
+}
+function toot(){if(!kidSound||!audio())return;ac.resume();const t=ac.currentTime+.02;[0,.35].forEach(d=>{one({w:'triangle',f:[392]},t+d,.28,.22*kidSound,1);one({w:'triangle',f:[494]},t+d,.28,.16*kidSound,1)})}
+function trainCar(b){const i=+b.dataset.i;if(!dt)return;const x=byKey(dt.keys[dt.p[i]]);b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop');kidCall(x.a,.45)}
+function dTap(b){const d=b.dataset.d;
+  if(d==='mlv'){dMax=+b.dataset.m;startMonster()}else if(d==='food')monFeed(b);else if(d==='mon')monTap(b);
+  else if(d==='opt')trainPick(b);else if(d==='car')trainCar(b);else if(d==='eng'){toot();b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop')}else if(d==='slot'&&dt&&!dt.done){softPop();sayKid('Who goes here?')}}
 let why=null;
 function startWhy(){why={c:WHY[state.gId],i:0};whyShow()}
 function whyShow(){
@@ -2361,6 +2493,7 @@ function boot(saved){
   $('gBack').onclick=showWorld;$('gAgain').onclick=renderG;
   $('gSound').onclick=()=>{kidSound=kidSound===1?.5:kidSound===.5?0:1;$('gSound').textContent=kidSound===1?'🔊 Sound':kidSound?'🔉 Soft':'🔇 Quiet';if(!kidSound)try{speechSynthesis.cancel()}catch(e){}};
   $('gArea').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.d){dTap(b);return}
     if(b.classList.contains('bub'))popBubble(b);else if(b.classList.contains('num'))pickNum(b);else if(b.classList.contains('lvl')){mathMax=+b.dataset.m;startMath()}else if(b.classList.contains('abcb'))showLetter(b.dataset.l);else if(b.classList.contains('bush'))openBush(b);else if(b.classList.contains('sh'))pickShadow(b);else if(b.classList.contains('key')){pianoDown=true;playKey(b)}else if(b.classList.contains('rlvb')){rollLv=+b.dataset.i;startRoll()}else if(b.classList.contains('pznb')){pzN=+b.dataset.n;startPuzzle()}else if(b.dataset.z){if(b.dataset.z==='mic')zhListen();else if(b.dataset.z==='listen'){if(zh&&!zh.quiz)zhTeach()}else if(b.dataset.z==='next'&&zh&&!zh.quiz){zh.i++;zhWord()}}else if(b.classList.contains('zq'))zhPick(b);else if(b.dataset.w){b.dataset.w==='tell'?whyTell():whyNext()}else if(b.classList.contains('wq-o'))whyPick(b)});
   $('gArea').addEventListener('click',e=>{if(e.target.closest('#abcCard'))$('abcCard').hidden=true});
   $('gArea').addEventListener('pointerover',e=>{if(!pianoDown)return;const b=e.target.closest('.key');if(b)playKey(b)});
