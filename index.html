@@ -559,7 +559,7 @@ Object.assign(SCENE,{
   dots:['#f3d79a','#b8863f']},
  clock:{sky:`${P.cloud(110,40,.9)}${P.cloud(760,60,.8)}${P.bird(300,90)}${P.bird(330,110,.7)}`,
   far:`<path d="M0 270C140 200 280 210 400 250S700 210 1000 240V270H0Z" fill="#a6dc72"/>`,
-  back:`${P.oak(120,350,.9)}${P.flower(250,350,.7)}${P.flower(290,354,.55)}${P.clock(500,482,.7,'ck')}${P.flower(720,352,.7)}${P.oak(890,350,.8)}`,
+  back:`${P.oak(120,350,.9)}${P.flower(250,350,.7)}${P.flower(290,354,.55)}<g id="ckWrap">${P.clock(500,482,.7,'ck')}</g>${P.flower(720,352,.7)}${P.oak(890,350,.8)}`,
   front:`${P.flower(50,566,1.1)}${P.mushroom(120,560,.9)}${P.flower(950,566,1)}`,
   dots:['#fff','#ff8fab']}
 });
@@ -894,12 +894,12 @@ let spTimer=null,spStep=0,spNext=0,clk=null,clkRaf=0,clkLoop=0;
 const spDef=()=>SPECIAL[state.spId];
 function renderSpecial(){
   const d=spDef(),id=d.id;
-  $('spScene').innerHTML=scene(d)+(id==='clock'?`<use id="climber" width="84" height="84" visibility="hidden"/>`:'');
+  $('spScene').innerHTML=scene(d)+(id==='clock'?`<g id="debris" visibility="hidden" stroke="${O}" stroke-width="4"><g><circle r="16" fill="#e9c46a"/><circle r="5" fill="${O}"/></g><rect x="-26" y="-7" width="52" height="14" rx="3" fill="#8a4b2a"/><g><circle r="12" fill="#c9ced6"/><path d="M-12 0h24M0-12v24" fill="none"/></g><rect x="-20" y="-6" width="40" height="12" rx="3" fill="#9a5a34"/><path d="M-14 0q4-12 8 0t8 0 8 0" fill="none" stroke="#c9ced6" stroke-width="5"/><g><circle r="14" fill="#fffaf0"/><path d="M0 0v-9M0 0h6" fill="none" stroke-width="3"/></g></g><use id="climber" width="84" height="84" visibility="hidden"/><g id="boom" visibility="hidden"><path d="${star(0,0,12,150,92)}" fill="#ffd23f" stroke="${O}" stroke-width="7"/><path d="${star(0,0,12,104,66,.26)}" fill="#ff5d3a"/><text y="24" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="74" fill="#fff" stroke="${O}" stroke-width="8" paint-order="stroke">BOOM!</text></g>`:'');
   $('spName').innerHTML=`${d.name}<span>${d.blurb}</span>`;
   $('spStage').style.setProperty('--pad',d.pad[0]);$('spStage').style.setProperty('--padb',d.pad[1]);
   $('spSpeedL').hidden=id!=='stampede';$('lyric').hidden=id!=='clock';
   $('pkTitle').textContent=id==='stampede'?'Build your herd':'Choose the climbers';
-  $('pkHint').textContent=id==='stampede'?'Tap animals to add them to the herd, or press A to Z for one animal per letter. The letters light up as you cover the alphabet.':'Pick as many animals as you like, in order. Number one climbs first and the clock strikes once; number two hears it strike twice, and so on up to twelve, then it starts again at one.';
+  $('pkHint').textContent=id==='stampede'?'Tap animals to add them to the herd, or press A to Z for one animal per letter. The letters light up as you cover the alphabet.':'Pick as many animals as you like, in order. Number one climbs first and the clock strikes once; number two hears it strike twice, and so on. Big animals like the hippo, elephant, bears, whale and dinosaurs are too heavy: BOOM, the clock gets squashed, then it rebuilds itself for the next climber.';
   if(id==='clock'){try{$('spScene').pauseAnimations()}catch(e){}$('lyric').textContent='Hickory dickory dock! Press Climb to start.'}
   renderPicker();renderLayer();spRender();
 }
@@ -947,13 +947,15 @@ function spStart(){
 }
 function spStop(){clearInterval(spTimer);spTimer=null;clockStop();spRender()}
 /* Clock timeline per climber: run up (8 rising notes), strike n times, shout, run down, rest */
-function clockPlan(t){return state.sp.clock.map((key,i)=>{const n=i%12+1,s={key,n,start:t};s.up=t+2.4;s.strike=s.up+n*.6;s.shout=s.strike+.9;s.down=s.shout+1.6;s.end=s.down+.6;t=s.end;return s})}
+const HEAVY=new Set(['Hippo','Elephant','Bear','Polar bear','Whale','T. rex','Longneck','Mammoth','Walrus','Yak','Gorilla','Dragon']);
+function clockPlan(t){return state.sp.clock.map((key,i)=>{const n=i%12+1,hv=HEAVY.has(byKey(key).a.n),s={key,n,hv,start:t};s.up=t+(hv?3:2.4);s.strike=s.up+(hv?1.2:n*.6);s.shout=s.strike+.9;s.down=s.shout+1.6;s.fix=s.down+(hv?1.4:0);s.end=s.fix+.6;t=s.end;return s})}
+function boom(t){one({n:1,d:1.4,fl:['lowpass',380,1]},t,1.4,1.6,1);one({w:'sine',f:[90,28],d:.9},t,.9,1.4,1);one({n:1,d:.35,fl:['highpass',2500,1]},t+.05,.35,.7,1)}
 function bell(t){one({w:'sine',f:[880,878],d:1.1},t,1.1,.7,1);one({w:'sine',f:[1320,1318],d:.7},t,.7,.3,1)}
 function clockStart(){
   const t0=ac.currentTime+.1,plan=clockPlan(t0),C=[0,2,4,5,7,9,11,12],hz=c=>261.63*2**(c/12);
   plan.forEach(s=>{const x=byKey(s.key);
-    C.forEach((c,j)=>one({w:'triangle',f:[hz(c)]},s.start+j*.3,.26,.6,1));
-    for(let j=0;j<s.n;j++)bell(s.up+j*.6);
+    const st=(s.up-s.start)/8;C.forEach((c,j)=>one({w:s.hv?'sawtooth':'triangle',f:[hz(c)/(s.hv?2:1)],fl:s.hv?['lowpass',700,1]:undefined},s.start+j*st,st*.85,.6,1));
+    if(s.hv){boom(s.up+.15);C.forEach((c,j)=>one({w:'triangle',f:[hz(c)*2]},s.down+j*.15,.14,.4,1))}else for(let j=0;j<s.n;j++)bell(s.up+j*.6);
     call(x.a,s.strike+.05);
     [...C].reverse().forEach((c,j)=>one({w:'triangle',f:[hz(c)]},s.shout+j*.2,.18,.5,1));
   });
@@ -964,20 +966,32 @@ function clockStart(){
   clearTimeout(clkLoop);clkLoop=setTimeout(()=>{if(clk)clockStart()},(end-ac.currentTime)*1000);
 }
 function clockStop(){clk=null;clearTimeout(clkLoop);cancelAnimationFrame(clkRaf);try{$('spScene').pauseAnimations()}catch(e){}
-  const c=document.getElementById('climber');if(c)c.setAttribute('visibility','hidden');setHand(0);
+  const c=document.getElementById('climber');if(c)c.setAttribute('visibility','hidden');setHand(0);clockPose(0,0,0,0);
   if(state.spId==='clock')$('lyric').textContent='Hickory dickory dock! Press Climb to start.'}
 function setHand(n){const h=document.getElementById('ckH');if(h)h.setAttribute('transform',`rotate(${n*30} 0 -410)`)}
 function clockFrame(){
   if(!clk)return;const now=ac.currentTime,s=clk.plan.find(p=>now>=p.start&&now<p.end),c=document.getElementById('climber');
+  let squash=0,wob=0,boomOn=0,boomK=0;
   if(s&&c){const x=byKey(s.key),nm=x.a.n;c.setAttribute('href',`#sp-${x.isl.id}-${x.k}`);c.setAttribute('visibility','visible');
-    let cx,by,line;
-    if(now<s.up){const k=(now-s.start)/2.4;cx=380+Math.sin(k*30)*6;by=482-k*340;line=`Hickory dickory dock, the ${nm} ran up the clock.`;setHand(s.n-1)}
-    else if(now<s.shout){cx=500;const j=Math.floor((now-s.up)/.6);by=132-(now<s.strike&&(now-s.up)%.6<.15?12:0);line=`The clock struck ${NUM[Math.min(j,s.n-1)]}…`;setHand(Math.min(j+1,s.n))}
-    else if(now<s.down){const k=(now-s.shout)/1.6;cx=620+Math.sin(k*30)*6;by=142+k*340;line=`…the ${nm} ran down. Hickory dickory dock!`}
+    let cx,by,line;const rub=482-350*.25;
+    if(now<s.up){const k=(now-s.start)/(s.up-s.start);cx=380+Math.sin(k*30)*6;by=482-k*340;line=`Hickory dickory dock, the ${nm} ran up the clock.`;setHand(s.n-1);if(s.hv)wob=k}
+    else if(now<s.shout){const p=(now-s.up)/(s.strike-s.up);cx=500;
+      if(s.hv){const e=Math.min(1,Math.max(0,(p-.15)/.5));squash=e*e;boomOn=p>.12;boomK=Math.min(1,(now-s.up-.15)/.3);by=132+(rub-132)*squash;line=`BOOM! The ${nm} squashed the clock!`;setHand(Math.floor(now*20)%12)}
+      else{const j=Math.floor((now-s.up)/.6);by=132-(now<s.strike&&(now-s.up)%.6<.15?12:0);line=`The clock struck ${NUM[Math.min(j,s.n-1)]}…`;setHand(Math.min(j+1,s.n))}}
+    else if(now<s.down){const k=(now-s.shout)/1.6,top=s.hv?rub:142;cx=620+Math.sin(k*30)*6;by=top+k*(482-top);line=s.hv?`…the ${nm} climbed down. Oops!`:`…the ${nm} ran down. Hickory dickory dock!`;if(s.hv)squash=1}
+    else if(now<s.fix){const k=(now-s.down)/(s.fix-s.down);squash=Math.max(0,1-k*1.25)-(k>.8?Math.sin((k-.8)*5*Math.PI)*.06:0);cx=620;by=482;line='Fix it up, fix it up… good as new!';setHand(0)}
     else{cx=620;by=482;line='Hickory dickory dock!'}
     c.setAttribute('x',(cx-42).toFixed(1));c.setAttribute('y',(by-84).toFixed(1));
     if($('lyric').textContent!==line)$('lyric').textContent=line}
+  clockPose(squash,wob,boomOn,boomK,now);
   clkRaf=requestAnimationFrame(clockFrame);
+}
+function clockPose(sq,wob,boomOn,bk,now=0){
+  const w=document.getElementById('ckWrap'),b=document.getElementById('boom'),d=document.getElementById('debris');if(!w)return;
+  const r=wob?Math.sin(now*28)*wob*4:(sq>0&&sq<1?Math.sin(now*40)*3:sq>=1?-6:0);
+  w.setAttribute('transform',`translate(500 482) rotate(${r.toFixed(2)}) scale(${(1+sq*.35).toFixed(3)} ${(1-sq*.75).toFixed(3)}) translate(-500 -482)`);
+  if(b){b.setAttribute('visibility',boomOn?'visible':'hidden');const k=Math.max(.01,Math.min(1,bk||0));b.setAttribute('transform',`translate(500 230) scale(${(.4+k*.8).toFixed(2)})`)}
+  if(d){const v=Math.max(0,Math.min(1,sq));d.setAttribute('visibility',v>.05?'visible':'hidden');[...d.children].forEach((el,i)=>{const a=-2.9+i*1.16,dist=70+v*110+(i%2)*30;el.setAttribute('transform',`translate(${(500+Math.cos(a)*dist).toFixed(1)} ${(470+Math.abs(Math.sin(a))*-dist*.15*(1-v)).toFixed(1)}) rotate(${(i*60+v*120).toFixed(0)})`)})}
 }
 
 /* ---------- TUNE WRITER (music staff) ---------- */
