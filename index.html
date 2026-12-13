@@ -214,8 +214,75 @@ h1{font:700 clamp(34px,5.4vw,54px)/1.05 Fredoka,system-ui,sans-serif;letter-spac
 .egg .bits i:nth-child(4){--dx:90px;--dy:0}
 .egg .bits i:nth-child(5){--dx:0;--dy:-95px}
 @keyframes bit{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(220deg)}}
+.garea{position:absolute;inset:0;overflow:hidden;touch-action:none}
+.garea::after{content:'';position:absolute;left:-5%;right:-5%;bottom:-8%;height:30%;border-radius:50% 50% 0 0;background:color-mix(in srgb,#7cc242 60%,#fff);border-top:5px solid var(--o);z-index:0}
+.garea.gBubble::after{background:#7fd8f5}
+.garea.gPiano::after,.garea.gShadow::after{background:#f6dc96}
+.bub{position:absolute;bottom:-160px;border-radius:50%;border:4px solid rgba(43,29,14,.55);background:radial-gradient(circle at 32% 30%,#fff 0 10%,rgba(255,255,255,.55) 11% 30%,rgba(190,232,255,.35) 60%,rgba(127,216,245,.5));cursor:pointer;animation:rise linear forwards;z-index:1}
+.bub svg{width:100%;height:100%;overflow:visible}
+.bub.popped{animation:popb .45s ease-out forwards}
+@keyframes rise{from{transform:translate(0,0)}25%{transform:translate(18px,-30vh)}50%{transform:translate(-14px,-60vh)}to{transform:translate(10px,-120vh)}}
+@keyframes popb{to{transform:scale(1.6);opacity:0}}
+.gstar,.confetti{position:absolute;font-size:34px;pointer-events:none;z-index:4}
+.gstar{animation:float 1.2s ease-out forwards}
+.confetti{top:-40px;animation:fall 2.4s ease-in forwards}
+@keyframes fall{to{transform:translateY(120vh) rotate(360deg)}}
+.peek{position:absolute;left:6%;right:6%;top:22%;bottom:4%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4% 4%;z-index:1}
+.bush{position:relative;border:0;background:none;cursor:pointer;padding:0}
+.bush .leaf{position:absolute;inset:0;width:100%;height:100%;transition:transform .5s cubic-bezier(.3,1.6,.5,1);transform-origin:50% 100%}
+.bush .pk-ani{position:absolute;left:10%;top:5%;width:80%;height:90%;overflow:visible;transform:translateY(30%) scale(.5);opacity:0;transition:transform .5s cubic-bezier(.3,1.6,.5,1) .1s,opacity .2s .1s}
+.bush:hover .leaf{transform:rotate(-3deg)}
+.bush.open .leaf{transform:translate(-28%,38%) rotate(-18deg) scale(.5)}
+.bush.open .pk-ani{transform:none;opacity:1}
+.shadow{position:absolute;inset:16% 4% 6%;display:grid;grid-template-rows:auto 1fr;justify-items:center;gap:4%;z-index:1}
+.shadow .target svg{width:clamp(120px,20vw,220px);height:auto;aspect-ratio:1;overflow:visible;animation:breathe 3s ease-in-out infinite}
+.shadow .target.done svg{animation:spot .9s ease-out}
+.opts{display:flex;gap:4%;width:100%;justify-content:center;align-items:end}
+.sh{flex:0 1 30%;border:4px solid var(--o);border-radius:24px;background:#fffaf0;box-shadow:0 6px 0 var(--o);cursor:pointer;padding:4%;aspect-ratio:1;max-height:100%}
+.sh svg{width:100%;height:100%;overflow:visible}
+.sil,.sh svg.sil{filter:brightness(0) opacity(.75)}
+.sh.right{background:var(--sun)}
+.sh.right svg{filter:none;transition:filter .4s}
+.sh.wig{animation:wig .5s ease-in-out}
+@keyframes wig{25%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}75%{transform:rotate(-3deg)}}
+.piano{position:absolute;left:3%;right:3%;top:22%;bottom:5%;display:flex;gap:1.2%;z-index:1}
+.key{flex:1;border:4px solid var(--o);border-radius:20px;background:var(--c);box-shadow:0 8px 0 var(--o);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:8% 2% 10%;color:#fff;font:700 clamp(16px,2.4vw,26px) Fredoka,sans-serif;text-shadow:0 2px 0 var(--o);min-width:0}
+.key .kani{width:90%;height:auto;aspect-ratio:1;overflow:visible}
+.key.hit{transform:translateY(6px);box-shadow:0 2px 0 var(--o)}
+.key.hit .kani{animation:spot .7s ease-out}
+#gStage{background:#cfeeff}
+.math{position:absolute;inset:15% 3% 5%;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;gap:3%;z-index:1}
+.lvls{display:flex;gap:10px}
+.lvl{border:3px solid var(--o);border-radius:14px;background:#fff;color:var(--o);font:600 18px Fredoka,sans-serif;min-height:46px;padding:0 16px;cursor:pointer;box-shadow:0 4px 0 var(--o)}
+.lvl[aria-pressed=true]{background:var(--sun)}
+.eq{display:flex;align-items:center;gap:2%;width:100%;justify-content:center;min-height:0}
+.grp{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:4px;max-width:34%;background:#fffaf0;border:4px solid var(--o);border-radius:22px;padding:10px;position:relative}
+.grp .mi{width:clamp(26px,4vw,50px);height:auto;aspect-ratio:1;overflow:visible}
+.grp b{position:absolute;top:-18px;right:-12px;background:var(--o);color:#fff;font:700 22px Fredoka,sans-serif;border-radius:99px;min-width:36px;height:36px;display:grid;place-items:center}
+.op,.q{font:700 clamp(36px,6vw,64px) Fredoka,sans-serif;color:var(--o)}
+.q{min-width:1.4em;text-align:center;background:#fff;border:4px dashed var(--o);border-radius:20px;padding:0 10px}
+.nums{display:flex;gap:4%;width:100%;justify-content:center}
+.num{flex:0 1 22%;min-height:80px;border:4px solid var(--o);border-radius:22px;background:#fff;color:var(--o);font:700 clamp(36px,6vw,58px) Fredoka,sans-serif;cursor:pointer;box-shadow:0 6px 0 var(--o)}
+.num.right{background:var(--sun)}
+.num.wig{animation:wig .5s ease-in-out}
+.abc{position:absolute;inset:16% 3% 5%;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:1.2%;z-index:1}
+.abcb{border:4px solid var(--o);border-radius:16px;background:var(--c);color:#fff;font:700 clamp(24px,4vw,46px) Fredoka,sans-serif;text-shadow:0 2px 0 var(--o);cursor:pointer;box-shadow:0 5px 0 var(--o)}
+.abcb:active{transform:translateY(4px);box-shadow:0 1px 0 var(--o)}
+.card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;background:#fff;border:6px solid var(--o);border-radius:30px;box-shadow:0 8px 0 var(--o);padding:16px 30px 20px;text-align:center;cursor:pointer;width:min(80%,420px)}
+.card.pop{animation:cardpop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes cardpop{from{transform:translate(-50%,-50%) scale(.3)}to{transform:translate(-50%,-50%) scale(1)}}
+.card b{display:block;font:700 clamp(54px,9vw,96px)/1 Fredoka,sans-serif;color:#e63946}
+.card .ca{width:clamp(110px,18vw,180px);height:auto;aspect-ratio:1;overflow:visible}
+.card span{display:block;font:700 clamp(20px,3vw,30px) Fredoka,sans-serif;color:var(--o)}
 @media(max-width:700px){
 .world{aspect-ratio:3/4}
+.peek{grid-template-columns:repeat(2,minmax(0,1fr));top:20%}
+.piano{gap:.8%}
+.key{font-size:13px;border-width:3px;border-radius:12px}
+.abc{grid-template-columns:repeat(6,minmax(0,1fr))}
+.abcb{font-size:22px;border-radius:12px}
+.grp{padding:6px}
+.num{min-height:64px}
 .pager>.btn{width:44px}
 .tabs2 button{font-size:13px;padding:0 4px}
 .world .chip,.world .zoom{display:none}
@@ -281,6 +348,15 @@ h1{font:700 clamp(34px,5.4vw,54px)/1.05 Fredoka,system-ui,sans-serif;letter-spac
     <p class="help">Tap an animal to hear it and open its staff. Click the staff to add a note and click it again to remove it; higher means a higher pitch, always in the island's key. Keys: <b>1–6</b> pick an animal, <b>Space</b> play or stop, <b>← →</b> change island, <b>Esc</b> back to the map. Your saved tunes stay in this browser.</p>
   </section>
 
+
+  <section class="view" id="gView" hidden>
+    <div class="stage" id="gStage">
+      <div class="garea" id="gArea"></div>
+      <h2 class="isle-name" id="gName"></h2>
+      <div class="nav"><button class="btn" id="gBack">◀ Map</button></div>
+    </div>
+    <div class="bar"><button class="btn go" id="gAgain">↻ Again</button><button class="btn" id="gSound">🔊 Sound</button><div class="meta"><span id="gStars">⭐ 0</span></div></div>
+  </section>
 
   <section class="view" id="xView" hidden>
     <div class="stage" id="xStage">
@@ -689,7 +765,7 @@ const LAYOUT={
 const WORLD={...LAYOUT.l};
 function useLayout(m){const L=LAYOUT[m],slots=Object.values(L.at);Object.assign(WORLD,L);WORLD.at={...L.at};
   COUNTRIES.forEach((c,i)=>WORLD.at[c.id]=slots[i]);
-  const ep=m==='p'?[[440,560],[1200,560],[440,1580],[1200,1580]]:[[600,480],[1640,480],[600,1210],[1640,1210]];EGGI.forEach((e,i)=>WORLD.at[e.id]=ep[i])}
+  const ep=m==='p'?[[440,560],[1200,560],[440,1580],[1200,1580]]:[[600,480],[1640,480],[600,1210],[1640,1210]];EGGI.forEach((e,i)=>WORLD.at[e.id]=ep[i]);const gp=m==='p'?[[440,420],[1200,420],[440,1100],[1200,1100],[440,1780],[1200,1780]]:[[400,470],[1120,470],[1840,470],[400,1200],[1120,1200],[1840,1200]];GAMES.forEach((g,i)=>WORLD.at[g.id]=gp[i])}
 /* Special islands: they borrow animals from every other island */
 const SPECIAL={
  stampede:{id:'stampede',name:'Stampede Island',blurb:'Pick a herd and run together',max:Infinity,def:['farm:5','safari:3','safari:1','ice:5','stone:2','farm:0'],
@@ -743,12 +819,12 @@ function renderMap(){
      <path d="M-190 26C-190-36-100-64 0-64S190-36 190 26 100 92 0 92-190 88-190 26Z" fill="${i.ground}"/>
      ${MINI[i.id]}
     </g>
-    ${(COUNTRY[i.id]?COUNTRY[i.id].animals.map(a=>a[0].replace(':','-')):EGG[i.id]?[]:SPECIAL[i.id]?(i.id==='clock'?[]:state.sp[i.id].slice(0,3).map(s=>s.replace(':','-'))):[0,2,4].map(k=>i.id+'-'+k)).map((ref,j)=>`<use href="#sp-${ref}" x="${-118+j*80}" y="${-36+(j%2)*14}" width="76" height="76"/>`).join('')}
+    ${(GAME[i.id]?[]:COUNTRY[i.id]?COUNTRY[i.id].animals.map(a=>a[0].replace(':','-')):EGG[i.id]?[]:SPECIAL[i.id]?(i.id==='clock'?[]:state.sp[i.id].slice(0,3).map(s=>s.replace(':','-'))):[0,2,4].map(k=>i.id+'-'+k)).map((ref,j)=>`<use href="#sp-${ref}" x="${-118+j*80}" y="${-36+(j%2)*14}" width="76" height="76"/>`).join('')}
     <g class="lab" transform="translate(0 150)"><rect x="${-Math.max(130,(i.label||i.name).length*8.6+24)}" y="-28" width="${Math.max(260,(i.label||i.name).length*17.2+48)}" height="56" rx="28" fill="#fff" stroke="${O}" stroke-width="5"/><text y="10" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="30" fill="${O}">${i.label||i.name}</text></g>
     ${n?`<g transform="translate(118 122)"><circle r="24" fill="#ffd23f" stroke="${O}" stroke-width="5"/><text y="9" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="24" fill="${O}">♪${n}</text></g>`:''}
    </g></g>`}).join('')}`;
 }
-function pageTiles(){return state.page===1?COUNTRIES.map(c=>({...c,label:`${c.flag} ${c.name}`})):state.page===2?EGGI.map(e=>({...e,sz:1.3})):[...ISLANDS,...Object.values(SPECIAL)]}
+function pageTiles(){return state.page===1?COUNTRIES.map(c=>({...c,label:`${c.flag} ${c.name}`})):state.page===2?EGGI.map(e=>({...e,sz:1.3})):state.page===3?GAMES.map(g=>({...g,sz:1.1})):[...ISLANDS,...Object.values(SPECIAL)]}
 function renderMini(){
   $('miniSvg').innerHTML=`${[...ISLANDS,...Object.values(SPECIAL)].map(i=>{const [x,y]=WORLD.at[i.id];return `<ellipse cx="${x}" cy="${y+10}" rx="200" ry="95" fill="${i.ground}" stroke="${O}" stroke-width="22"/>`}).join('')}<rect id="miniCam" fill="none" stroke="#ffd23f" stroke-width="30" rx="40"/>`;
 }
@@ -926,7 +1002,7 @@ function render(){
   $('play').textContent=timer?'■ Stop':'▶ Play song';
   $('count').textContent=`${n} of ${isl.animals.length} singing`;
   $('tempo').textContent=`${isl.bpm} bpm`;
-  $('sub').textContent=state.view==='x'?(COUNTRY[state.xId]?'Meet the animals and hear how people say hello here.':'Crack the eggs to see which dinosaurs hatch.'):state.view==='world'?['Pick an island on the map to visit its animals.','Tour the world: tap a country to visit.','Find the dinosaur eggs: tap an island.'][state.page||0]:state.view==='special'?(state.spId==='stampede'?'Choose a herd from every island and let them run.':'Choose who climbs the clock, then listen for the strikes.'):'Tap an animal, write its tune on the staff, then save it to the island song.';
+  $('sub').textContent=state.view==='x'?(COUNTRY[state.xId]?'Meet the animals and hear how people say hello here.':'Crack the eggs to see which dinosaurs hatch.'):state.view==='world'?['Pick an island on the map to visit its animals.','Tour the world: tap a country to visit.','Find the dinosaur eggs: tap an island.','Simple, calm games: tap one to play.'][state.page||0]:state.view==='g'?'Play at your own pace. There is no wrong answer here.':state.view==='special'?(state.spId==='stampede'?'Choose a herd from every island and let them run.':'Choose who climbs the clock, then listen for the strikes.'):'Tap an animal, write its tune on the staff, then save it to the island song.';
 }
 function bounce(k,notes=true){
   const b=$('ani-'+k);if(!b)return;
@@ -939,6 +1015,7 @@ function beatLight(i){document.querySelectorAll('#beats i').forEach((d,j)=>d.cla
 let busy=false;
 function enterIsle(id){
   if(COUNTRY[id]||EGG[id]){enterX(id);return}
+  if(GAME[id]){enterG(id);return}
   if(busy)return;busy=true;const sp=!!SPECIAL[id];if(sp)state.spId=id;else state.isle=id;
   animVB(cam,isleBox(id),700,()=>{
     const v=sp?$('spView'):$('isleView');
@@ -949,9 +1026,9 @@ function enterIsle(id){
   });
 }
 function showWorld(){
-  if(busy)return;busy=true;const fid=state.view==='special'?state.spId:state.view==='x'?state.xId:state.isle;try{speechSynthesis.cancel()}catch(e){}
+  if(busy)return;busy=true;const fid=state.view==='special'?state.spId:state.view==='x'?state.xId:state.view==='g'?state.gId:state.isle;gClear();if(master)master.gain.value=.55;try{speechSynthesis.cancel()}catch(e){}
   stop();spStop();closeComp();state.view='world';
-  $('isleView').hidden=true;$('spView').hidden=true;$('xView').hidden=true;$('worldView').hidden=false;
+  $('isleView').hidden=true;$('spView').hidden=true;$('xView').hidden=true;$('gView').hidden=true;$('worldView').hidden=false;
   mapMode=$('world').clientWidth<640?'p':'l';useLayout(mapMode);renderMap();
   const from=isleBox(fid);setCam(from);
   animVB(from,fitAll(),700,()=>{busy=false;document.querySelector(`.wisle[data-i="${fid}"]`)?.focus({preventScroll:true})});
@@ -1279,15 +1356,126 @@ function enterX(id){
   if(busy)return;busy=true;state.xId=id;
   animVB(cam,isleBox(id),700,()=>{state.view='x';$('worldView').hidden=true;const v=$('xView');v.hidden=false;v.classList.remove('enter');void v.offsetWidth;v.classList.add('enter');renderX();render();busy=false;$('xBack').focus({preventScroll:true})});
 }
-const PAGES=['Animal Islands','World Tour','Dino Eggs'];
+const PAGES=['Animal Islands','World Tour','Dino Eggs','Play Time'];
 function goPage(n){
   if(busy)return;state.page=(n+PAGES.length)%PAGES.length;renderMap();setCam(fitAll());
   $('map').classList.remove('flip');void $('map').getBoundingClientRect();$('map').classList.add('flip');
   pagerUI();render();
 }
 function pagerUI(){
-  $('chip').textContent=[`Drag to explore · tap an island to sail there`,`World Tour · tap a country to say hello`,`Dino Eggs · tap an island, then hatch the eggs`][state.page];
+  $('chip').textContent=[`Drag to explore · tap an island to sail there`,`World Tour · tap a country to say hello`,`Dino Eggs · tap an island, then hatch the eggs`,`Play Time · tap a game to play`][state.page];
   $('dots').innerHTML=PAGES.map((n,i)=>`<button aria-current="${i===state.page}">${n}</button>`).join('');
+}
+
+/* ---------- PAGE 4: PLAY TIME (calm mini games: no timers, no losing) ---------- */
+const GAMES=[
+ {id:'gBubble',name:'Bubble Pop',ground:'#bfe8ff',edge:'#e6f6ff',sky:['#9fd6ff','#e8f7ff'],pad:['#fff','#5fa8d3'],hint:'Tap the bubbles to pop them.'},
+ {id:'gPeek',name:'Peekaboo',ground:'#7cc242',edge:'#e9d48b',sky:['#a8e6ff','#eafaff'],pad:['#5aa83a','#2f6b1f'],hint:'Tap a bush to find who is hiding.'},
+ {id:'gShadow',name:'Shadow Match',ground:'#f2d48a',edge:'#fff1cc',sky:['#ffe6a8','#fff8e6'],pad:['#d9b25c','#8a6a2a'],hint:'Which shadow matches the animal?'},
+ {id:'gPiano',name:'Animal Piano',ground:'#ffd6e7',edge:'#fff0f6',sky:['#ffd1e8','#fff5fa'],pad:['#ff8fab','#c75a78'],hint:'Tap or slide on the keys to play.'}
+];
+GAMES.push(
+ {id:'gMath',name:'Count & Add',ground:'#c7f0d8',edge:'#effbf3',sky:['#bdf0d2','#f0fff6'],pad:['#57cc99','#2a7a55'],hint:'Count the animals and pick the answer.'},
+ {id:'gABC',name:'ABC Animals',ground:'#e3d7ff',edge:'#f5f0ff',sky:['#dccfff','#f7f3ff'],pad:['#9b5de5','#5a2a9a'],hint:'Tap a letter to meet its animal.'});
+const GAME=Object.fromEntries(GAMES.map(g=>[g.id,g]));
+MINI.gBubble=`<g stroke-width="5">${[[-140,-30,34],[-70,-50,24],[110,-40,30],[160,-10,18]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#e8f7ff" fill-opacity=".8"/><circle cx="${x-r*.35}" cy="${y-r*.35}" r="${r*.18}" fill="#fff" stroke="none"/>`).join('')}</g>`;
+MINI.gPeek=`${[[-140,0],[-60,-10],[60,-10],[140,0]].map(([x,y])=>`<g transform="translate(${x} ${y})"><circle cx="-18" cy="-20" r="24" fill="#3f9a3a"/><circle cx="18" cy="-22" r="26" fill="#4caf50"/><circle cx="0" cy="-38" r="24" fill="#5cbf5c"/></g>`).join('')}`;
+MINI.gShadow=`<g transform="translate(-140 -70) scale(.7)"><use href="#sp-farm-0" width="120" height="120"/></g><g transform="translate(60 -70) scale(.7)" class="sil"><use href="#sp-farm-0" width="120" height="120"/></g>`;
+MINI.gMath=`<g font-family="Fredoka,sans-serif" font-weight="700" font-size="64" text-anchor="middle"><text x="-120" y="-10" fill="#e63946">1</text><text x="-60" y="-10" fill="${O}">+</text><text x="0" y="-10" fill="#4361ee">2</text><text x="60" y="-10" fill="${O}">=</text><text x="120" y="-10" fill="#2a9d8f">3</text></g>`;
+MINI.gABC=`<g font-family="Fredoka,sans-serif" font-weight="700" font-size="70" text-anchor="middle" stroke="${O}" stroke-width="4" paint-order="stroke"><text x="-110" y="-6" fill="#ffd23f">A</text><text x="0" y="-16" fill="#ff8fab">B</text><text x="110" y="-6" fill="#4cc9f0">C</text></g>`;
+MINI.gPiano=`${['#e63946','#f77f00','#ffd23f','#57cc99','#4cc9f0','#4361ee','#9b5de5','#ff8fab'].map((c,i)=>`<rect x="${-176+i*44}" y="-70" width="40" height="80" rx="8" fill="${c}"/>`).join('')}`;
+const FRIENDLY=ALL.filter(x=>['farm','sea','safari','ice','jungle','wild','wx'].includes(x.isl.id)).map(x=>x.key);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+let gTimers=[],gStars=0,kidSound=1,pianoDown=false;
+function gClear(){gTimers.forEach(t=>{clearTimeout(t);clearInterval(t)});gTimers=[]}
+function kidCall(a,gain=.55){if(!kidSound||!audio())return;ac.resume();call(a,ac.currentTime+.02,{gain:gain*kidSound,short:false})}
+function softPop(){if(!kidSound||!audio())return;ac.resume();one({w:'sine',f:[500,1100]},ac.currentTime+.01,.12,.35*kidSound,1)}
+function chime(){if(!kidSound||!audio())return;ac.resume();[0,4,7,12].forEach((c,i)=>one({w:'sine',f:[523.25*2**(c/12)]},ac.currentTime+.02+i*.12,.5,.25*kidSound,1))}
+function sayKid(t){if(kidSound)speak(t,'en-US',.85)}
+function sparkle(x,y){const s=document.createElement('span');s.className='gstar';s.textContent=pick(['⭐','🌟','✨','💛']);s.style.left=x+'px';s.style.top=y+'px';$('gArea').appendChild(s);setTimeout(()=>s.remove(),1200)}
+function addStar(){gStars++;$('gStars').textContent='⭐ '+gStars}
+function celebrate(){chime();for(let i=0;i<14;i++){const s=document.createElement('span');s.className='confetti';s.textContent=pick(['🎉','⭐','🎈','💛','🌈']);s.style.left=(5+Math.random()*90)+'%';s.style.animationDelay=(Math.random()*.4)+'s';$('gArea').appendChild(s);setTimeout(()=>s.remove(),2600)}}
+const spr=(key,cls='')=>{const x=byKey(key);return `<svg class="${cls}" viewBox="0 0 120 120" aria-hidden="true"><use href="#sp-${x.isl.id}-${x.k}"/></svg>`};
+function renderG(){
+  const g=GAME[state.gId];gClear();
+  $('gStage').style.background=`linear-gradient(${g.sky[0]},${g.sky[1]})`;
+  $('gName').innerHTML=`${g.name}<span>${g.hint}</span>`;$('gArea').innerHTML='';$('gArea').className='garea '+g.id;
+  ({gBubble:startBubbles,gPeek:startPeek,gShadow:startShadow,gPiano:startPiano,gMath:startMath,gABC:startABC})[g.id]();
+}
+/* Bubble Pop */
+function startBubbles(){
+  const spawn=()=>{const a=$('gArea');if(!a||state.gId!=='gBubble'||a.querySelectorAll('.bub').length>7)return;
+    const b=document.createElement('button');b.className='bub';const key=pick(FRIENDLY);b.dataset.key=key;b.setAttribute('aria-label','Bubble with '+byKey(key).a.n);
+    const sz=90+Math.random()*50;b.style.cssText=`left:${5+Math.random()*80}%;width:${sz}px;height:${sz}px;padding:${Math.round(sz*.16)}px;animation-duration:${9+Math.random()*5}s`;
+    b.innerHTML=spr(key);b.addEventListener('animationend',()=>b.remove());a.appendChild(b)};
+  spawn();gTimers.push(setInterval(spawn,1500));
+}
+function popBubble(b){
+  if(b.classList.contains('popped'))return;b.classList.add('popped');softPop();const x=byKey(b.dataset.key);
+  setTimeout(()=>kidCall(x.a,.45),120);const r=b.getBoundingClientRect(),ar=$('gArea').getBoundingClientRect();sparkle(r.left-ar.left+r.width/2,r.top-ar.top+r.height/2);addStar();setTimeout(()=>b.remove(),450);
+}
+/* Peekaboo */
+function startPeek(){
+  const keys=[...FRIENDLY].sort(()=>Math.random()-.5).slice(0,6);
+  $('gArea').innerHTML=`<div class="peek">${keys.map((k,i)=>`<button class="bush" data-k="${k}" aria-label="Bush ${i+1}">${spr(k,'pk-ani')}<svg class="leaf" viewBox="0 0 120 100" aria-hidden="true"><g stroke="${O}" stroke-width="5"><circle cx="34" cy="62" r="30" fill="#3f9a3a"/><circle cx="86" cy="60" r="32" fill="#4caf50"/><circle cx="60" cy="38" r="32" fill="#5cbf5c"/><circle cx="60" cy="74" r="24" fill="#4caf50"/></g><circle cx="48" cy="30" r="5" fill="#ff8fab"/><circle cx="80" cy="46" r="5" fill="#ffd23f"/></svg></button>`).join('')}</div>`;
+}
+function openBush(b){
+  if(b.classList.contains('open'))return;b.classList.add('open');const x=byKey(b.dataset.k);softPop();setTimeout(()=>{kidCall(x.a,.5);setTimeout(()=>sayKid(x.a.n+'!'),700)},250);addStar();
+  if([...$('gArea').querySelectorAll('.bush')].every(e=>e.classList.contains('open'))){gTimers.push(setTimeout(()=>{celebrate();sayKid('Hooray! You found them all!')},1800),setTimeout(()=>{if(state.gId==='gPeek')startPeek()},5200))}
+}
+/* Shadow Match */
+function startShadow(){
+  const keys=[...FRIENDLY].sort(()=>Math.random()-.5).slice(0,3),ans=keys[0],opts=[...keys].sort(()=>Math.random()-.5);
+  $('gArea').innerHTML=`<div class="shadow"><div class="target">${spr(ans,'big')}</div><div class="opts">${opts.map(k=>`<button class="sh" data-k="${k}" aria-label="A shadow">${spr(k,'sil')}</button>`).join('')}</div></div>`;
+  $('gArea').dataset.ans=ans;setTimeout(()=>{if(state.gId==='gShadow')sayKid('Where is the '+byKey(ans).a.n+'?')},400);
+}
+function pickShadow(b){
+  const ans=$('gArea').dataset.ans;if(!ans)return;
+  if(b.dataset.k===ans){$('gArea').dataset.ans='';b.classList.add('right');$('gArea').querySelector('.target').classList.add('done');chime();const x=byKey(ans);setTimeout(()=>{kidCall(x.a,.5);sayKid('Yes! '+x.a.n+'!')},300);addStar();
+    const r=b.getBoundingClientRect(),ar=$('gArea').getBoundingClientRect();sparkle(r.left-ar.left+r.width/2,r.top-ar.top+20);gTimers.push(setTimeout(()=>{if(state.gId==='gShadow')startShadow()},2600))}
+  else{b.classList.remove('wig');void b.offsetWidth;b.classList.add('wig')}
+}
+/* Animal Piano */
+const KEYCOL=['#e63946','#f77f00','#ffd23f','#57cc99','#4cc9f0','#4361ee','#9b5de5','#ff8fab'],KEYNAME=['Do','Re','Mi','Fa','Sol','La','Si','Do'];
+function startPiano(){
+  const keys=['farm:0','farm:3','farm:2','safari:1','sea:0','jungle:0','ice:0','farm:4'];
+  $('gArea').innerHTML=`<div class="piano">${keys.map((k,i)=>`<button class="key" data-i="${i}" style="--c:${KEYCOL[i]}">${spr(k,'kani')}<b>${KEYNAME[i]}</b></button>`).join('')}</div>`;
+}
+function playKey(b){
+  const i=+b.dataset.i;if(kidSound&&audio()){ac.resume();const f=261.63*2**([0,2,4,5,7,9,11,12][i]/12);one({w:'sine',f:[f]},ac.currentTime+.01,.9,.32*kidSound,1);one({w:'triangle',f:[f*2]},ac.currentTime+.01,.4,.06*kidSound,1)}
+  b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit');
+}
+/* Count & Add: pictures for every number, no timer, a wrong pick just wiggles */
+let mathMax=10;
+const NUMW=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'];
+function startMath(){
+  const a=1+Math.floor(Math.random()*(mathMax-1)),b=1+Math.floor(Math.random()*(mathMax-a)),sum=a+b,k=pick(FRIENDLY);
+  const ch=new Set([sum]);while(ch.size<3){const d=sum+pick([-2,-1,1,2,3]);if(d>=1&&d<=mathMax+2)ch.add(d)}
+  const icons=n=>Array.from({length:n},()=>spr(k,'mi')).join('');
+  $('gArea').innerHTML=`<div class="math"><div class="lvls"><button class="lvl" data-m="10" aria-pressed="${mathMax===10}">Up to 10</button><button class="lvl" data-m="20" aria-pressed="${mathMax===20}">Up to 20</button></div>
+    <div class="eq"><div class="grp">${icons(a)}<b>${a}</b></div><span class="op">+</span><div class="grp">${icons(b)}<b>${b}</b></div><span class="op">=</span><span class="q">?</span></div>
+    <div class="nums">${[...ch].sort(()=>Math.random()-.5).map(n=>`<button class="num" data-n="${n}">${n}</button>`).join('')}</div></div>`;
+  $('gArea').dataset.ans=sum;setTimeout(()=>{if(state.gId==='gMath')sayKid(`${NUMW[a]} plus ${NUMW[b]}`)},300);
+}
+function pickNum(b){
+  const ans=+$('gArea').dataset.ans;if(!ans)return;
+  if(+b.dataset.n===ans){$('gArea').dataset.ans='';b.classList.add('right');$('gArea').querySelector('.q').textContent=ans;chime();sayKid(`${NUMW[ans]}! Great job!`);addStar();gTimers.push(setTimeout(()=>{if(state.gId==='gMath')startMath()},2600))}
+  else{b.classList.remove('wig');void b.offsetWidth;b.classList.add('wig')}
+}
+/* ABC Animals */
+const ABC={A:'Arctic fox',B:'Bear',C:'Cow',D:'Duck',E:'Elephant',F:'Frog',G:'Giraffe',H:'Horse',I:'Iguana',J:'Jaguar',K:'Kangaroo',L:'Lion',M:'Monkey',N:'Narwhal',O:'Owl',P:'Pig',Q:'Quail',R:'Raccoon',S:'Sheep',T:'Tiger',U:'Unicorn',V:'Vulture',W:'Whale',X:'X-ray fish',Y:'Yak',Z:'Zebra'};
+const keyByName=n=>(ALL.find(x=>x.a.n===n)||ALL[0]).key;
+function startABC(){
+  $('gArea').innerHTML=`<div class="abc">${Object.keys(ABC).map((L,i)=>`<button class="abcb" data-l="${L}" style="--c:${KEYCOL[i%8]}">${L}</button>`).join('')}</div><div class="card" id="abcCard" hidden></div>`;
+}
+function showLetter(L){
+  const n=ABC[L],key=keyByName(n),x=byKey(key),c=$('abcCard');
+  c.innerHTML=`<b>${L}</b>${spr(key,'ca')}<span>${L} is for ${n}</span>`;c.hidden=false;c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');
+  softPop();sayKid(`${L} is for ${n}`);setTimeout(()=>kidCall(x.a,.45),1300);addStar();
+}
+function enterG(id){
+  if(busy)return;busy=true;state.gId=id;
+  animVB(cam,isleBox(id),700,()=>{state.view='g';$('worldView').hidden=true;const v=$('gView');v.hidden=false;v.classList.remove('enter');void v.offsetWidth;v.classList.add('enter');gStars=0;$('gStars').textContent='⭐ 0';renderG();render();busy=false;$('gBack').focus({preventScroll:true})});
 }
 
 /* ---------- TUNE WRITER (music staff) ---------- */
@@ -1377,11 +1565,18 @@ function boot(saved){
   ISLANDS.forEach(i=>{on[i.id]=i.animals.map((_,k)=>!!(saved?.on?.[i.id]?.[k]??(i.id==='farm'&&[0,1,2].includes(k))));
     pat[i.id]=i.animals.map((_,k)=>ok(saved?.pat?.[i.id]?.[k]))});
   const okKeys=(a,d)=>Array.isArray(a)?a.filter(k=>typeof k==='string'&&byKey(k)).slice(0,d.max):d.def.slice();
-  state={isle:ISLANDS.some(i=>i.id===saved?.isle)?saved.isle:'farm',view:saved?.view==='isle'?'isle':'world',on,pat,solo:null,spId:null,xId:null,page:0,clockKey:0,ckMusic:false,
+  state={isle:ISLANDS.some(i=>i.id===saved?.isle)?saved.isle:'farm',view:saved?.view==='isle'?'isle':'world',on,pat,solo:null,spId:null,xId:null,gId:null,page:0,clockKey:0,ckMusic:false,
     sp:{stampede:okKeys(saved?.sp?.stampede,SPECIAL.stampede),clock:okKeys(saved?.sp?.clock,SPECIAL.clock)}};
   $('spBack').onclick=showWorld;$('xBack').onclick=showWorld;
   $('pgPrev').onclick=()=>goPage(state.page-1);$('pgNext').onclick=()=>goPage(state.page+1);
   $('dots').addEventListener('click',e=>{const b=e.target.closest('button');if(b)goPage([...$('dots').children].indexOf(b))});
+  $('gBack').onclick=showWorld;$('gAgain').onclick=renderG;
+  $('gSound').onclick=()=>{kidSound=kidSound===1?.5:kidSound===.5?0:1;$('gSound').textContent=kidSound===1?'🔊 Sound':kidSound?'🔉 Soft':'🔇 Quiet';if(!kidSound)try{speechSynthesis.cancel()}catch(e){}};
+  $('gArea').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.classList.contains('bub'))popBubble(b);else if(b.classList.contains('num'))pickNum(b);else if(b.classList.contains('lvl')){mathMax=+b.dataset.m;startMath()}else if(b.classList.contains('abcb'))showLetter(b.dataset.l);else if(b.classList.contains('bush'))openBush(b);else if(b.classList.contains('sh'))pickShadow(b);else if(b.classList.contains('key')){pianoDown=true;playKey(b)}});
+  $('gArea').addEventListener('click',e=>{if(e.target.closest('#abcCard'))$('abcCard').hidden=true});
+  $('gArea').addEventListener('pointerover',e=>{if(!pianoDown)return;const b=e.target.closest('.key');if(b)playKey(b)});
+  addEventListener('pointerup',()=>pianoDown=false);
   $('xHello').onclick=hello;$('xNew').onclick=newEggs;
   $('xAll').onclick=()=>eggs.forEach((g,k)=>setTimeout(()=>hatch(k),k*350));
   $('xHerd').addEventListener('click',e=>{const b=e.target.closest('.ani');if(!b)return;const k=+b.dataset.k;if(COUNTRY[state.xId])tapCountry(k);else hatch(k)});
@@ -1432,7 +1627,7 @@ function boot(saved){
   $('all').onclick=()=>{state.on[state.isle].fill(true);start()};
   $('hush').onclick=()=>{state.on[state.isle].fill(false);stop()};
   addEventListener('keydown',e=>{
-    if((state.view==='special'||state.view==='x')&&e.key==='Escape'){showWorld();return}
+    if((state.view==='special'||state.view==='x'||state.view==='g')&&e.key==='Escape'){showWorld();return}
     if(state.view==='world'&&!e.target.closest('input')&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){goPage(state.page+(e.key==='ArrowRight'?1:-1));return}
     if(state.view!=='isle'||e.target.closest('input,textarea'))return;
     if(/^[1-9]$/.test(e.key)){tap(+e.key-1)}
