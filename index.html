@@ -182,9 +182,14 @@ h1{font:700 clamp(34px,5.4vw,54px)/1.05 Fredoka,system-ui,sans-serif;letter-spac
 .dots button[aria-current=true]{background:var(--sun);width:38px;border-radius:10px}
 #map.flip{animation:flip .45s ease-out}
 @keyframes flip{from{opacity:0;transform:translateX(50px)}to{opacity:1;transform:none}}
-.say{position:absolute;left:50%;top:30%;transform:translateX(-50%);background:#fff;border:5px solid var(--o);border-radius:24px;padding:10px 26px 12px;box-shadow:0 6px 0 var(--o);text-align:center;z-index:3;max-width:90%;width:max-content}
+.say{position:absolute;left:50%;top:15%;transform:translateX(-50%);background:#fff;border:5px solid var(--o);border-radius:24px;padding:10px 26px 12px;box-shadow:0 6px 0 var(--o);text-align:center;z-index:3;max-width:90%;width:max-content}
 .say b{display:block;font:700 clamp(30px,5vw,56px)/1.15 Fredoka,system-ui,sans-serif;color:#e63946}
-.say span{font:800 16px Nunito,sans-serif;color:#5a4a3a}
+.say span{display:block;font:800 15px/1.35 Nunito,sans-serif;color:#5a4a3a;max-width:620px;margin:0 auto}
+.say em{display:block;font:600 clamp(17px,2.2vw,24px)/1.35 Fredoka,system-ui,sans-serif;font-style:normal;color:var(--o);max-width:640px;margin:4px auto 2px}
+.ani.spot .body{animation:spot .9s ease-out}
+.ani.spot .pad{background:color-mix(in srgb,var(--sun) 80%,transparent);box-shadow:0 0 26px 8px color-mix(in srgb,var(--sun) 70%,transparent)}
+.ani.spot .tag{background:var(--sun)}
+@keyframes spot{20%{transform:translateY(-22%) scale(1.15)}45%{transform:translateY(0) scale(.95)}65%{transform:translateY(-8%) scale(1.05)}100%{transform:none}}
 #xStage.country .herd{top:50%;grid-template-rows:minmax(0,1fr)}
 .egg .shell,.egg .baby{width:clamp(78px,11vw,140px);aspect-ratio:1;overflow:visible;transform-origin:50% 100%}
 .egg .shell{position:relative;margin-bottom:-6px}
@@ -278,7 +283,7 @@ h1{font:700 clamp(34px,5.4vw,54px)/1.05 Fredoka,system-ui,sans-serif;letter-spac
       <h2 class="isle-name" id="xName"></h2>
       <div class="nav"><button class="btn" id="xBack">◀ Map</button></div>
       <div class="herd" id="xHerd"></div>
-      <div class="say" id="xSay" hidden aria-live="polite"><b id="xSayBig"></b><span id="xSaySmall"></span></div>
+      <div class="say" id="xSay" hidden aria-live="polite"><b id="xSayBig"></b><em id="xSayMid" hidden></em><span id="xSaySmall"></span></div>
     </div>
     <div class="bar"><button class="btn go" id="xHello">👋 Say hello</button><button class="btn go" id="xNew">🥚 New eggs</button><button class="btn" id="xAll">Hatch all</button><div class="meta"><span id="xInfo"></span></div></div>
   </section>
@@ -1045,6 +1050,21 @@ const COUNTRIES=[
    [['xtra:2','Kangaroo','','Kangaroo'],['wx:5','Koala','','Koala'],['wx:6','Platypus','','Platypus']])
 ];
 const COUNTRY=Object.fromEntries(COUNTRIES.map(c=>[c.id,c]));
+/* A short welcome in the local language, plus English for the caption and for tablets without that voice */
+const INTRO={
+ china:['你好！这里是中国。我们这里有熊猫、金丝猴和丹顶鹤。','Hello! This is China. Here we have pandas, golden monkeys and red-crowned cranes.'],
+ japan:['こんにちは！ここは日本です。サルとツルとコイがいます。','Hello! This is Japan. We have snow monkeys, cranes and koi fish.'],
+ india:['नमस्ते! यह भारत है। यहाँ बाघ, हाथी और मोर रहते हैं।','Hello! This is India. Tigers, elephants and peacocks live here.'],
+ egypt:['أهلاً! هذه مصر. عندنا الجمل والتمساح والصقر.','Hello! This is Egypt. We have camels, crocodiles and falcons.'],
+ kenya:['Jambo! Hii ni Kenya. Tuna simba, twiga na punda milia.','Hello! This is Kenya. We have lions, giraffes and zebras.'],
+ france:["Bonjour ! Ici, c'est la France. Nous avons des coqs, des chevaux et des canards.",'Hello! This is France. We have roosters, horses and ducks.'],
+ italy:["Ciao! Questa è l'Italia. Qui vivono lupi, capre e volpi.",'Hello! This is Italy. Wolves, goats and foxes live here.'],
+ uk:['Hello! This is the United Kingdom. Here we have foxes, owls and sheep.',''],
+ usa:['Hi there! This is the United States. We have bald eagles, bears and raccoons.',''],
+ mexico:['¡Hola! Esto es México. Aquí viven ajolotes, jaguares y águilas.','Hello! This is Mexico. Axolotls, jaguars and eagles live here.'],
+ brazil:['Olá! Aqui é o Brasil. Temos tucanos, araras e preguiças.','Hello! This is Brazil. We have toucans, macaws and sloths.'],
+ australia:["G'day, mate! This is Australia. We have kangaroos, koalas and platypuses.",'']
+};
 COUNTRIES.forEach(c=>{
   SCENE[c.id]={sky:`<circle cx="860" cy="70" r="40" fill="#fff6c2"/>${P.cloud(120,40,.8)}${P.cloud(560,30,.6)}`,
    far:WONDER[c.land](500,272,c.land==='bigben'||c.land==='eiffel'||c.land==='liberty'?.66:1),
@@ -1201,6 +1221,8 @@ function clockPose(sq,wob,boomOn,bk,now=0){
 }
 
 /* ---------- PAGES 2 + 3: country and egg stages ---------- */
+function hasVoice(lang){try{const p=lang.toLowerCase().slice(0,2);return speechSynthesis.getVoices().some(v=>(v.lang||'').toLowerCase().replace('_','-').startsWith(p))}catch(e){return false}}
+try{if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
 function speak(text,lang,rate=.9){
   try{if(!window.speechSynthesis)return false;const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=rate;u.pitch=1.15;
     const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.replace('_','-').toLowerCase().startsWith(lang.toLowerCase().slice(0,2)));if(v)u.voice=v;
@@ -1208,7 +1230,7 @@ function speak(text,lang,rate=.9){
 }
 try{window.speechSynthesis&&speechSynthesis.getVoices()}catch(e){}
 let eggs=[];
-function sayBubble(big,small){$('xSay').hidden=false;$('xSayBig').textContent=big;$('xSaySmall').textContent=small||'';clearTimeout(sayBubble.t);sayBubble.t=setTimeout(()=>$('xSay').hidden=true,3600)}
+function sayBubble(big,small,mid='',ms=3600){$('xSay').hidden=false;$('xSayBig').textContent=big;$('xSayMid').textContent=mid;$('xSayMid').hidden=!mid;$('xSaySmall').textContent=small||'';clearTimeout(sayBubble.t);sayBubble.t=setTimeout(()=>$('xSay').hidden=true,ms)}
 function renderX(){
   const id=state.xId,c=COUNTRY[id],e=EGG[id],d=c||e;
   $('xScene').innerHTML=scene(d);
@@ -1222,7 +1244,13 @@ function renderX(){
     setTimeout(()=>{if(state.view==='x'&&state.xId===id)hello()},500);
   }else newEggs();
 }
-function hello(){const c=COUNTRY[state.xId];if(!c)return;sayBubble(c.hello,c.roman);speak(c.hello,c.lang)}
+let spotT=[];
+function hello(){
+  const c=COUNTRY[state.xId];if(!c)return;const [loc,en]=INTRO[c.id];const native=hasVoice(c.lang)||c.lang.startsWith('en');
+  sayBubble(c.hello,[c.roman,en].filter(Boolean).join(' · '),loc,9000);
+  speak(native?loc:(en||loc),native?c.lang:'en-US',.88);
+  spotT.forEach(clearTimeout);spotT=[0,1,2].map(k=>setTimeout(()=>{const b=$('xHerd').children[k];if(!b||state.xId!==c.id)return;b.classList.remove('spot');void b.offsetWidth;b.classList.add('spot')},2200+k*1300));
+}
 function tapCountry(k){
   const c=COUNTRY[state.xId],[ref,loc,rom,en]=c.animals[k],x=byKey(ref);
   if(audio()){ac.resume();call(x.a,ac.currentTime+.02)}
