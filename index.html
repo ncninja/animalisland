@@ -298,6 +298,36 @@ h1{font:700 clamp(34px,5.4vw,54px)/1.05 Fredoka,system-ui,sans-serif;letter-spac
 #hScene .lid{transform-box:fill-box;transform-origin:100% 100%;transition:transform .4s}
 #hScene .open .lid{transform:rotate(30deg) translateX(30px)}
 #hScene .orb{transition:fill .4s}
+#hStage.ship{background:#0b1a2a}
+#hScene .swave{animation:swave 7s linear infinite}
+@keyframes swave{to{transform:translateX(160px)}}
+#hScene .bobship{transform-box:view-box;transform-origin:500px 380px;animation:bobship 4s ease-in-out infinite alternate}
+@keyframes bobship{from{transform:rotate(-1.5deg) translateY(0)}to{transform:rotate(1.5deg) translateY(6px)}}
+#hScene .fog{animation:fog 18s ease-in-out infinite alternate}
+@keyframes fog{to{transform:translateX(80px)}}
+#hScene .finswim{animation:fin 12s linear infinite}
+@keyframes fin{0%{transform:translateX(-60px)}100%{transform:translateX(1060px)}}
+#hScene .finswim.dive path{animation:dive 1.2s ease-in-out}
+@keyframes dive{50%{transform:translateY(40px)}}
+#hScene .twig{transform-box:fill-box;transform-origin:50% 100%;animation:twig 3s ease-in-out infinite alternate}
+@keyframes twig{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+#hScene .wave2 .twig{animation:twig .3s ease-in-out 6 alternate}
+#hScene .sail.flutter,#hScene .flag.flutter{transform-box:fill-box;transform-origin:0 50%;animation:flutter .6s ease-in-out 2}
+@keyframes flutter{30%{transform:skewY(4deg) scaleX(.96)}70%{transform:skewY(-4deg) scaleX(1.02)}}
+#hScene .flag{transform-box:fill-box;transform-origin:0 50%;animation:flagw 1.6s ease-in-out infinite alternate}
+@keyframes flagw{to{transform:skewY(6deg)}}
+#hScene .lglow{animation:pglow 2s ease-in-out infinite alternate}
+#hScene .lant.flare .lglow{animation:flare .8s ease-out;transform-box:fill-box;transform-origin:center}
+#hScene .lure{animation:pglow 1.4s ease-in-out infinite alternate}
+#hScene .angler.flash .lure{animation:flare .6s ease-out 2;transform-box:fill-box;transform-origin:center}
+#hScene .jelly{animation:floaty 3s ease-in-out infinite alternate}
+#hScene .eelw{animation:floaty 5s ease-in-out infinite alternate}
+#hScene .clid{transform-box:fill-box;transform-origin:0 100%;transition:transform .4s}
+#hScene .opened .clid{transform:rotate(-40deg)}
+#hScene .fire{animation:recoil .4s ease-out}
+@keyframes recoil{30%{transform:translateX(-14px)}}
+#hScene .drop path{animation:dropa 1.6s ease-in-out}
+@keyframes dropa{50%{transform:translateY(50px)}}
 #hScene .doorL{transform-origin:0 50%}
 #hScene .doorR{transform-origin:100% 50%}
 #hScene .open .doorL{transform:scaleX(.2)}
@@ -838,7 +868,7 @@ const LAYOUT={
 const WORLD={...LAYOUT.l};
 function useLayout(m){const L=LAYOUT[m],slots=Object.values(L.at);Object.assign(WORLD,L);WORLD.at={...L.at};
   COUNTRIES.forEach((c,i)=>WORLD.at[c.id]=slots[i]);
-  const ep=m==='p'?[[440,560],[1200,560],[440,1580],[1200,1580]]:[[600,480],[1640,480],[600,1210],[1640,1210]];EGGI.forEach((e,i)=>WORLD.at[e.id]=ep[i]);const gp=m==='p'?[[440,420],[1200,420],[440,1100],[1200,1100],[440,1780],[1200,1780]]:[[400,470],[1120,470],[1840,470],[400,1200],[1120,1200],[1840,1200]];GAMES.forEach((g,i)=>WORLD.at[g.id]=gp[i]);WORLD.at.castle=[L.w/2,L.h/2-60]}
+  const ep=m==='p'?[[440,560],[1200,560],[440,1580],[1200,1580]]:[[600,480],[1640,480],[600,1210],[1640,1210]];EGGI.forEach((e,i)=>WORLD.at[e.id]=ep[i]);const gp=m==='p'?[[440,420],[1200,420],[440,1100],[1200,1100],[440,1780],[1200,1780]]:[[400,470],[1120,470],[1840,470],[400,1200],[1120,1200],[1840,1200]];GAMES.forEach((g,i)=>WORLD.at[g.id]=gp[i]);WORLD.at.castle=m==='p'?[L.w/2,L.h*.28]:[L.w*.28,L.h/2-60];WORLD.at.ship=m==='p'?[L.w/2,L.h*.68]:[L.w*.72,L.h/2-40]}
 /* Special islands: they borrow animals from every other island */
 const SPECIAL={
  stampede:{id:'stampede',name:'Stampede Island',blurb:'Pick a herd and run together',max:Infinity,def:['farm:5','safari:3','safari:1','ice:5','stone:2','farm:0'],
@@ -892,12 +922,12 @@ function renderMap(){
      <path d="M-190 26C-190-36-100-64 0-64S190-36 190 26 100 92 0 92-190 88-190 26Z" fill="${i.ground}"/>
      ${MINI[i.id]}
     </g>
-    ${(GAME[i.id]||i.id==='castle'?['hw-0','hw-1','hw-3']:COUNTRY[i.id]?COUNTRY[i.id].animals.map(a=>a[0].replace(':','-')):EGG[i.id]?[]:SPECIAL[i.id]?(i.id==='clock'?[]:state.sp[i.id].slice(0,3).map(s=>s.replace(':','-'))):[0,2,4].map(k=>i.id+'-'+k)).map((ref,j)=>`<use href="#sp-${ref}" x="${-118+j*80}" y="${-36+(j%2)*14}" width="76" height="76"/>`).join('')}
+    ${(GAME[i.id]?[]:i.id==='castle'?['hw-0','hw-1','hw-3']:i.id==='ship'?['hw-9','hw-10','hw-12']:COUNTRY[i.id]?COUNTRY[i.id].animals.map(a=>a[0].replace(':','-')):EGG[i.id]?[]:SPECIAL[i.id]?(i.id==='clock'?[]:state.sp[i.id].slice(0,3).map(s=>s.replace(':','-'))):[0,2,4].map(k=>i.id+'-'+k)).map((ref,j)=>`<use href="#sp-${ref}" x="${-118+j*80}" y="${-36+(j%2)*14}" width="76" height="76"/>`).join('')}
     <g class="lab" transform="translate(0 150)"><rect x="${-Math.max(130,(i.label||i.name).length*8.6+24)}" y="-28" width="${Math.max(260,(i.label||i.name).length*17.2+48)}" height="56" rx="28" fill="#fff" stroke="${O}" stroke-width="5"/><text y="10" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="30" fill="${O}">${i.label||i.name}</text></g>
     ${n?`<g transform="translate(118 122)"><circle r="24" fill="#ffd23f" stroke="${O}" stroke-width="5"/><text y="9" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="24" fill="${O}">♪${n}</text></g>`:''}
    </g></g>`}).join('')}`;
 }
-function pageTiles(){return state.page===1?COUNTRIES.map(c=>({...c,label:`${c.flag} ${c.name}`})):state.page===2?EGGI.map(e=>({...e,sz:1.3})):state.page===3?GAMES.map(g=>({...g,sz:1.1})):state.page===4?[{...HWCAST,sz:2.1}]:[...ISLANDS,...Object.values(SPECIAL)]}
+function pageTiles(){return state.page===1?COUNTRIES.map(c=>({...c,label:`${c.flag} ${c.name}`})):state.page===2?EGGI.map(e=>({...e,sz:1.3})):state.page===3?GAMES.map(g=>({...g,sz:1.1})):state.page===4?[{...HWCAST,sz:1.6},{...HWSHIP,sz:1.6}]:[...ISLANDS,...Object.values(SPECIAL)]}
 function renderMini(){
   $('miniSvg').innerHTML=`${[...ISLANDS,...Object.values(SPECIAL)].map(i=>{const [x,y]=WORLD.at[i.id];return `<ellipse cx="${x}" cy="${y+10}" rx="200" ry="95" fill="${i.ground}" stroke="${O}" stroke-width="22"/>`}).join('')}<rect id="miniCam" fill="none" stroke="#ffd23f" stroke-width="30" rx="40"/>`;
 }
@@ -1075,7 +1105,7 @@ function render(){
   $('play').textContent=timer?'■ Stop':'▶ Play song';
   $('count').textContent=`${n} of ${isl.animals.length} singing`;
   $('tempo').textContent=`${isl.bpm} bpm`;
-  $('sub').textContent=state.view==='x'?(COUNTRY[state.xId]?'Meet the animals and hear how people say hello here.':'Crack the eggs to see which dinosaurs hatch.'):state.view==='world'?['Pick an island on the map to visit its animals.','Tour the world: tap a country to visit.','Find the dinosaur eggs: tap an island.','Simple, calm games: tap one to play.','A friendly spooky castle: tap it to go in.'][state.page||0]:state.view==='h'?'Tap everything: windows, pumpkins, the door, the moon and all the friends.':state.view==='g'?'Play at your own pace. There is no wrong answer here.':state.view==='special'?(state.spId==='stampede'?'Choose a herd from every island and let them run.':'Choose who climbs the clock, then listen for the strikes.'):'Tap an animal, write its tune on the staff, then save it to the island song.';
+  $('sub').textContent=state.view==='x'?(COUNTRY[state.xId]?'Meet the animals and hear how people say hello here.':'Crack the eggs to see which dinosaurs hatch.'):state.view==='world'?['Pick an island on the map to visit its animals.','Tour the world: tap a country to visit.','Find the dinosaur eggs: tap an island.','Simple, calm games: tap one to play.','A spooky castle and a pirate ship: tap one to go in.'][state.page||0]:state.view==='h'?'Tap everything: windows, pumpkins, the door, the moon and all the friends.':state.view==='g'?'Play at your own pace. There is no wrong answer here.':state.view==='special'?(state.spId==='stampede'?'Choose a herd from every island and let them run.':'Choose who climbs the clock, then listen for the strikes.'):'Tap an animal, write its tune on the staff, then save it to the island song.';
 }
 function bounce(k,notes=true){
   const b=$('ani-'+k);if(!b)return;
@@ -1089,7 +1119,7 @@ let busy=false;
 function enterIsle(id){
   if(COUNTRY[id]||EGG[id]){enterX(id);return}
   if(GAME[id]){enterG(id);return}
-  if(id==='castle'){enterH();return}
+  if(id==='castle'||id==='ship'){enterH(id);return}
   if(busy)return;busy=true;const sp=!!SPECIAL[id];if(sp)state.spId=id;else state.isle=id;
   animVB(cam,isleBox(id),700,()=>{
     const v=sp?$('spView'):$('isleView');
@@ -1100,7 +1130,7 @@ function enterIsle(id){
   });
 }
 function showWorld(){
-  if(busy)return;busy=true;const fid=state.view==='special'?state.spId:state.view==='x'?state.xId:state.view==='g'?state.gId:state.view==='h'?'castle':state.isle;gClear();clearTimeout(hwMusicTO);if(master)master.gain.value=.55;try{speechSynthesis.cancel()}catch(e){}
+  if(busy)return;busy=true;const fid=state.view==='special'?state.spId:state.view==='x'?state.xId:state.view==='g'?state.gId:state.view==='h'?state.hId:state.isle;gClear();clearTimeout(hwMusicTO);if(master)master.gain.value=.55;try{speechSynthesis.cancel()}catch(e){}
   stop();spStop();closeComp();state.view='world';
   $('isleView').hidden=true;$('spView').hidden=true;$('xView').hidden=true;$('gView').hidden=true;$('hView').hidden=true;$('worldView').hidden=false;
   mapMode=$('world').clientWidth<640?'p':'l';useLayout(mapMode);renderMap();
@@ -1315,13 +1345,13 @@ function castleScene(){
 let hwMusicTO=0,hwMusic=true,hwLights=true;
 function hwTune(){
   if(!ac||!hwMusic||state.view!=='h')return;const u=.32,t0=ac.currentTime+.06;let t=t0;
-  const mel=[[9,1],[12,1],[16,1],[15,2],[12,1],[14,1],[11,1],[12,2],[9,1],[7,1],[9,1],[12,1],[11,1],[8,1],[9,3],[-99,1]];
+  const mel=state.hId==='ship'?[[5,1],[5,1],[5,1],[5,1],[5,1],[5,1],[5,1],[1,1],[5,1],[8,2],[-99,1],[3,1],[3,1],[3,1],[3,1],[3,1],[3,1],[3,1],[0,1],[3,1],[7,2],[-99,1],[5,1],[5,1],[5,1],[5,1],[5,1],[5,1],[5,1],[7,1],[8,1],[10,2],[8,1],[7,1],[5,1],[3,1],[1,3],[-99,1]]:[[9,1],[12,1],[16,1],[15,2],[12,1],[14,1],[11,1],[12,2],[9,1],[7,1],[9,1],[12,1],[11,1],[8,1],[9,3],[-99,1]];
   mel.forEach(([c,n])=>{if(c>-50){const f=220*2**(c/12);one({w:'sine',f:[f]},t,Math.max(.4,n*u*1.3),.16,1);one({w:'sine',f:[f*2]},t,.3,.03,1)}t+=n*u});
-  for(let b=t0,i=0;b<t-.01;b+=3*u,i++)one({w:'triangle',f:[[110,82.41,98,82.41][i%4]],fl:['lowpass',380,.7]},b,u*1.5,.14,1);
+  for(let b=t0,i=0;b<t-.01;b+=3*u,i++)one({w:'triangle',f:[(state.hId==='ship'?[146.83,130.81,116.54,130.81]:[110,82.41,98,82.41])[i%4]],fl:['lowpass',380,.7]},b,u*1.5,.14,1);
   hwMusicTO=setTimeout(hwTune,(t-ac.currentTime-.06)*1000);
 }
-const HWSAY={skeleton:'Rattle rattle!',monster:'Hi! Wanna play?',owl:'Hoo hoo!',wolf:'Awoooo!',bathang:'Squeak!',web:'Wheee!',coffin:'Peekaboo!',grave:'Boo!',bucket:'Candy time!',ball:'Ooooh, magic!',candle:'Whoosh!',garland:'Wiggle!',vampire:'Bleh bleh!',ghost:'Boo!',mummy:'Mmm-mmm!',cat:'Meow!',frankie:'Hello friend!',witch:'Hee hee hee!',spider:'Wiggle wiggle!',pumpkin:'Boo!',moon:'Bats away!',cauldron:'Bubble bubble!',door:'Knock knock!'};
-const HWREF={skeleton:'hw:7',monster:'hw:8',owl:'wild:1',wolf:'wild:0',bathang:'creepy:1',coffin:'hw:0',vampire:'hw:0',ghost:'hw:1',pumpkin:'hw:2',cat:'hw:3',mummy:'hw:4',frankie:'hw:5',witch:'hw:6',spider:'creepy:0'};
+const HWSAY={captain:'Arrr, ahoy matey!',ghostpirate:'Yo ho ho!',skelpirate:'Shiver me timbers!',parrot:'Pieces of eight!',cannon:'BOOM!',chest:'Treasure!',sail:'Whoosh!',flag:'Yo ho!',lantern:'Glow!',anchor:'Clank clank!',shark:'Chomp chomp!',angler:'Blink blink!',jelly:'Wobble wobble!',puffer:'Puff!',eel:'Wiggle!',tentacle:'Splish splash!',rock:'Arrr!',skeleton:'Rattle rattle!',monster:'Hi! Wanna play?',owl:'Hoo hoo!',wolf:'Awoooo!',bathang:'Squeak!',web:'Wheee!',coffin:'Peekaboo!',grave:'Boo!',bucket:'Candy time!',ball:'Ooooh, magic!',candle:'Whoosh!',garland:'Wiggle!',vampire:'Bleh bleh!',ghost:'Boo!',mummy:'Mmm-mmm!',cat:'Meow!',frankie:'Hello friend!',witch:'Hee hee hee!',spider:'Wiggle wiggle!',pumpkin:'Boo!',moon:'Bats away!',cauldron:'Bubble bubble!',door:'Knock knock!'};
+const HWREF={captain:'hw:9',ghostpirate:'hw:10',skelpirate:'hw:7',parrot:'jungle:0',shark:'hw:12',angler:'hw:11',jelly:'hw:13',puffer:'hw:14',eel:'hw:15',skeleton:'hw:7',monster:'hw:8',owl:'wild:1',wolf:'wild:0',bathang:'creepy:1',coffin:'hw:0',vampire:'hw:0',ghost:'hw:1',pumpkin:'hw:2',cat:'hw:3',mummy:'hw:4',frankie:'hw:5',witch:'hw:6',spider:'creepy:0'};
 function hwBubble(t){const b=$('hSay');b.textContent=t;b.hidden=false;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');clearTimeout(hwBubble.t);hwBubble.t=setTimeout(()=>b.hidden=true,1600)}
 function hwBats(n=6){const L=$('hFx');for(let i=0;i<n;i++){const s=document.createElement('span');s.className='hbat';s.textContent='🦇';s.style.cssText=`left:${80+Math.random()*10}%;top:${12+Math.random()*10}%;--dx:${-60-Math.random()*40}vw;--dy:${-10+Math.random()*30}vh;animation-delay:${i*.12}s`;L.appendChild(s);setTimeout(()=>s.remove(),3200)}}
 function hwCandy(x,y){const L=$('hFx');for(let i=0;i<6;i++){const s=document.createElement('span');s.className='hcandy';s.textContent=pick(['🍬','🍭','🍫','⭐']);s.style.cssText=`left:${x}px;top:${y}px;--dx:${(Math.random()-.5)*200}px;--dy:${-80-Math.random()*120}px`;L.appendChild(s);setTimeout(()=>s.remove(),1300)}}
@@ -1329,8 +1359,14 @@ function hwTap(e){
   const g=e.target.closest('[data-act]');if(!g)return;const act=g.dataset.act,r=$('hStage').getBoundingClientRect();
   const bt=g.hasAttribute('transform')?g.firstElementChild:g;if(bt){bt.classList.remove('boing');void bt.getBoundingClientRect();bt.classList.add('boing')}
   if(audio())ac.resume();
-  if(act==='win'){const st=((+g.dataset.s||0)+1)%3;g.dataset.s=st;g.classList.toggle('off',st===2);g.querySelector('.peep').setAttribute('opacity',st===1?'1':'0');softPop();if(st===1){const x=byKey('hw:'+(+g.dataset.i%7));setTimeout(()=>kidCall(x.a,.4),150);hwBubble(x.a.n+'!')}addHwStar();return}
+  if(act==='win'){const st=((+g.dataset.s||0)+1)%3;g.dataset.s=st;g.classList.toggle('off',st===2);g.querySelector('.peep').setAttribute('opacity',st===1?'1':'0');softPop();if(st===1){const x=byKey('hw:'+(state.hId==='ship'?[9,10,7,9,10,7][+g.dataset.i]:+g.dataset.i%7));setTimeout(()=>kidCall(x.a,.4),150);hwBubble(x.a.n+'!')}addHwStar();return}
   if(act==='door'){g.classList.add('open');softPop();setTimeout(()=>{const s=$('hFx'),gh=document.createElement('span');gh.className='hghost';gh.innerHTML=spr('hw:1');s.appendChild(gh);kidCall(byKey('hw:1').a,.4);setTimeout(()=>gh.remove(),2600)},350);setTimeout(()=>g.classList.remove('open'),2600)}
+  const fx=c=>{g.classList.remove(c);void g.getBoundingClientRect();g.classList.add(c)};
+  if(act==='cannon'){fx('fire');boom(ac?ac.currentTime+.02:0);const s=document.createElement('span');s.className='hcandy';s.textContent='💨';s.style.cssText=`left:${e.clientX-r.left+30}px;top:${e.clientY-r.top-20}px;--dx:120px;--dy:-40px;font-size:60px`;$('hFx').appendChild(s);setTimeout(()=>s.remove(),1300)}
+  if(act==='chest'){fx('opened');for(let i=0;i<10;i++){const s=document.createElement('span');s.className='hcandy';s.textContent=pick(['🪙','💎','🪙','⭐']);s.style.cssText=`left:${e.clientX-r.left}px;top:${e.clientY-r.top}px;--dx:${(Math.random()-.5)*240}px;--dy:${-90-Math.random()*140}px`;$('hFx').appendChild(s);setTimeout(()=>s.remove(),1300)}chime()}
+  if(act==='sail')fx('flutter');if(act==='flag')fx('flutter');if(act==='lantern')fx('flare');if(act==='anchor')fx('drop');if(act==='shark')fx('dive');if(act==='tentacle')fx('wave2');if(act==='eel')fx('jig');if(act==='angler')fx('flash');
+  if(act==='jelly'){g.style.filter=`hue-rotate(${Math.floor(Math.random()*300)}deg)`;}
+  if(act==='puffer'){const u=g.querySelector('use'),big=!g.classList.toggle('big')?0:1,cx=542,cy=472;u.setAttribute('transform',big?`translate(${cx} ${cy}) scale(1.5) translate(${-cx} ${-cy})`:'')}
   if(act==='bathang'){g.classList.add('gone');hwBats(2);setTimeout(()=>g.classList.remove('gone'),3500)}
   if(act==='web'){g.classList.remove('drop');void g.getBoundingClientRect();g.classList.add('drop');kidCall(byKey('creepy:0').a,.4)}
   if(act==='coffin'){g.classList.add('open');hwBats(4);setTimeout(()=>g.classList.remove('open'),2600)}
@@ -1348,13 +1384,75 @@ function hwTap(e){
 }
 let hwStars=0;function addHwStar(){hwStars++;$('hStars').textContent='🎃 '+hwStars}
 function renderH(){
-  $('hScene').innerHTML=castleScene();$('hStage').classList.toggle('lightsoff',!hwLights);
+  const ship=state.hId==='ship';$('hScene').innerHTML=ship?shipScene():castleScene();$('hName').innerHTML=ship?'Pirate Ship<span>Tap everything, matey!</span>':'Spooky Castle<span>Tap everything!</span>';$('hStage').classList.toggle('ship',ship);$('hStage').classList.toggle('lightsoff',!hwLights);
   try{$('hScene').unpauseAnimations()}catch(e){}
   clearTimeout(hwMusicTO);if(hwMusic&&audio()){ac.resume();hwTune()}
 }
-function enterH(){
-  if(busy)return;busy=true;
-  animVB(cam,isleBox('castle'),700,()=>{state.view='h';$('worldView').hidden=true;const v=$('hView');v.hidden=false;v.classList.remove('enter');void v.offsetWidth;v.classList.add('enter');hwStars=0;$('hStars').textContent='🎃 0';renderH();render();busy=false;$('hBack').focus({preventScroll:true})});
+function enterH(id='castle'){
+  if(busy)return;busy=true;state.hId=id;
+  animVB(cam,isleBox(id),700,()=>{state.view='h';$('worldView').hidden=true;const v=$('hView');v.hidden=false;v.classList.remove('enter');void v.offsetWidth;v.classList.add('enter');hwStars=0;$('hStars').textContent='🎃 0';renderH();render();busy=false;$('hBack').focus({preventScroll:true})});
+}
+
+/* ---------- SPOOKY PIRATE SHIP on a dark sea ---------- */
+HW.animals.push(
+ {n:'Captain',role:'call',s:{w:'sawtooth',f:[200,160,240],d:.6,v:[6,10],fl:['lowpass',900,2]}},
+ {n:'Ghost pirate',role:'call',s:{w:'sine',f:[420,300,460,280],d:1.2,v:[5,30]}},
+ {n:'Anglerfish',role:'call',s:{w:'sine',f:[200,900],d:.25,r:2,g:.08}},
+ {n:'Shark',role:'call',s:{w:'sawtooth',f:[90,70],d:.8,n:.4,fl:['lowpass',300,2]}},
+ {n:'Jellyfish',role:'call',s:{w:'sine',f:[1200,1600,1300],d:.6,v:[8,40]}},
+ {n:'Pufferfish',role:'call',s:{w:'sine',f:[300,700],d:.3}},
+ {n:'Eel',role:'call',s:{w:'sine',f:[260,420,260,420],d:.7,v:[12,30]}});
+SPR.hw.push(
+ `${dub('M86 80c10 4 14 12 12 20','#c9ced6',5)}<path d="M28 112c2-30 14-46 32-46s30 16 32 46z" fill="#1d4ed8"/><path d="M48 70h24v42H48z" fill="#fff"/><circle cx="60" cy="48" r="22" fill="#ffd6b8"/><path d="M42 54c4 16 32 16 36 0v12c-6 12-30 12-36 0z" fill="#8a3b2a"/><path d="M28 34h64l-6-14c-10-12-42-12-52 0z" fill="#2b2d42"/><path d="M54 24l6 6 6-6M56 30l8-8M64 30l-8-8" fill="none" stroke="#fff" stroke-width="2"/><path d="M48 44h10v8H48z" fill="${O}"/><path d="M40 42l30-4" fill="none" stroke-width="2"/>${eye(68,46,4)}<path d="M54 58q6 4 12 0" fill="none" stroke-width="3"/>`,
+ `<path d="M24 108V54c0-22 16-38 36-38s36 16 36 38v54l-12-10-12 10-12-10-12 10-12-10z" fill="#bfe8ff" opacity=".9"/><path d="M26 44c4-18 22-28 34-28s30 10 34 28z" fill="#e63946"/><circle cx="84" cy="44" r="6" fill="#e63946"/><path d="M90 46l10 6M90 44l10-2" fill="none" stroke="#e63946" stroke-width="4"/><path d="M42 56h14v8H42z" fill="${O}"/><path d="M38 54l28-4" fill="none" stroke-width="2"/>${eye(70,60,5)}<path d="M50 76q10 6 20 0" fill="none" stroke-width="3"/>`,
+ `${dub('M70 40c10-16 26-20 30-14','#3a2f55',3)}<circle cx="100" cy="26" r="9" fill="#ffe94a"/><path d="M14 64l18 14-18 14z" fill="#3a2f55"/><ellipse cx="62" cy="76" rx="42" ry="32" fill="#4a3a6a"/><path d="M70 88l6 10 6-10 6 10 6-10 4 6c-12 8-30 10-40 4z" fill="#fff" stroke-width="2"/>${eye(78,66,8)}`,
+ `<path d="M4 80c20-26 56-36 90-26l22-10-6 22c4 6 4 12 0 18l6 22-22-10c-34 10-70 0-90-16z" fill="#7d8ba6"/><path d="M50 52l12-30 14 34z" fill="#7d8ba6"/><path d="M20 86c26 10 60 12 84 0-24 18-60 18-84 0z" fill="#e6eef8"/><path d="M80 82l4 6 4-6 4 6 4-6" fill="none" stroke="#fff" stroke-width="2"/>${eye(84,70,5)}`,
+ `${[30,44,58,72,86].map((x,i)=>dub(`M${x} 70c${i%2?6:-6} 14 ${i%2?-6:6} 26 0 40`,'#e5a3ff',4)).join('')}<path d="M22 72c0-30 18-50 38-50s38 20 38 50z" fill="#c77dff"/><circle cx="44" cy="40" r="6" fill="#f3d9ff" stroke="none"/>${eye(50,56,5)}${eye(70,56,5)}<path d="M54 64q6 4 12 0" fill="none" stroke-width="2"/>`,
+ `${[0,45,90,135,180,225,270,315].map(a=>`<path transform="rotate(${a} 60 64)" d="M60 22l5 12h-10z" fill="#e9c46a"/>`).join('')}<circle cx="60" cy="64" r="36" fill="#f4d35e"/><path d="M24 64l-14-12v24z" fill="#f4d35e"/><ellipse cx="60" cy="80" rx="22" ry="12" fill="#fff4c2" stroke="none"/>${eye(48,56,6)}${eye(72,56,6)}<ellipse cx="60" cy="74" rx="6" ry="5" fill="#e76f51"/>`,
+ `${dub('M14 90c16-30 30 30 46 0s30 30 46 0','#57cc99',18)}<circle cx="106" cy="88" r="12" fill="#57cc99"/>${eye(108,84,4)}<path d="M110 94h8" fill="none" stroke-width="2"/>`);
+const HWSHIP={id:'ship',name:'Pirate Ship',ground:'#0f2a3a',edge:'#2f5a6a',sky:['#0b1a2a','#2a3a55'],pad:['#2f5a6a','#0b1a2a']};
+MINI.ship=`${G(0,40,.38,`<path d="M-300-40h600l-60 90h-480z" fill="#5a3a24"/><rect x="-120" y="-360" width="16" height="320" fill="#3a2414"/><rect x="104" y="-360" width="16" height="320" fill="#3a2414"/><path d="M-250-320h240v200h-240zM10-320h240v200H10z" fill="#d9cdb0" opacity=".9"/><path d="M104-360h80v50h-80z" fill="${O}"/><circle cx="144" cy="-338" r="10" fill="#fff"/>`)}${G(-170,30,.6,`<path d="M0 0c-10-40 20-60 10-100" fill="none" stroke="${O}" stroke-width="22" stroke-linecap="round"/><path d="M0 0c-10-40 20-60 10-100" fill="none" stroke="#9b5de5" stroke-width="14" stroke-linecap="round"/>`)}`;
+function shipScene(){
+  const port=(x,i)=>`<g data-act="win" data-i="${i}" transform="translate(${x} 318)"><circle r="19" fill="#2b2140" stroke="${O}" stroke-width="5"/><circle class="lit" r="15" fill="#ffd23f"/><g class="peep" opacity="0"><use href="#sp-hw-${[9,10,7,9,10,7][i]}" x="-15" y="-15" width="30" height="30"/></g></g>`;
+  const stars=Array.from({length:30},(_,i)=>`<circle class="tw" style="animation-delay:${(i*.41)%3}s" cx="${(i*131)%1000}" cy="${(i*47)%200}" r="${1.5+(i%3)}" fill="#fff"/>`).join('');
+  const wave=(y,c,d)=>`<path class="swave" style="animation-duration:${d}s" d="M-200 ${y}${Array.from({length:16},(_,i)=>` q40 -18 80 0`).join('')}V560H-200z" fill="${c}" stroke="${O}" stroke-width="4"/>`;
+  const tent=(x,s,flip,i)=>`<g class="tapme tent" data-act="tentacle" data-i="${i}"><g transform="translate(${x} 560) scale(${flip?-s:s} ${s})"><g class="twig" style="animation-delay:${-i*.7}s"><path d="M0 0c-20-80 40-120 10-200s20-90 40-70" fill="none" stroke="${O}" stroke-width="46" stroke-linecap="round"/><path d="M0 0c-20-80 40-120 10-200s20-90 40-70" fill="none" stroke="#9b5de5" stroke-width="34" stroke-linecap="round"/>${[[2,-40],[14,-90],[22,-140],[12,-190],[30,-250]].map(([a,b])=>`<circle cx="${a+10}" cy="${b}" r="6" fill="#e5a3ff" stroke="${O}" stroke-width="2"/>`).join('')}</g></g></g>`;
+  return `<defs><linearGradient id="ssky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1a2a"/><stop offset="1" stop-color="#2f4a5a"/></linearGradient><linearGradient id="ssea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14323f"/><stop offset="1" stop-color="#050d14"/></linearGradient><radialGradient id="glow2"><stop offset="0" stop-color="#ffe94a" stop-opacity=".8"/><stop offset="1" stop-color="#ffe94a" stop-opacity="0"/></radialGradient></defs>
+  <rect width="1000" height="560" fill="url(#ssky)"/>${stars}
+  <g data-act="moon" class="tapme"><circle cx="150" cy="80" r="70" fill="url(#glow2)" opacity=".5"/><circle cx="150" cy="80" r="44" fill="#e8f0d8" stroke="${O}" stroke-width="5"/><circle cx="138" cy="70" r="7" fill="#cfd8bf"/><circle cx="164" cy="94" r="5" fill="#cfd8bf"/></g>
+  <g class="fog"><path d="M-100 230c80-30 160 10 240-10s140-30 220 0 160 20 240-10 160-10 260 10v40H-100z" fill="#cfd8e8" opacity=".12"/></g>
+  <g class="flyA">${P.batSil(0,70,1.1)}${P.batSil(-50,50,.8)}</g>
+  <rect y="330" width="1000" height="230" fill="url(#ssea)"/>
+  <g class="tapme" data-act="rock"><path d="M-10 400c10-50 60-70 100-50 20 20 20 40 10 60z" fill="#2a2f3a" stroke="${O}" stroke-width="5"/><circle cx="50" cy="372" r="14" fill="#f3efe0" stroke="${O}" stroke-width="3"/><circle cx="45" cy="370" r="3" fill="${O}"/><circle cx="55" cy="370" r="3" fill="${O}"/></g>
+  <g class="bobship"><g stroke="${O}" stroke-width="6" stroke-linejoin="round">
+   <rect x="372" y="40" width="16" height="250" fill="#3a2414"/><rect x="612" y="20" width="16" height="270" fill="#3a2414"/>
+   <g data-act="sail" class="tapme sail"><path d="M260 80q120-20 240 0v150q-120 20-240 0z" fill="#d9cdb0"/><path d="M300 110l20 30-30 20M440 100l-20 40 30 20M370 180l-6 30" fill="none" stroke="#a89a78" stroke-width="3"/><circle cx="380" cy="150" r="30" fill="#2b2d42" stroke-width="3"/><circle cx="370" cy="146" r="7" fill="#d9cdb0" stroke="none"/><circle cx="390" cy="146" r="7" fill="#d9cdb0" stroke="none"/><path d="M372 162h16" stroke="#d9cdb0" stroke-width="3"/></g>
+   <g data-act="sail" class="tapme sail"><path d="M520 60q100-20 200 0v160q-100 20-200 0z" fill="#d9cdb0"/><path d="M560 90l-20 40 30 20M680 120l-20 30" fill="none" stroke="#a89a78" stroke-width="3"/></g>
+   <g data-act="flag" class="flag tapme"><path d="M628 20h70l-10 18 10 18h-70z" fill="#2b2d42"/><circle cx="660" cy="34" r="8" fill="#fff"/><path d="M650 48l20-6M650 42l20 6" stroke="#fff" stroke-width="3"/></g>
+   <path d="M352 50h56l-6 24h-44z" fill="#5a3a24"/>
+   <path d="M150 260h700c-20 60-60 110-120 120H260c-60-10-100-60-110-120z" fill="#5a3a24"/>
+   <path d="M150 260h700" stroke-width="8"/><path d="M170 290h660M200 330h600" fill="none" stroke="#3a2414" stroke-width="4"/>
+   <path d="M150 260l-60-50 40-6 40 56zM850 260l40-70 30 10-40 60z" fill="#5a3a24"/>
+  </g>
+  ${[290,370,450,530,610,690].map((x,i)=>port(x,i)).join('')}
+  <g class="tapme" data-act="parrot"><use href="#sp-jungle-0" x="345" y="-6" width="64" height="64"/></g>
+  <g class="tapme bob2" data-act="captain"><use href="#sp-hw-9" x="200" y="160" width="104" height="104"/></g>
+  <g class="tapme bob2" style="animation-delay:-.7s" data-act="skelpirate"><use href="#sp-hw-7" x="700" y="176" width="88" height="88"/><path d="M724 188q20-14 40 0v6h-40z" fill="#e63946" stroke="${O}" stroke-width="3"/></g>
+  <g class="tapme" data-act="chest"><path d="M450 260v-34h70v34z" fill="#8a5a2b" stroke="${O}" stroke-width="4"/><path class="clid" d="M446 228q39-24 78 0z" fill="#a0673a" stroke="${O}" stroke-width="4"/><rect x="478" y="232" width="14" height="14" fill="#ffd23f" stroke="${O}" stroke-width="2"/></g>
+  <g class="tapme" data-act="cannon"><rect x="780" y="290" width="70" height="26" rx="12" fill="#2b2d42" stroke="${O}" stroke-width="4"/><circle cx="850" cy="303" r="9" fill="#111" stroke="${O}" stroke-width="3"/></g>
+  ${[[200,190],[800,170]].map(([x,y],i)=>`<g class="tapme lant" data-act="lantern" data-i="${i}"><path d="M${x} ${y-30}v14" stroke="${O}" stroke-width="3"/><circle cx="${x}" cy="${y+6}" r="30" fill="url(#glow2)" class="lglow"/><rect x="${x-12}" y="${y-16}" width="24" height="32" rx="5" fill="#ffd23f" stroke="${O}" stroke-width="4"/></g>`).join('')}
+  </g>
+  <g class="floaty" data-act="ghostpirate"><use href="#sp-hw-10" x="830" y="70" width="110" height="110"/></g>
+  <g class="tapme" data-act="anchor"><path d="M870 330v70" stroke="#c9ced6" stroke-width="6" stroke-dasharray="6 4"/><path d="M870 400v40M850 420q20 30 40 0M852 410h36" fill="none" stroke="${O}" stroke-width="12" stroke-linecap="round"/><path d="M870 400v40M850 420q20 30 40 0M852 410h36" fill="none" stroke="#8d99ae" stroke-width="6" stroke-linecap="round"/></g>
+  ${wave(350,'#1d4a5a',7)}
+  <g class="finswim" data-act="shark"><path d="M0 352l22-40 18 40z" fill="#7d8ba6" stroke="${O}" stroke-width="4"/></g>
+  <g class="tapme angler" data-act="angler"><use href="#sp-hw-11" x="60" y="410" width="110" height="110"/><circle class="lure" cx="170" cy="438" r="18" fill="url(#glow2)"/></g>
+  <g class="tapme jelly" data-act="jelly"><use href="#sp-hw-13" x="300" y="420" width="90" height="90"/></g>
+  <g class="tapme puff" data-act="puffer"><use href="#sp-hw-14" x="500" y="430" width="84" height="84"/></g>
+  <g class="tapme eelw" data-act="eel"><use href="#sp-hw-15" x="640" y="410" width="120" height="120"/></g>
+  ${[0,1,2,3].map(i=>`<circle class="bub2" style="animation-delay:${i*.7}s;animation-duration:3s" cx="${240+i*170}" cy="540" r="${5+i%2*3}" fill="none" stroke="#9fd6ff" stroke-width="2"/>`).join('')}
+  ${tent(40,.9,false,0)}${tent(990,.8,true,1)}
+  ${wave(552,'#0f2a3a',9)}`;
 }
 
 const ALL=[...ISLANDS,EXTRA,WX,DN,HW].flatMap(i=>i.animals.map((a,k)=>({key:i.id+':'+k,isl:i,k,a})));
@@ -1549,7 +1647,7 @@ function goPage(n){
   pagerUI();render();
 }
 function pagerUI(){
-  $('chip').textContent=[`Drag to explore · tap an island to sail there`,`World Tour · tap a country to say hello`,`Dino Eggs · tap an island, then hatch the eggs`,`Play Time · tap a game to play`,`Halloween · tap the castle to go inside`][state.page];
+  $('chip').textContent=[`Drag to explore · tap an island to sail there`,`World Tour · tap a country to say hello`,`Dino Eggs · tap an island, then hatch the eggs`,`Play Time · tap a game to play`,`Halloween · tap the castle or the pirate ship`][state.page];
   $('dots').innerHTML=PAGES.map((n,i)=>`<button aria-current="${i===state.page}">${n}</button>`).join('');
 }
 
@@ -1751,7 +1849,7 @@ function boot(saved){
   ISLANDS.forEach(i=>{on[i.id]=i.animals.map((_,k)=>!!(saved?.on?.[i.id]?.[k]??(i.id==='farm'&&[0,1,2].includes(k))));
     pat[i.id]=i.animals.map((_,k)=>ok(saved?.pat?.[i.id]?.[k]))});
   const okKeys=(a,d)=>Array.isArray(a)?a.filter(k=>typeof k==='string'&&byKey(k)).slice(0,d.max):d.def.slice();
-  state={isle:ISLANDS.some(i=>i.id===saved?.isle)?saved.isle:'farm',view:saved?.view==='isle'?'isle':'world',on,pat,solo:null,spId:null,xId:null,gId:null,page:0,clockKey:0,ckMusic:false,
+  state={isle:ISLANDS.some(i=>i.id===saved?.isle)?saved.isle:'farm',view:saved?.view==='isle'?'isle':'world',on,pat,solo:null,spId:null,xId:null,gId:null,hId:'castle',page:0,clockKey:0,ckMusic:false,
     sp:{stampede:okKeys(saved?.sp?.stampede,SPECIAL.stampede),clock:okKeys(saved?.sp?.clock,SPECIAL.clock)}};
   $('spBack').onclick=showWorld;$('xBack').onclick=showWorld;
   $('pgPrev').onclick=()=>goPage(state.page-1);$('pgNext').onclick=()=>goPage(state.page+1);
