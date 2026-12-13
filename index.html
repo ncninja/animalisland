@@ -87,6 +87,9 @@ h1{font:700 clamp(34px,5.4vw,54px)/1.05 Fredoka,system-ui,sans-serif;letter-spac
 .ember{animation:ember 4s linear infinite}
 @keyframes ember{from{transform:translateY(0);opacity:1}to{transform:translateY(-280px);opacity:0}}
 .waves{animation:waves 3s ease-in-out infinite alternate}
+.mwaves{animation:mwave 4s ease-in-out infinite alternate;opacity:.3}
+.mwaves.b{animation-delay:-2s}
+@keyframes mwave{from{transform:translate(-14px,0);opacity:.18}to{transform:translate(14px,-5px);opacity:.5}}
 @keyframes waves{to{transform:translateX(14px)}}
 .bob{animation:bobw 2.4s ease-in-out infinite alternate}
 @keyframes bobw{to{transform:translateY(8px) rotate(2deg)}}
@@ -174,7 +177,7 @@ h1{font:700 clamp(34px,5.4vw,54px)/1.05 Fredoka,system-ui,sans-serif;letter-spac
 .keys{left:12px;right:auto;top:12px;justify-content:flex-start;max-width:66%}
 #spStage:has(.keys:not([hidden])) #spName{top:104px}
 .keys button{min-width:34px;min-height:32px;font-size:12px}}
-@media(prefers-reduced-motion:reduce){.sway,.cloudA,.cloudB,.flyA,.flyB,.flap,.ember,.waves,.bob,.ani .body,.zzz{animation:none!important}.playing .ani.on .body,.ani.hit .body,.note,.view.enter{animation:none}.wisle .lift{transition:none}}
+@media(prefers-reduced-motion:reduce){.sway,.cloudA,.cloudB,.flyA,.flyB,.flap,.ember,.waves,.mwaves,.bob,.ani .body,.zzz{animation:none!important}.playing .ani.on .body,.ani.hit .body,.note,.view.enter{animation:none}.wisle .lift{transition:none}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="sprites"></defs></svg>
@@ -611,9 +614,11 @@ const MAP={l:{w:1600,h:1000,at:{farm:[300,250],sea:[800,215],wild:[1300,250],saf
 /* Two map layouts: wide (4 across) for laptops and tablets held sideways, tall (3 across) for phones and tablets held upright */
 const LAYOUT={
  l:{w:2240,h:1640,at:{farm:[290,250],sea:[810,210],wild:[1350,270],ice:[1920,230],jungle:[330,790],safari:[880,740],stone:[1420,820],fire:[1960,770],prehistoric:[270,1340],creepy:[820,1290],stampede:[1380,1370],clock:[1930,1320]},
-  boats:[[575,520],[1660,560],[1110,1070]],bars:[[1150,480],[620,1080]],compass:[2140,1560]},
+  boats:[[575,520],[1700,420],[1110,1070]],bars:[[1150,480],[360,1060]],compass:[2140,1560],
+  sea:[[560,360,'d',0],[1640,610,'d',2.5],[1130,620,'f',1],[1120,1570,'f',3],[1660,1070,'w',0],[620,1070,'w',3.5],[2120,1060,'f',2]]},
  p:{w:1640,h:2200,at:{farm:[270,260],sea:[820,230],wild:[1370,270],ice:[270,790],jungle:[820,760],safari:[1370,800],stone:[270,1320],fire:[820,1300],prehistoric:[1370,1330],creepy:[270,1850],stampede:[820,1830],clock:[1370,1860]},
-  boats:[[545,520],[1100,1060]],bars:[[1100,520],[540,1580]],compass:[1560,2140]}};
+  boats:[[545,520],[1100,1060]],bars:[[1100,520],[540,1580]],compass:[1560,2140],
+  sea:[[820,525,'d',0],[820,1590,'d',2.5],[270,1090,'f',1],[1370,1600,'f',3],[1370,1080,'w',0],[270,2090,'w',3.5]]}};
 const WORLD={...LAYOUT.l};
 function useLayout(m){Object.assign(WORLD,LAYOUT[m])}
 /* Special islands: they borrow animals from every other island */
@@ -641,12 +646,22 @@ let mapMode='l',anim=0,cam=null;
 function renderMap(){
   const M=WORLD,svg=$('map');
   let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;
-  const waves=Array.from({length:150},()=>`<path d="M${(r()*M.w).toFixed(0)} ${(r()*M.h).toFixed(0)}q12-9 24 0t24 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".35"/>`).join('');
+  const wv=()=>`<path d="M${(r()*M.w).toFixed(0)} ${(r()*M.h).toFixed(0)}q12-9 24 0t24 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`;
+  const waves=`<g class="mwaves">${Array.from({length:60},wv).join('')}</g><g class="mwaves b">${Array.from({length:60},wv).join('')}</g>`;
+  const an=(a,v,k,d,b)=>`<animate attributeName="${a}" values="${v}" keyTimes="${k}" dur="${d}s" begin="${b}s" repeatCount="indefinite"/>`;
+  const ring=(x,d,b,t)=>`<ellipse cx="${x}" cy="22" rx="6" ry="3" fill="none" stroke="#fff" stroke-width="4" opacity="0">${an('rx','6;6;40',`0;${t};${Math.min(1,t+.25)}`,d,b)}${an('ry','3;3;12',`0;${t};${Math.min(1,t+.25)}`,d,b)}${an('opacity','0;.9;0',`0;${t};${Math.min(1,t+.25)}`,d,b)}</ellipse>`;
+  const leap=(ref,size,span,hgt,d,b)=>`<g opacity="0"><use href="#sp-${ref}" x="${-size/2}" y="${-size/2}" width="${size}" height="${size}"/><animateMotion dur="${d}s" begin="${b}s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.4;1" calcMode="linear" rotate="auto" path="M${-span} 20q${span} ${-hgt} ${span*2} 0"/>${an('opacity','1;1;0;0','0;.39;.41;1',d,b)}</g>${ring(-span,d,b,.01)}${ring(span,d,b,.4)}`;
+  const critters=(M.sea||[]).map(([x,y,t,b])=>`<g transform="translate(${x} ${y})">${
+    t==='d'?leap('sea-1',120,95,190,5,b)+leap('sea-1',90,70,150,5,b+.35):
+    t==='f'?leap('sea-5',64,45,110,3.2,b)+leap('sea-5',52,38,90,3.2,b+1.6):
+    `<g><use href="#sp-sea-0" x="-90" y="-110" width="180" height="180"/><animateTransform attributeName="transform" type="translate" values="0 70;0 0;0 0;0 70;0 70" keyTimes="0;.2;.6;.8;1" dur="8s" begin="${b}s" repeatCount="indefinite"/></g><ellipse cx="0" cy="62" rx="110" ry="26" fill="#2aa4e8"/><path d="M-100 58q20-12 40 0t40 0 40 0 40 0 40 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/>`
+  }</g>`).join('');
   const route=ISLANDS.map((i,k)=>{const p=M.at[i.id];return (k?'L':'M')+p[0]+' '+(p[1]+60)}).join('');
   const [cx,cy]=M.compass;
   svg.innerHTML=`<defs><radialGradient id="oc" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#2aa4e8"/><stop offset="1" stop-color="#0b5a9a"/></radialGradient></defs>
   <rect x="${-M.w}" y="${-M.h}" width="${M.w*3}" height="${M.h*3}" fill="url(#oc)"/>${waves}
   <path d="${route}" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="4 18" stroke-linecap="round" opacity=".7"/>
+  ${critters}
   <g stroke="${O}" stroke-width="5" stroke-linejoin="round">${M.boats.map(([x,y],k)=>`<g class="bob" style="animation-delay:${-k*.8}s">${P.boat(x,y,.9-k*.1)}</g>`).join('')}
    ${M.bars.map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="70" ry="22" fill="#f2d48a"/>${P.palm(x-10,y-4,.4)}`).join('')}
    <g transform="translate(${cx} ${cy})"><circle r="56" fill="#fffaf0"/><path d="${star(0,0,4,48,12)}" fill="#e63946"/><path d="${star(0,0,4,30,8,Math.PI/4)}" fill="#ffd23f"/><text y="-64" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="26" fill="#fff" stroke="${O}" stroke-width="5" paint-order="stroke">N</text></g>
