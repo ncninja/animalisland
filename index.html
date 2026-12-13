@@ -445,6 +445,69 @@ h1{font:700 clamp(34px,5.4vw,54px)/1.05 Fredoka,system-ui,sans-serif;letter-spac
 .keys button{min-width:34px;min-height:32px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){#hScene *{animation:none!important}.sway,.cloudA,.cloudB,.flyA,.flyB,.flap,.ember,.waves,.mwaves,.bob,.ani .body,.zzz{animation:none!important}.playing .ani.on .body,.ani.hit .body,.note,.view.enter{animation:none}.wisle .lift{transition:none}}
 
+/* Learn Chinese */
+.garea.flat{z-index:2}
+.garea.flat::after{display:none}
+.zh,.why{container-type:size}
+.zh{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr) minmax(0,1.2fr);grid-template-rows:minmax(0,1fr) auto auto;grid-template-areas:"t c m" "b b b" "d d d";gap:10px;padding:clamp(64px,22cqh,96px) 18px 12px}
+.zteach{grid-area:t;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font:700 20px/1.1 Fredoka,sans-serif;color:var(--o);text-align:center}
+.zteach small{font-size:13px;color:#6b5a48}
+.zteach .zt{width:min(100%,170px);height:auto;aspect-ratio:1;animation:breathe 3s ease-in-out infinite}
+.zcard{grid-area:c;background:#fff;border:5px solid var(--o);border-radius:24px;box-shadow:0 6px 0 var(--o);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;text-align:center;min-height:0}
+.zcard.pop{animation:zpop .45s ease-out}
+@keyframes zpop{0%{transform:scale(.85)}70%{transform:scale(1.04)}}
+.zpic{height:clamp(70px,30cqh,220px);display:flex;align-items:center;justify-content:center}
+.zpic .zspr{height:100%;width:auto;aspect-ratio:1}
+.zemo{font-size:clamp(56px,24cqh,170px);line-height:1}
+.zhan{font:700 clamp(44px,17cqh,120px)/1.1 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;color:#e63946;-webkit-text-stroke:1px var(--o)}
+.zpy{font:600 clamp(18px,5cqh,34px) Nunito,sans-serif;color:#2a7a55}
+.zen{font:600 clamp(16px,4.4cqh,30px) Fredoka,sans-serif;color:var(--o)}
+.zask{font:700 clamp(26px,5cqh,40px)/1.2 Fredoka,"Noto Sans SC",sans-serif;color:var(--o)}
+.zask b{color:#e63946}.zask small{display:block;font-size:16px;color:#6b5a48}
+.zopts{display:flex;gap:12px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.zq,.wq-o{width:clamp(80px,13cqh,120px);aspect-ratio:1;border:4px solid var(--o);border-radius:20px;background:#fffaf0;box-shadow:0 5px 0 var(--o);cursor:pointer;display:grid;place-items:center;padding:6px;font-size:clamp(44px,8cqh,70px)}
+.zq .zspr{width:100%;height:100%}.zq .zemo{font-size:clamp(40px,7cqh,64px)}
+.zq.right,.wq-o.right{background:#c7f0d8;transform:scale(1.08)}
+.zq.wig,.wq-o.wig{animation:wig .5s ease-in-out}
+.zchat{grid-area:m;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;min-height:0;overflow:hidden}
+.zmsg{max-width:92%;padding:8px 14px;border:3px solid var(--o);border-radius:18px;background:#fff;box-shadow:0 3px 0 var(--o);animation:zpop .3s ease-out}
+.zmsg b{display:block;font:700 22px/1.2 Fredoka,"Noto Sans SC",sans-serif;color:var(--o)}
+.zmsg small{display:block;font:600 14px Nunito,sans-serif;color:#6b5a48}
+.zmsg.t{align-self:flex-start;border-bottom-left-radius:4px}
+.zmsg.k{align-self:flex-end;background:#ffe36b;border-bottom-right-radius:4px}
+.zbtns,.wbtns{grid-area:b;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.zb{min-height:56px;padding:0 20px;border:4px solid var(--o);border-radius:18px;background:#fff;box-shadow:0 5px 0 var(--o);font:700 20px Fredoka,sans-serif;color:var(--o);cursor:pointer}
+.zb.mic{background:#ff8fab;min-width:180px}
+.zb.ready{animation:micp 1.2s ease-in-out infinite;background:var(--sun)}
+.zb.listening{background:#57cc99;animation:none}
+@keyframes micp{50%{transform:scale(1.08)}}
+.zdots{grid-area:d;display:flex;gap:8px;justify-content:center;align-items:center}
+.zdots i{width:14px;height:14px;border-radius:50%;border:3px solid var(--o);background:#fff}
+.zdots i.on{background:#57cc99}.zdots i.now{background:var(--sun);transform:scale(1.3)}
+.zq-t{font:700 16px Fredoka,sans-serif;color:var(--o)}
+/* Why? Why? */
+.why{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding:clamp(64px,22cqh,96px) 18px 14px}
+.wscene{position:relative;border:5px solid var(--o);border-radius:24px;overflow:hidden;box-shadow:0 6px 0 var(--o)}
+.wi{position:absolute;line-height:1;transform:translate(-10%,-10%)}
+.wscene .wi.spin{animation:wspin 12s linear infinite}.wscene.go .wi.spin{animation-duration:4s}
+.wi.bob{animation:wbob 2.4s ease-in-out infinite}
+.wi.drift{animation:wdrift 5s ease-in-out infinite alternate}
+.wi.float{animation:wfloat 3s ease-in infinite}
+.wi.fall{animation:wfall 2.6s ease-in infinite}
+.wi.twinkle{animation:wtw 1.6s ease-in-out infinite}
+.wi.pulse{animation:wpulse 2s ease-in-out infinite}
+.wi.wiggle{animation:wig 1.2s ease-in-out infinite}
+.wi.shake{animation:wshake .6s ease-in-out infinite}
+.wscene:not(.go) .wi.fall,.wscene:not(.go) .wi.float{animation-play-state:paused}
+@keyframes wspin{to{rotate:360deg}}@keyframes wbob{50%{translate:0 -12px}}@keyframes wdrift{to{translate:40px 0}}
+@keyframes wfloat{from{translate:0 0;opacity:1}to{translate:0 -80px;opacity:0}}@keyframes wfall{from{translate:0 -30px;opacity:0}20%{opacity:1}to{translate:0 160px;opacity:0}}
+@keyframes wtw{50%{opacity:.35;scale:.8}}@keyframes wpulse{50%{scale:1.1}}@keyframes wshake{25%{translate:-4px 0}75%{translate:4px 0}}
+.wtext{display:flex;flex-direction:column;gap:10px;min-height:0;overflow:auto}
+.wq{margin:0;font:700 clamp(24px,4.2cqh,36px)/1.15 Fredoka,sans-serif;color:var(--o);background:#fff;border:4px solid var(--o);border-radius:18px;padding:10px 14px;box-shadow:0 4px 0 var(--o)}
+.wa p{margin:0 0 6px;font:600 clamp(17px,2.6cqh,21px)/1.35 Nunito,sans-serif;color:var(--o);animation:zpop .35s ease-out}
+.wquiz{background:#fff;border:4px dashed #9b5de5;border-radius:18px;padding:10px;text-align:center}
+.wquiz b{font:700 20px Fredoka,sans-serif;color:var(--o)}
+.wtext .zdots{margin-top:auto}
 /* slim tune writer: one thin strip under the island */
 .comp{grid-template-columns:minmax(0,1fr);padding:8px 10px;gap:6px;border-radius:18px}
 .comp-side{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px}
@@ -945,7 +1008,7 @@ const LAYOUT={
 const WORLD={...LAYOUT.l};
 function useLayout(m){const L=LAYOUT[m],slots=Object.values(L.at);Object.assign(WORLD,L);WORLD.at={...L.at};
   COUNTRIES.forEach((c,i)=>WORLD.at[c.id]=slots[i]);
-  const ep=m==='p'?[[440,560],[1200,560],[440,1580],[1200,1580]]:[[600,480],[1640,480],[600,1210],[1640,1210]];EGGI.forEach((e,i)=>WORLD.at[e.id]=ep[i]);const gp=m==='p'?[[300,420],[820,420],[1340,420],[300,1100],[820,1100],[1340,1100],[820,1780]]:[[330,470],[880,470],[1420,470],[1960,470],[600,1200],[1150,1200],[1700,1200]];GAMES.forEach((g,i)=>WORLD.at[g.id]=gp[i]);PUZZLES.forEach((g,i)=>WORLD.at[g.id]=gp[i]);WORLD.at.castle=m==='p'?[L.w/2,L.h*.28]:[L.w*.28,L.h/2-60];WORLD.at.ship=m==='p'?[L.w/2,L.h*.68]:[L.w*.72,L.h/2-40];WORLD.at.myfarm=[L.w/2,L.h/2-60]}
+  const ep=m==='p'?[[440,560],[1200,560],[440,1580],[1200,1580]]:[[600,480],[1640,480],[600,1210],[1640,1210]];EGGI.forEach((e,i)=>WORLD.at[e.id]=ep[i]);const gp=m==='p'?[[300,420],[820,420],[1340,420],[300,1100],[820,1100],[1340,1100],[820,1780]]:[[330,470],[880,470],[1420,470],[1960,470],[600,1200],[1150,1200],[1700,1200]];GAMES.forEach((g,i)=>WORLD.at[g.id]=gp[i]);PUZZLES.forEach((g,i)=>WORLD.at[g.id]=gp[i]);ZHL.forEach((g,i)=>WORLD.at[g.id]=gp[i]);WHYC.forEach((g,i)=>WORLD.at[g.id]=gp[i]);WORLD.at.castle=m==='p'?[L.w/2,L.h*.28]:[L.w*.28,L.h/2-60];WORLD.at.ship=m==='p'?[L.w/2,L.h*.68]:[L.w*.72,L.h/2-40];WORLD.at.myfarm=[L.w/2,L.h/2-60]}
 /* Special islands: they borrow animals from every other island */
 const SPECIAL={
  stampede:{id:'stampede',name:'Stampede Island',blurb:'Pick a herd and run together',max:Infinity,def:['farm:5','safari:3','safari:1','ice:5','stone:2','farm:0'],
@@ -1004,7 +1067,7 @@ function renderMap(){
     ${n?`<g transform="translate(118 122)"><circle r="24" fill="#ffd23f" stroke="${O}" stroke-width="5"/><text y="9" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="24" fill="${O}">♪${n}</text></g>`:''}
    </g></g>`}).join('')}`;
 }
-function pageTiles(){return state.page===1?COUNTRIES.map(c=>({...c,label:`${c.flag} ${c.name}`})):state.page===2?EGGI.map(e=>({...e,sz:1.3})):state.page===3?GAMES.map(g=>({...g,sz:1})):state.page===4?[{...HWCAST,sz:1.6},{...HWSHIP,sz:1.6}]:state.page===5?[{...FARMTILE,sz:2}]:state.page===6?PUZZLES.map(z=>({...z,sz:1})):[...ISLANDS,...Object.values(SPECIAL)]}
+function pageTiles(){return state.page===1?COUNTRIES.map(c=>({...c,label:`${c.flag} ${c.name}`})):state.page===2?EGGI.map(e=>({...e,sz:1.3})):state.page===3?GAMES.map(g=>({...g,sz:1})):state.page===4?[{...HWCAST,sz:1.6},{...HWSHIP,sz:1.6}]:state.page===5?[{...FARMTILE,sz:2}]:state.page===6?PUZZLES.map(z=>({...z,sz:1})):state.page===7?ZHL.map(z=>({...z,sz:1})):state.page===8?WHYC.map(z=>({...z,sz:1})):[...ISLANDS,...Object.values(SPECIAL)]}
 function renderMini(){
   $('miniSvg').innerHTML=`${[...ISLANDS,...Object.values(SPECIAL)].map(i=>{const [x,y]=WORLD.at[i.id];return `<ellipse cx="${x}" cy="${y+10}" rx="200" ry="95" fill="${i.ground}" stroke="${O}" stroke-width="22"/>`}).join('')}<rect id="miniCam" fill="none" stroke="#ffd23f" stroke-width="30" rx="40"/>`;
 }
@@ -1182,7 +1245,7 @@ function render(){
   $('play').textContent=timer?'■ Stop':'▶ Play song';
   $('count').textContent=`${n} of ${isl.animals.length} singing`;
   $('tempo').textContent=`${isl.bpm} bpm`;
-  $('sub').textContent=state.view==='x'?(COUNTRY[state.xId]?'Meet the animals and hear how people say hello here.':'Crack the eggs to see which dinosaurs hatch.'):state.view==='world'?['Pick an island on the map to visit its animals.','Tour the world: tap a country to visit.','Find the dinosaur eggs: tap an island.','Simple, calm games: tap one to play.','A spooky castle and a pirate ship: tap one to go in.','Your own farm: feed the animals every day and watch them grow.','Animal puzzles: start with 4 pieces, then try 8, 16 or 32.'][state.page||0]:state.view==='f'?'Pick a food, then tap a hungry animal. Feed everyone once a day.':state.view==='h'?'Tap everything: windows, pumpkins, the door, the moon and all the friends.':state.view==='g'?'Play at your own pace. There is no wrong answer here.':state.view==='special'?(state.spId==='stampede'?'Choose a herd from every island and let them run.':'Choose who climbs the clock, then listen for the strikes.'):'Tap an animal, write its tune on the staff, then save it to the island song.';
+  $('sub').textContent=state.view==='x'?(COUNTRY[state.xId]?'Meet the animals and hear how people say hello here.':'Crack the eggs to see which dinosaurs hatch.'):state.view==='world'?['Pick an island on the map to visit its animals.','Tour the world: tap a country to visit.','Find the dinosaur eggs: tap an island.','Simple, calm games: tap one to play.','A spooky castle and a pirate ship: tap one to go in.','Your own farm: feed the animals every day and watch them grow.','Animal puzzles: start with 4 pieces, then try 8, 16 or 32.','Teacher Panda says a word in Chinese and English. Then you say it!','Big questions with simple answers, pictures and a quick quiz.'][state.page||0]:state.view==='f'?'Pick a food, then tap a hungry animal. Feed everyone once a day.':state.view==='h'?'Tap everything: windows, pumpkins, the door, the moon and all the friends.':state.view==='g'?'Play at your own pace. There is no wrong answer here.':state.view==='special'?(state.spId==='stampede'?'Choose a herd from every island and let them run.':'Choose who climbs the clock, then listen for the strikes.'):'Tap an animal, write its tune on the staff, then save it to the island song.';
 }
 function bounce(k,notes=true){
   const b=$('ani-'+k);if(!b)return;
@@ -1207,7 +1270,7 @@ function enterIsle(id){
     busy=false;(sp?$('spBack'):$('back')).focus({preventScroll:true});
   });
 }
-function showWorld(){speechTok++;try{speechSynthesis.cancel()}catch(e){}
+function showWorld(){speechTok++;try{zhRec&&zhRec.abort()}catch(e){}try{speechSynthesis.cancel()}catch(e){}
   if(busy)return;busy=true;const fid=state.view==='special'?state.spId:state.view==='x'?state.xId:state.view==='g'?state.gId:state.view==='h'?state.hId:state.view==='f'?'myfarm':state.isle;gClear();clearTimeout(hwMusicTO);if(master)master.gain.value=.55;try{speechSynthesis.cancel()}catch(e){}
   stop();spStop();closeComp();state.view='world';
   $('isleView').hidden=true;$('spView').hidden=true;$('xView').hidden=true;$('gView').hidden=true;$('hView').hidden=true;$('fView').hidden=true;$('worldView').hidden=false;
@@ -1753,14 +1816,14 @@ function enterX(id){
   if(busy)return;busy=true;state.xId=id;
   animVB(cam,isleBox(id),700,()=>{state.view='x';$('worldView').hidden=true;const v=$('xView');v.hidden=false;v.classList.remove('enter');void v.offsetWidth;v.classList.add('enter');renderX();render();busy=false;$('xBack').focus({preventScroll:true})});
 }
-const PAGES=['Animal Islands','World Tour','Dino Eggs','Play Time','Halloween','My Farm','Puzzles'];
+const PAGES=['Animal Islands','World Tour','Dino Eggs','Play Time','Halloween','My Farm','Puzzles','Learn Chinese','Why? Why?'];
 function goPage(n){
   if(busy)return;state.page=(n+PAGES.length)%PAGES.length;renderMap();setCam(fitAll());
   $('map').classList.remove('flip');void $('map').getBoundingClientRect();$('map').classList.add('flip');
   pagerUI();render();
 }
 function pagerUI(){
-  $('chip').textContent=[`Drag to explore · tap an island to sail there`,`World Tour · tap a country to say hello`,`Dino Eggs · tap an island, then hatch the eggs`,`Play Time · tap a game to play`,`Halloween · tap the castle or the pirate ship`,`My Farm · tap the farm to feed your animals`,`Puzzles · pick an animal puzzle`][state.page];
+  $('chip').textContent=[`Drag to explore · tap an island to sail there`,`World Tour · tap a country to say hello`,`Dino Eggs · tap an island, then hatch the eggs`,`Play Time · tap a game to play`,`Halloween · tap the castle or the pirate ship`,`My Farm · tap the farm to feed your animals`,`Puzzles · pick an animal puzzle`,`Learn Chinese · 跟熊猫老师说中文`,`Why? Why? · pick a topic to explore`][state.page];
   $('dots').innerHTML=PAGES.map((n,i)=>`<button aria-current="${i===state.page}">${n}</button>`).join('');
 }
 
@@ -1786,7 +1849,7 @@ MINI.gPiano=`${['#e63946','#f77f00','#ffd23f','#57cc99','#4cc9f0','#4361ee','#9b
 const FRIENDLY=ALL.filter(x=>['farm','sea','safari','ice','jungle','wild','wx'].includes(x.isl.id)).map(x=>x.key);
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 let gTimers=[],gStars=0,kidSound=1,pianoDown=false;
-function gClear(){gTimers.forEach(t=>{clearTimeout(t);clearInterval(t)});gTimers=[]}
+function gClear(){try{zhRec&&zhRec.abort()}catch(e){}gTimers.forEach(t=>{clearTimeout(t);clearInterval(t)});gTimers=[]}
 function kidCall(a,gain=.55){if(!kidSound||!audio())return;ac.resume();call(a,ac.currentTime+.02,{gain:gain*kidSound,short:false})}
 function softPop(){if(!kidSound||!audio())return;ac.resume();one({w:'sine',f:[500,1100]},ac.currentTime+.01,.12,.35*kidSound,1)}
 function chime(){if(!kidSound||!audio())return;ac.resume();[0,4,7,12].forEach((c,i)=>one({w:'sine',f:[523.25*2**(c/12)]},ac.currentTime+.02+i*.12,.5,.25*kidSound,1))}
@@ -1798,8 +1861,10 @@ const spr=(key,cls='')=>{const x=byKey(key);return `<svg class="${cls}" viewBox=
 function renderG(){
   const g=GAME[state.gId];gClear();
   $('gStage').style.background=`linear-gradient(${g.sky[0]},${g.sky[1]})`;
-  $('gName').innerHTML=`${g.name}<span>${g.hint}</span>`;$('gArea').innerHTML='';$('gArea').className='garea '+g.id+(PZ[g.id]?' pzarea':'');
+  $('gName').innerHTML=`${g.name}<span>${g.hint}</span>`;$('gArea').innerHTML='';$('gArea').className='garea '+g.id+(PZ[g.id]?' pzarea':'')+(ZH[g.id]||WHY[g.id]?' flat':'');$('gArea').style.background=ZH[g.id]||WHY[g.id]?`linear-gradient(${g.sky[0]},${g.sky[1]})`:'';
   if(PZ[g.id]){startPuzzle();return}
+  if(ZH[g.id]){startZh();return}
+  if(WHY[g.id]){startWhy();return}
   ({gBubble:startBubbles,gPeek:startPeek,gShadow:startShadow,gPiano:startPiano,gMath:startMath,gABC:startABC,gRoll:startRoll})[g.id]();
 }
 /* Roll the Ball: push an animal ball along a track, level by level */
@@ -2045,6 +2110,155 @@ function pzPlaced(el){chime();addStar();clap(1);const r=el.getBoundingClientRect
     z.a.forEach(([k],i)=>setTimeout(()=>kidCall(byKey(k).a,.5),500+i*700));sayKid(`Hooray! You made the ${z.name}!`)},500));
 }
 
+/* ---------- shared: talk a list of lines in different languages, one after another ---------- */
+function talk(items,done){
+  try{const tok=++speechTok;if(!window.speechSynthesis){items.forEach(i=>i.show&&i.show());done&&done();return}speechSynthesis.cancel();
+    const run=i=>{if(tok!==speechTok)return;if(i>=items.length){done&&done();return}const it=items[i];it.show&&it.show();
+      if(!it.t||!kidSound){setTimeout(()=>run(i+1),it.t?1100:0);return}
+      const zh=/^zh/.test(it.lang||''),u=utter(it.t,it.lang||'en-US',it.rate||(zh?.78:.92),1.04);u.volume=Math.max(.3,kidSound);let n=false;
+      const go=()=>{if(n||tok!==speechTok)return;n=true;setTimeout(()=>run(i+1),it.pause??380)};u.onend=go;u.onerror=go;speechSynthesis.speak(u);
+      setTimeout(go,2000+it.t.length*(/[　-鿿]/.test(it.t)?330:95))};
+    const st=()=>run(0);if(speechSynthesis.getVoices().length)st();else{let d=0;const o=()=>{if(d)return;d=1;st()};speechSynthesis.addEventListener('voiceschanged',o,{once:true});setTimeout(o,1200)}
+  }catch(e){done&&done()}
+}
+const isSpr=p=>/^\w+:\d+$/.test(p),picOf=p=>isSpr(p)?spr(p,'zspr'):`<span class="zemo">${p}</span>`;
+
+/* ---------- PAGE 8: LITTLE CHINESE TEACHER (listen, hear English, say it back) ---------- */
+const ZHL=[
+ {id:'zGreet',name:'你好 Hello',e:'👋',items:[{zh:'你好',py:'nǐ hǎo',en:'Hello',p:'👋'},{zh:'谢谢',py:'xiè xie',en:'Thank you',p:'🎁'},{zh:'再见',py:'zài jiàn',en:'Goodbye',p:'🚌'},{zh:'早上好',py:'zǎo shang hǎo',en:'Good morning',p:'🌅'},{zh:'晚安',py:'wǎn ān',en:'Good night',p:'🌙'},{zh:'对不起',py:'duì bu qǐ',en:'Sorry',p:'🥺'}]},
+ {id:'zNum',name:'数字 Numbers',e:'🔢',items:[{zh:'一',py:'yī',en:'One',p:'☝️',ok:['1','衣','医','依']},{zh:'二',py:'èr',en:'Two',p:'✌️',ok:['2','儿','而','耳']},{zh:'三',py:'sān',en:'Three',p:'🍓🍓🍓',ok:['3','山','伞']},{zh:'四',py:'sì',en:'Four',p:'🐾🐾🐾🐾',ok:['4','是','死','寺']},{zh:'五',py:'wǔ',en:'Five',p:'🖐️',ok:['5','舞','午','我']},{zh:'十',py:'shí',en:'Ten',p:'🙌',ok:['10','是','时','石','实']}]},
+ {id:'zColor',name:'颜色 Colors',e:'🎨',items:[{zh:'红色',py:'hóng sè',en:'Red',p:'🍎',ok:['红']},{zh:'黄色',py:'huáng sè',en:'Yellow',p:'🍌',ok:['黄']},{zh:'蓝色',py:'lán sè',en:'Blue',p:'🫐',ok:['蓝','兰']},{zh:'绿色',py:'lǜ sè',en:'Green',p:'🐸',ok:['绿']},{zh:'白色',py:'bái sè',en:'White',p:'☁️',ok:['白']},{zh:'黑色',py:'hēi sè',en:'Black',p:'🎩',ok:['黑']}]},
+ {id:'zAni',name:'动物 Animals',e:'🐼',items:[{zh:'猫',py:'māo',en:'Cat',p:'pet:0',ok:['毛','帽','猫咪']},{zh:'狗',py:'gǒu',en:'Dog',p:'pet:1',ok:['够','狗狗','勾']},{zh:'鱼',py:'yú',en:'Fish',p:'sea:5',ok:['于','雨','余','与','语','玉']},{zh:'熊猫',py:'xióng māo',en:'Panda',p:'wx:0'},{zh:'老虎',py:'lǎo hǔ',en:'Tiger',p:'jungle:2'},{zh:'大象',py:'dà xiàng',en:'Elephant',p:'safari:1'}]},
+ {id:'zFam',name:'家人 Family',e:'👨‍👩‍👦',items:[{zh:'妈妈',py:'mā ma',en:'Mom',p:'👩'},{zh:'爸爸',py:'bà ba',en:'Dad',p:'👨'},{zh:'哥哥',py:'gē ge',en:'Big brother',p:'👦'},{zh:'姐姐',py:'jiě jie',en:'Big sister',p:'👧'},{zh:'爷爷',py:'yé ye',en:'Grandpa',p:'👴'},{zh:'奶奶',py:'nǎi nai',en:'Grandma',p:'👵'}]},
+ {id:'zFood',name:'吃的 Food',e:'🍎',items:[{zh:'苹果',py:'píng guǒ',en:'Apple',p:'🍎'},{zh:'香蕉',py:'xiāng jiāo',en:'Banana',p:'🍌'},{zh:'米饭',py:'mǐ fàn',en:'Rice',p:'🍚'},{zh:'面条',py:'miàn tiáo',en:'Noodles',p:'🍜'},{zh:'水',py:'shuǐ',en:'Water',p:'💧',ok:['睡','谁']},{zh:'牛奶',py:'niú nǎi',en:'Milk',p:'🥛'}]},
+ {id:'zTalk',name:'聊天 Let\'s talk',e:'💬',items:[
+   {ask:'你好吗？',askEn:'How are you?',zh:'我很好',py:'wǒ hěn hǎo',en:'I am good',p:'😊'},
+   {ask:'你几岁了？',askEn:'How old are you?',zh:'我五岁了',py:'wǒ wǔ suì le',en:'I am five',p:'🎂',ok:['我5岁了','五岁','5岁','我六岁了','我6岁了','六岁']},
+   {ask:'你喜欢什么？',askEn:'What do you like?',zh:'我喜欢小动物',py:'wǒ xǐ huan xiǎo dòng wù',en:'I like little animals',p:'🐶',ok:['我喜欢','动物']},
+   {ask:'你饿了吗？',askEn:'Are you hungry?',zh:'我饿了',py:'wǒ è le',en:'I am hungry',p:'🍜',ok:['饿了','我饿']},
+   {ask:'谢谢你！',askEn:'Thank you!',zh:'不客气',py:'bú kè qi',en:'You are welcome',p:'🤝',ok:['不客']}]}];
+const ZHPAL=[['#ffd6a5','#fff1e0','#e63946','#8a1c24'],['#c7f0d8','#f0fff6','#57cc99','#2a7a55'],['#ffd1e8','#fff5fa','#ff8fab','#c75a78'],['#cde7ff','#f0f8ff','#4cc9f0','#1f6f8b'],['#ffe6a8','#fff8e6','#f4a261','#a0582a'],['#e3d7ff','#f7f3ff','#9b5de5','#5a2a9a'],['#d4f5c9','#f4fff0','#6fbf4a','#3f7a2a']];
+ZHL.forEach((z,i)=>{const c=ZHPAL[i%ZHPAL.length];Object.assign(z,{ground:c[0],edge:c[1],sky:[c[0],c[1]],pad:[c[2],c[3]],hint:'Listen, then say it in Chinese!'});
+  MINI[z.id]=`<g font-family="Fredoka,sans-serif" text-anchor="middle"><text x="-70" y="-14" font-size="64">${z.e}</text><text x="60" y="-20" font-size="58" font-weight="700" fill="${c[2]}" stroke="${O}" stroke-width="3" paint-order="stroke">${(z.items[0].zh).slice(0,2)}</text></g>`});
+const ZH=Object.fromEntries(ZHL.map(z=>[z.id,z]));Object.assign(GAME,ZH);
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let zh=null,zhRec=null,zhNoMic=!SR;
+function zhChat(who,big,small){const c=$('zChat');if(!c)return;const d=document.createElement('div');d.className='zmsg '+who;d.innerHTML=`<b>${big}</b>${small?`<small>${small}</small>`:''}`;c.appendChild(d);while(c.children.length>4)c.firstChild.remove()}
+function zhMicBtn(mode){const b=$('zMic');if(!b)return;b.hidden=mode==='hide';b.classList.toggle('ready',mode==='ready');b.classList.toggle('listening',mode==='listen');b.innerHTML=zhNoMic?'✋ I said it!':mode==='listen'?'👂 Listening…':'🎤 Say it!'}
+function startZh(){
+  const L=ZH[state.gId];zh={L,i:0,tries:0,quiz:0,busy:false};
+  $('gArea').innerHTML=`<div class="zh"><div class="zteach">${spr('wx:0','zt')}<span>熊猫老师<br><small>Teacher Panda</small></span></div>
+   <div class="zcard" id="zCard"></div><div class="zchat" id="zChat"></div>
+   <div class="zbtns"><button class="zb" data-z="listen">🔊 Again</button><button class="zb mic" id="zMic" data-z="mic">🎤 Say it!</button><button class="zb" data-z="next">Next ▶</button></div>
+   <div class="zdots" id="zDots"></div></div>`;
+  zhWord();
+}
+function zhCard(w){$('zCard').innerHTML=`<div class="zpic">${picOf(w.p)}</div><div class="zhan">${w.zh}</div><div class="zpy">${w.py}</div><div class="zen">${w.en}</div>`;$('zCard').classList.remove('pop');void $('zCard').offsetWidth;$('zCard').classList.add('pop');
+  $('zDots').innerHTML=zh.L.items.map((_,k)=>`<i class="${k<zh.i?'on':k===zh.i?'now':''}"></i>`).join('')}
+function zhTeach(){const w=zh.L.items[zh.i];zhMicBtn('hide');
+  const T=(t,lang,big,small,pause)=>({t,lang,pause,show:big?()=>zhChat('t',big,small):null});
+  const seq=w.ask?[T(w.ask,'zh-CN',w.ask,w.askEn),T(w.askEn,'en-US'),T('You can say:','en-US','You can say:',''),T(w.zh,'zh-CN',w.zh,w.py+' · '+w.en),T(w.en,'en-US'),T('Your turn!','en-US','Your turn! 👉',''),T(w.zh,'zh-CN')]
+    :[T(w.zh,'zh-CN',w.zh,w.py),T(w.en+'!','en-US',w.en,''),T(w.zh,'zh-CN',null,null,500),T('Your turn! Say it with me.','en-US','Your turn! 👉','跟我说'),T(w.zh,'zh-CN')];
+  talk(seq,()=>{if(zh&&ZH[state.gId]===zh.L)zhMicBtn('ready')});
+}
+function zhWord(){if(zh.i>=zh.L.items.length){zhQuiz();return}const w=zh.L.items[zh.i];zh.tries=0;$('zChat').innerHTML='';zhCard(w);zhTeach()}
+const zhNorm=s=>(s||'').replace(/[\s，。！？、,.!?…~]/g,'');
+function zhMatch(alts,w){const ts=[w.zh,...(w.ok||[])].map(zhNorm);return alts.map(zhNorm).some(a=>a&&ts.some(t=>a.includes(t)||(t.includes(a)&&a.length>=Math.max(1,t.length-1))))}
+function zhGood(heard){const w=zh.L.items[zh.i];zhMicBtn('hide');if(heard)zhChat('k',heard+' ✓','');addStar();chime();
+  const A=$('zCard'),r=A.getBoundingClientRect(),G=$('gArea').getBoundingClientRect();sparkle(r.left-G.left+r.width/2-16,r.top-G.top+20);sparkle(r.left-G.left+r.width/2+20,r.top-G.top+60);
+  const p=pick([['太棒了！','Great job!'],['真厉害！','Wow, amazing!'],['说得真好！','You said it so well!'],['好极了！','Super!']]);
+  talk([{t:p[0],lang:'zh-CN',show:()=>zhChat('t',p[0]+' ⭐',p[1])},{t:p[1],lang:'en-US',pause:700}],()=>{if(zh&&ZH[state.gId]===zh.L){zh.i++;zhWord()}});
+}
+function zhTryAgain(heard){const w=zh.L.items[zh.i];zh.tries++;if(heard)zhChat('k',heard,'');
+  if(zh.tries>=3){zhGood('');return}
+  talk([{t:heard?'差一点点！':'我没听到哦。',lang:'zh-CN',show:()=>zhChat('t',heard?'差一点点！':'我没听到哦。',heard?'Almost! Listen again.':"I didn't hear you. Try again!")},{t:heard?'Almost! Listen again.':"I didn't hear you. Try again!",lang:'en-US'},{t:w.zh,lang:'zh-CN',rate:.7}],()=>zhMicBtn('ready'));
+}
+function zhListen(){
+  if(!zh||zh.quiz)return;if(zhNoMic){zhGood('');return}
+  try{speechTok++;speechSynthesis.cancel()}catch(e){}
+  const w=zh.L.items[zh.i],r=new SR();zhRec=r;let got=false;r.lang='zh-CN';r.interimResults=false;r.maxAlternatives=5;
+  r.onresult=e=>{got=true;const alts=[...e.results[0]].map(a=>a.transcript);if(zhMatch(alts,w))zhGood(alts[0]);else zhTryAgain(alts[0])};
+  r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='audio-capture'){zhNoMic=true;got=true;zhMicBtn('ready');zhChat('t','✋','No microphone here: tap “I said it!” after you say it.')}};
+  r.onend=()=>{zhRec=null;if(!got&&zh&&!zh.quiz)zhTryAgain('')};
+  try{r.start();zhMicBtn('listen')}catch(e){zhNoMic=true;zhMicBtn('ready')}
+}
+function zhQuiz(){
+  zh.quiz=(zh.quiz||0)+1;if(zh.quiz>3){zhDone();return}
+  const items=zh.L.items,ans=pick(items),opts=[ans,...items.filter(x=>x!==ans).sort(()=>Math.random()-.5).slice(0,2)].sort(()=>Math.random()-.5);zh.ans=ans;
+  zhMicBtn('hide');$('zChat').innerHTML='';$('zDots').innerHTML=`<span class="zq-t">Quiz ${zh.quiz} / 3</span>`;
+  $('zCard').innerHTML=`<div class="zask">哪个是 <b>${ans.zh}</b>？<small>Which one is ${ans.py}?</small></div><div class="zopts">${opts.map(o=>`<button class="zq" data-zh="${o.zh}">${picOf(o.p)}</button>`).join('')}</div>`;
+  talk([{t:'哪个是'+ans.zh+'？',lang:'zh-CN',show:()=>zhChat('t','哪个是'+ans.zh+'？','Which one is '+ans.py+'?')},{t:'Which one?',lang:'en-US'}]);
+}
+function zhPick(b){if(!zh||!zh.quiz)return;const o=zh.L.items.find(x=>x.zh===b.dataset.zh);
+  if(o===zh.ans){b.classList.add('right');chime();addStar();talk([{t:'对了！是'+o.zh+'。',lang:'zh-CN',show:()=>zhChat('t','对了！✓','Yes! '+o.en+'!')},{t:'Yes! '+o.en+'!',lang:'en-US',pause:600}],()=>{if(zh&&zh.quiz)zhQuiz()})}
+  else{b.classList.remove('wig');void b.offsetWidth;b.classList.add('wig');talk([{t:'这是'+o.zh+'。',lang:'zh-CN',show:()=>zhChat('t','这是 '+o.zh,'That is '+o.en+'. Try again!')},{t:'That is '+o.en+'. Try again!',lang:'en-US'}])}}
+function zhDone(){zh.quiz=99;celebrate();$('zCard').innerHTML=`<div class="zpic"><span class="zemo">🏅</span></div><div class="zhan">下课啦！</div><div class="zen">Lesson done! You learned ${zh.L.items.length} words.</div>`;
+  $('zDots').innerHTML='';talk([{t:'下课啦！你真棒！',lang:'zh-CN',show:()=>zhChat('t','下课啦！你真棒！','Lesson done! You are awesome!')},{t:'Lesson done! You are awesome!',lang:'en-US'}])}
+
+/* ---------- PAGE 9: WHY? WHY? (one hundred thousand whys, in English with pictures) ---------- */
+/* scene items: [emoji, left %, top %, size px, animation] */
+const WHYC=[
+ {id:'wSky',name:'Sky & Space',e:'🌙',bg:'linear-gradient(#1b2a6b,#3a4fa8)',qs:[
+  {q:'Why is the sky blue?',a:['Sunlight looks white, but it is made of all the rainbow colours.','When sunlight bumps into the air, the blue light bounces all around the sky.','So everywhere we look up, we see blue!'],bg:'linear-gradient(#6cc4ff,#d9f2ff)',sc:[['☀️',12,14,90,'spin'],['☁️',60,20,70,'drift'],['🐦',40,40,40,'bob'],['🏡',70,70,80,'']],quiz:{q:'What colour is the sky on a sunny day?',o:['🟦','🟥'],a:0}},
+  {q:'Why does the moon change shape?',a:['The moon does not really change. It is always round, like a ball.','The sun shines on one half of it. As the moon goes around the Earth, we see more or less of the bright half.','Big, then small, then big again. Every month!'],sc:[['🌑',10,30,60,''],['🌒',28,30,60,''],['🌓',46,30,60,''],['🌔',64,30,60,''],['🌕',82,30,60,'pulse'],['⭐',20,72,30,'twinkle'],['⭐',75,75,26,'twinkle']],quiz:{q:'What shape is the moon really?',o:['⚽','📦'],a:0}},
+  {q:'Why do stars twinkle?',a:['Stars are giant suns, very, very far away.','Their light has to pass through the wiggly air around the Earth.','The moving air makes the light shimmer, so the stars twinkle!'],sc:[['⭐',15,20,50,'twinkle'],['🌟',45,12,60,'twinkle'],['✨',75,25,50,'twinkle'],['⭐',30,55,36,'twinkle'],['🌟',70,60,44,'twinkle'],['🔭',45,72,70,'']],quiz:{q:'What are stars?',o:['☀️','🍪'],a:0}},
+  {q:'Where does the sun go at night?',a:['The sun does not go anywhere!','The Earth spins around like a top. When our side turns away from the sun, it gets dark.','Then it is daytime for children on the other side of the world.'],sc:[['🌍',40,30,120,'spin'],['☀️',8,30,80,'pulse'],['🌙',80,20,50,''],['😴',80,60,40,'bob']],quiz:{q:'What does the Earth do?',o:['🌀','🛑'],a:0}}]},
+ {id:'wAni',name:'Animals',e:'🦓',bg:'linear-gradient(#9fd86a,#e8f8d0)',qs:[
+  {q:'Why do zebras have stripes?',a:['Every zebra has its very own stripes, like a fingerprint.','When zebras stand together, the stripes make it hard to see where one zebra ends and the next begins.','The stripes also help keep biting flies away!'],sc:[['🦓',20,40,90,'bob'],['🦓',45,42,90,'bob'],['🦓',70,40,90,'bob'],['🪰',85,15,30,'drift']],quiz:{q:'Which one has stripes?',o:['🦓','🐘'],a:0}},
+  {q:'How do fish breathe underwater?',a:['Fish do not have lungs like us. They have gills on the sides of their heads.','Water goes in through the mouth and out through the gills.','The gills take the air out of the water. Clever fish!'],bg:'linear-gradient(#4cc9f0,#bdeefd)',sc:[['🐟',20,40,80,'drift'],['🐠',60,55,70,'drift'],['🫧',30,20,30,'float'],['🫧',70,25,24,'float'],['🪸',80,75,60,'']],quiz:{q:'What do fish use to breathe?',o:['🐟','🎈'],a:0,why:'Gills!'}},
+  {q:'Why do cats purr?',a:['Cats purr when they feel happy and cosy.','The purr is a little rumble made in their throat.','Sometimes cats purr to calm themselves down, too. Purr, purr!'],bg:'linear-gradient(#ffe0c2,#fff6ec)',sc:[['🐱',40,35,110,'pulse'],['💤',70,20,40,'float'],['🧶',15,65,60,'spin'],['🛋️',70,65,70,'']],quiz:{q:'Who purrs?',o:['🐱','🐸'],a:0}},
+  {q:'Why do bears sleep all winter?',a:['In winter it is cold, and there is not much food for bears to find.','So in autumn bears eat lots and lots, and get nice and fat.','Then they curl up in a cosy den and sleep until spring!'],bg:'linear-gradient(#cfe8ff,#ffffff)',sc:[['🐻',40,45,100,'pulse'],['💤',62,25,40,'float'],['❄️',15,15,30,'fall'],['❄️',80,10,26,'fall'],['🍯',15,70,50,'']],quiz:{q:'When do bears sleep a lot?',o:['❄️','☀️'],a:0}}]},
+ {id:'wBody',name:'My Body',e:'🦷',bg:'linear-gradient(#ffd1e8,#fff5fa)',qs:[
+  {q:'Why do we need to sleep?',a:['Sleep is when your body rests and grows.','Your brain also tidies up everything you learned today.','That is why after a good sleep you feel strong and happy!'],bg:'linear-gradient(#2b2d6e,#5a5fb0)',sc:[['🛏️',40,50,110,''],['😴',45,30,60,'bob'],['🌙',80,12,50,''],['⭐',15,15,30,'twinkle']],quiz:{q:'When does your body grow?',o:['😴','🏃'],a:0,why:'While you sleep!'}},
+  {q:'Why do we brush our teeth?',a:['Tiny germs live in our mouths. They love sweet food.','If we do not brush, the germs can make holes in our teeth.','Brushing in the morning and at night keeps teeth clean and strong!'],sc:[['🦷',30,35,100,'pulse'],['🪥',60,30,80,'wiggle'],['🫧',75,20,30,'float'],['🍬',15,70,40,'']],quiz:{q:'What do we use to clean our teeth?',o:['🪥','🥄'],a:0}},
+  {q:'Why do we sneeze?',a:['Your nose is like a little guard.','When dust or a tickly thing gets inside, your body blows it out fast. Achoo!','Remember to sneeze into your elbow!'],sc:[['🤧',35,35,110,'shake'],['💨',65,40,60,'drift'],['🌼',80,70,40,'']],quiz:{q:'Where should you sneeze?',o:['💪','🙌'],a:0,why:'Into your elbow!'}},
+  {q:'Why does my tummy rumble?',a:['Your tummy squeezes and squishes to move food along.','When it is empty, the squeezing makes air and juice gurgle around.','Rumble, rumble! That means it may be time for a snack.'],sc:[['🧒',35,30,110,''],['🍎',70,30,50,'bob'],['🥕',78,55,44,'bob'],['💬',55,15,40,'pulse']],quiz:{q:'A rumbly tummy means you might be…',o:['🍽️','🎈'],a:0,why:'Hungry!'}}]},
+ {id:'wWeather',name:'Weather',e:'🌈',bg:'linear-gradient(#a8dcff,#e8f6ff)',qs:[
+  {q:'Why does it rain?',a:['The sun warms up water in the sea and lakes, and it floats up as tiny drops.','Lots of tiny drops come together and make a cloud.','When the drops get too big and heavy, they fall down as rain!'],bg:'linear-gradient(#8aa4bd,#d6e2ec)',sc:[['🌧️',30,12,90,'bob'],['☁️',62,10,80,'drift'],['💧',30,45,30,'fall'],['💧',45,50,26,'fall'],['💧',65,45,30,'fall'],['☂️',70,70,70,'']],quiz:{q:'Where does rain come from?',o:['☁️','🌳'],a:0}},
+  {q:'What makes a rainbow?',a:['A rainbow needs two things: sunshine and raindrops.','When sunlight goes through the raindrops, it splits into colours.','Red, orange, yellow, green, blue and purple!'],sc:[['🌈',40,30,140,'pulse'],['☀️',10,10,60,'spin'],['🌦️',75,12,60,'']],quiz:{q:'A rainbow needs sun and…',o:['💧','🔥'],a:0}},
+  {q:'What is thunder?',a:['Lightning is a giant spark that zips through the sky.','It is so hot that it makes the air jump very fast.','That big jump makes a loud BOOM. That is thunder!'],bg:'linear-gradient(#3b3f63,#7a7fa8)',sc:[['⛈️',35,15,100,'shake'],['⚡',55,40,70,'pulse'],['🙉',75,70,50,'']],quiz:{q:'Which comes from a storm?',o:['⚡','🍦'],a:0}},
+  {q:'Why is snow cold?',a:['Snow is made of tiny bits of frozen water, called snowflakes.','Water freezes when the air is very, very cold.','Every snowflake has six points, and no two are the same!'],bg:'linear-gradient(#cfe8ff,#ffffff)',sc:[['❄️',20,10,40,'fall'],['❄️',50,5,50,'fall'],['❄️',80,12,36,'fall'],['⛄',40,50,110,'bob']],quiz:{q:'How many points does a snowflake have?',o:['6️⃣','2️⃣'],a:0}}]},
+ {id:'wEarth',name:'Our Earth',e:'🌋',bg:'linear-gradient(#8fd3ff,#e2f6ff)',qs:[
+  {q:'Why is the sea salty?',a:['Rain washes tiny bits of salt out of rocks.','Rivers carry the salt all the way to the sea.','The sun takes the water back up, but the salt stays behind. So the sea is salty!'],bg:'linear-gradient(#4cc9f0,#b8ecff)',sc:[['🌊',30,50,110,'bob'],['🧂',70,25,60,'wiggle'],['⛰️',10,20,70,''],['🐳',65,60,70,'drift']],quiz:{q:'What makes the sea salty?',o:['🧂','🍬'],a:0}},
+  {q:'What is a volcano?',a:['Deep under the ground it is super hot, so hot that rock melts.','Melted rock is called lava.','A volcano is a mountain with a hole on top where the lava comes out. Whoosh!'],bg:'linear-gradient(#ffb36b,#ffe3c2)',sc:[['🌋',40,35,130,'shake'],['🔥',48,15,40,'float'],['💨',62,10,40,'drift']],quiz:{q:'What comes out of a volcano?',o:['🔥','🍦'],a:0,why:'Hot lava!'}},
+  {q:'What is a map?',a:['A map is a picture of a place, drawn from up high like a bird sees it.','It shows where things are: houses, roads, rivers and parks.','Maps help us find our way. Can you find your house on a map?'],bg:'linear-gradient(#f2e6c9,#fffaf0)',sc:[['🗺️',35,30,120,'pulse'],['📍',58,30,50,'bob'],['🐦',75,10,40,'drift'],['🧭',12,65,60,'spin']],quiz:{q:'Which one helps you find your way?',o:['🗺️','🧸'],a:0}},
+  {q:'Why are there day and night?',a:['The Earth is always slowly spinning.','When our side faces the sun, it is day. When it turns away, it is night.','One whole spin takes one day!'],bg:'linear-gradient(90deg,#ffe59a 50%,#2b2d6e 50%)',sc:[['🌍',40,30,120,'spin'],['☀️',8,30,70,'pulse'],['🌙',82,25,50,'']],quiz:{q:'When our side faces the sun it is…',o:['☀️','🌙'],a:0,why:'Daytime!'}}]},
+ {id:'wNum',name:'Numbers',e:'🔺',bg:'linear-gradient(#c7f0d8,#f0fff6)',qs:[
+  {q:'Why do we count to ten?',a:['Look at your hands. How many fingers? Ten!','People long ago counted on their fingers.','So we count in tens: ten, twenty, thirty… all the way to one hundred!'],sc:[['🖐️',25,30,100,'wiggle'],['🖐️',58,30,100,'wiggle'],['🔟',42,72,50,'pulse']],quiz:{q:'How many fingers do you have?',o:['🔟','5️⃣'],a:0}},
+  {q:'What shape has three sides?',a:['A triangle has three sides and three corners.','A square has four sides that are all the same.','A circle is round, with no corners at all!'],sc:[['🔺',20,35,90,'spin'],['🟦',48,35,80,''],['🟠',75,35,80,'bob']],quiz:{q:'Which one is a triangle?',o:['🔺','🟦'],a:0}},
+  {q:'Which is more, five or three?',a:['Let us count apples. Here are three apples, and here are five apples.','Five is more than three, because it has two extra!','Three is less than five.'],sc:[['🍎',10,25,40,''],['🍎',20,25,40,''],['🍎',30,25,40,''],['🍏',55,60,40,'bob'],['🍏',65,60,40,'bob'],['🍏',75,60,40,'bob'],['🍏',85,60,40,'bob'],['🍏',60,80,40,'bob']],quiz:{q:'Which is more?',o:['5️⃣','3️⃣'],a:0}},
+  {q:'What is zero?',a:['Zero means nothing at all.','If you have three cookies and eat all three, you have zero cookies left!','Zero is still a very important number.'],sc:[['0️⃣',40,30,110,'pulse'],['🍪',12,25,44,'fall'],['😋',72,40,70,'bob']],quiz:{q:'An empty plate has how many cookies?',o:['0️⃣','3️⃣'],a:0}}]},
+ {id:'wPush',name:'Push & Pull',e:'🧲',bg:'linear-gradient(#ffe6a8,#fff8e6)',qs:[
+  {q:'Why do things fall down?',a:['The Earth pulls everything towards it. This pull is called gravity.','When you drop a ball, gravity pulls it down to the ground.','Gravity keeps our feet on the ground, too!'],sc:[['🍎',30,10,60,'fall'],['⚽',60,10,60,'fall'],['🌍',40,65,100,'spin']],quiz:{q:'If you drop a ball, it goes…',o:['⬇️','⬆️'],a:0,why:'Down! Gravity pulls it.'}},
+  {q:'Why do boats float?',a:['A boat pushes the water out of the way.','The water pushes back up on the boat.','The boat is hollow and full of air, so the water can hold it up!'],bg:'linear-gradient(#a8dcff 0 55%,#4cc9f0 55%)',sc:[['⛵',35,30,110,'bob'],['🪨',75,70,50,'fall'],['🐟',20,75,40,'drift']],quiz:{q:'Which one will float?',o:['🦆','🪨'],a:0}},
+  {q:'What does a magnet do?',a:['A magnet is a special stone or metal that can pull some things to it.','It pulls iron things, like paper clips and nails.','It does not pull wood, paper or plastic.'],sc:[['🧲',30,35,100,'wiggle'],['📎',62,30,40,'drift'],['📎',70,55,36,'drift'],['🪵',80,75,40,'']],quiz:{q:'Which one will the magnet pull?',o:['📎','🧸'],a:0}},
+  {q:'Push or pull?',a:['When you open a drawer, you pull it towards you.','When you kick a ball, you push it away.','Pushes and pulls make things move!'],sc:[['⚽',25,45,70,'drift'],['🦶',10,55,50,'wiggle'],['🚪',70,30,90,''],['🛒',50,70,50,'drift']],quiz:{q:'Kicking a ball is a…',o:['👉','👈'],a:0,why:'Push!'}}]}];
+const WPAL=[['#3a4fa8','#1b2a6b'],['#57cc99','#2a7a55'],['#ff8fab','#c75a78'],['#4cc9f0','#1f6f8b'],['#f4a261','#a0582a'],['#9b5de5','#5a2a9a'],['#ffd23f','#a87d00']];
+const WG=['#cdd7ff','#c7f0d8','#ffd1e8','#cfeeff','#ffe0c2','#e3d7ff','#fff0b3'];
+WHYC.forEach((c,i)=>{Object.assign(c,{ground:WG[i],edge:'#fffaf0',sky:['#fff2d6','#fffaf0'],pad:WPAL[i],hint:'Tap Tell me! to find out.'});
+  MINI[c.id]=`<g font-family="Fredoka,sans-serif" text-anchor="middle"><text x="-55" y="0" font-size="110">${c.e}</text><text x="75" y="-6" font-size="100" font-weight="700" fill="#ffd23f" stroke="${O}" stroke-width="4" paint-order="stroke">?</text></g>`});
+const WHY=Object.fromEntries(WHYC.map(c=>[c.id,c]));Object.assign(GAME,WHY);
+let why=null;
+function startWhy(){why={c:WHY[state.gId],i:0};whyShow()}
+function whyShow(){
+  const c=why.c,Q=c.qs[why.i];why.step=0;
+  $('gArea').innerHTML=`<div class="why"><div class="wscene" style="background:${Q.bg||c.bg}">${Q.sc.map(([e,x,y,s,an],k)=>`<span class="wi ${an||''}" style="left:${x}%;top:${y}%;font-size:${s}px;animation-delay:${(k*.37).toFixed(2)}s">${e}</span>`).join('')}</div>
+   <div class="wtext"><h3 class="wq">${Q.q}</h3><div class="wa" id="wA"></div><div class="wquiz" id="wQuiz" hidden></div>
+   <div class="wbtns"><button class="zb mic ready" data-w="tell" id="wTell">🤔 Tell me!</button><button class="zb" data-w="next" id="wNext" hidden>Next ▶</button></div>
+   <div class="zdots">${c.qs.map((_,k)=>`<i class="${k<why.i?'on':k===why.i?'now':''}"></i>`).join('')}</div></div></div>`;
+  talk([{t:Q.q,lang:'en-US'}]);
+}
+function whyTell(){const Q=why.c.qs[why.i];if(why.step)return;why.step=1;$('wTell').hidden=true;document.querySelector('.wscene').classList.add('go');
+  talk(Q.a.map(s=>({t:s,lang:'en-US',show:()=>{const p=document.createElement('p');p.textContent=s;$('wA').appendChild(p)}})),()=>{if(why&&why.c.qs[why.i]===Q)whyQuiz()});
+}
+function whyQuiz(){const Q=why.c.qs[why.i],z=Q.quiz,order=z.o.map((e,k)=>[e,k]).sort(()=>Math.random()-.5);const w=$('wQuiz');w.hidden=false;
+  w.innerHTML=`<b>${z.q}</b><div class="zopts">${order.map(([e,k])=>`<button class="wq-o" data-k="${k}">${e}</button>`).join('')}</div>`;talk([{t:z.q,lang:'en-US'}]);}
+function whyPick(b){const Q=why.c.qs[why.i],z=Q.quiz;if(why.step>1)return;
+  if(+b.dataset.k===z.a){why.step=2;b.classList.add('right');chime();addStar();const say=z.why||'Yes! You got it!';talk([{t:say,lang:'en-US'}]);$('wNext').hidden=false;$('wNext').classList.add('ready');
+    const r=b.getBoundingClientRect(),G=$('gArea').getBoundingClientRect();sparkle(r.left-G.left+r.width/2-16,r.top-G.top)}
+  else{b.classList.remove('wig');void b.offsetWidth;b.classList.add('wig');talk([{t:'Hmm, try the other one!',lang:'en-US'}])}}
+function whyNext(){why.i++;if(why.i>=why.c.qs.length){why.i=0;celebrate();talk([{t:`Hooray! You learned ${why.c.qs.length} new things!`,lang:'en-US'}],()=>{if(why&&WHY[state.gId]===why.c)whyShow()});return}whyShow()}
+
 /* ---------- TUNE WRITER (music staff) ---------- */
 let ed=null; // {k, n:[16 staff positions or null], m:'call'|'tone', col}
 const ROLES={bass:'Bass part',beat:'Beat part',lead:'Melody part',harm:'Harmony part',arp:'Sparkle part',call:'Shout part'};
@@ -2147,7 +2361,7 @@ function boot(saved){
   $('gBack').onclick=showWorld;$('gAgain').onclick=renderG;
   $('gSound').onclick=()=>{kidSound=kidSound===1?.5:kidSound===.5?0:1;$('gSound').textContent=kidSound===1?'🔊 Sound':kidSound?'🔉 Soft':'🔇 Quiet';if(!kidSound)try{speechSynthesis.cancel()}catch(e){}};
   $('gArea').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b)return;
-    if(b.classList.contains('bub'))popBubble(b);else if(b.classList.contains('num'))pickNum(b);else if(b.classList.contains('lvl')){mathMax=+b.dataset.m;startMath()}else if(b.classList.contains('abcb'))showLetter(b.dataset.l);else if(b.classList.contains('bush'))openBush(b);else if(b.classList.contains('sh'))pickShadow(b);else if(b.classList.contains('key')){pianoDown=true;playKey(b)}else if(b.classList.contains('rlvb')){rollLv=+b.dataset.i;startRoll()}else if(b.classList.contains('pznb')){pzN=+b.dataset.n;startPuzzle()}});
+    if(b.classList.contains('bub'))popBubble(b);else if(b.classList.contains('num'))pickNum(b);else if(b.classList.contains('lvl')){mathMax=+b.dataset.m;startMath()}else if(b.classList.contains('abcb'))showLetter(b.dataset.l);else if(b.classList.contains('bush'))openBush(b);else if(b.classList.contains('sh'))pickShadow(b);else if(b.classList.contains('key')){pianoDown=true;playKey(b)}else if(b.classList.contains('rlvb')){rollLv=+b.dataset.i;startRoll()}else if(b.classList.contains('pznb')){pzN=+b.dataset.n;startPuzzle()}else if(b.dataset.z){if(b.dataset.z==='mic')zhListen();else if(b.dataset.z==='listen'){if(zh&&!zh.quiz)zhTeach()}else if(b.dataset.z==='next'&&zh&&!zh.quiz){zh.i++;zhWord()}}else if(b.classList.contains('zq'))zhPick(b);else if(b.dataset.w){b.dataset.w==='tell'?whyTell():whyNext()}else if(b.classList.contains('wq-o'))whyPick(b)});
   $('gArea').addEventListener('click',e=>{if(e.target.closest('#abcCard'))$('abcCard').hidden=true});
   $('gArea').addEventListener('pointerover',e=>{if(!pianoDown)return;const b=e.target.closest('.key');if(b)playKey(b)});
   addEventListener('pointerup',()=>pianoDown=false);
