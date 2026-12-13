@@ -173,6 +173,11 @@ h1{font:700 clamp(34px,5.4vw,54px)/1.05 Fredoka,system-ui,sans-serif;letter-spac
 .keys .sw[aria-checked=true] i::after{transform:translateX(20px)}
 .speed{display:flex;align-items:center;gap:8px;font:600 16px Fredoka,sans-serif}
 .speed input{width:130px;accent-color:#ffd23f}
+.pager{display:flex;align-items:center;gap:10px}
+.pager>.btn{width:52px;padding:0;justify-content:center;font-size:30px;flex:none}
+.tabs2{flex:1;display:flex;gap:8px;min-width:0}
+.tabs2 button{flex:1;min-width:0;min-height:48px;border:3px solid var(--o);border-radius:16px;background:#fff;color:var(--o);font:600 clamp(14px,1.8vw,18px) Fredoka,sans-serif;cursor:pointer;box-shadow:0 4px 0 var(--o);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px}
+.tabs2 button[aria-current=true]{background:var(--sun)}
 .pg{position:absolute;top:50%;transform:translateY(-50%);width:50px;height:84px;border:4px solid var(--o);border-radius:18px;background:#fff;color:var(--o);font:700 40px/1 Fredoka,sans-serif;cursor:pointer;box-shadow:0 5px 0 var(--o);z-index:3;display:grid;place-items:center;padding:0 0 6px}
 .pg.prev{left:10px}
 .pg.next{right:10px}
@@ -211,7 +216,8 @@ h1{font:700 clamp(34px,5.4vw,54px)/1.05 Fredoka,system-ui,sans-serif;letter-spac
 @keyframes bit{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(220deg)}}
 @media(max-width:700px){
 .world{aspect-ratio:3/4}
-.pg{width:38px;height:64px;font-size:30px}
+.pager>.btn{width:44px}
+.tabs2 button{font-size:13px;padding:0 4px}
 .world .chip,.world .zoom{display:none}
 .stage{aspect-ratio:auto;height:min(76svh,600px);min-height:470px}
 .herd{left:3%;right:3%;top:47%;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}
@@ -239,11 +245,10 @@ h1{font:700 clamp(34px,5.4vw,54px)/1.05 Fredoka,system-ui,sans-serif;letter-spac
     <div class="world" id="world">
       <svg id="map" preserveAspectRatio="xMidYMid meet"></svg>
       <p class="chip" id="chip">Drag to explore · tap an island to sail there</p>
-      <button class="pg prev" id="pgPrev" aria-label="Previous page">‹</button><button class="pg next" id="pgNext" aria-label="Next page">›</button>
-      <div class="dots" id="dots" role="group" aria-label="Map pages"></div>
       <div class="mini" id="mini" role="button" tabindex="0" aria-label="Overview map: click a spot to sail there"><svg id="miniSvg" viewBox="0 0 2240 1640"></svg></div>
       <div class="zoom"><button class="btn" id="zin" aria-label="Zoom in">+</button><button class="btn" id="zout" aria-label="Zoom out">−</button></div>
     </div>
+    <nav class="pager" aria-label="Map pages"><button class="btn" id="pgPrev" aria-label="Previous page">‹</button><div class="tabs2" id="dots"></div><button class="btn" id="pgNext" aria-label="Next page">›</button></nav>
   </section>
 
   <section class="view" id="isleView" hidden>
@@ -731,7 +736,7 @@ function renderMap(){
    <g transform="translate(${cx} ${cy})"><circle r="56" fill="#fffaf0"/><path d="${star(0,0,4,48,12)}" fill="#e63946"/><path d="${star(0,0,4,30,8,Math.PI/4)}" fill="#ffd23f"/><text y="-64" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="26" fill="#fff" stroke="${O}" stroke-width="5" paint-order="stroke">N</text></g>
   </g>
   ${pageTiles().map(i=>{const [x,y]=M.at[i.id],n=state.on[i.id]?state.on[i.id].filter(Boolean).length:0;
-   return `<g class="wisle" data-i="${i.id}" tabindex="0" role="button" aria-label="Visit ${i.name}" transform="translate(${x} ${y}) scale(${i.scale||1})"><g class="lift">
+   return `<g class="wisle" data-i="${i.id}" tabindex="0" role="button" aria-label="Visit ${i.name}" transform="translate(${x} ${y}) scale(${i.sz||1})"><g class="lift">
     <ellipse cx="0" cy="40" rx="250" ry="100" fill="#7fd8f5" opacity=".35"/>
     <g stroke="${O}" stroke-width="6" stroke-linejoin="round">
      <path d="M-215 30C-215-48-115-82 0-82S215-48 215 30 115 112 0 112-215 108-215 30Z" fill="${i.edge}"/>
@@ -743,7 +748,7 @@ function renderMap(){
     ${n?`<g transform="translate(118 122)"><circle r="24" fill="#ffd23f" stroke="${O}" stroke-width="5"/><text y="9" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="24" fill="${O}">♪${n}</text></g>`:''}
    </g></g>`}).join('')}`;
 }
-function pageTiles(){return state.page===1?COUNTRIES.map(c=>({...c,label:`${c.flag} ${c.name}`})):state.page===2?EGGI.map(e=>({...e,scale:1.3})):[...ISLANDS,...Object.values(SPECIAL)]}
+function pageTiles(){return state.page===1?COUNTRIES.map(c=>({...c,label:`${c.flag} ${c.name}`})):state.page===2?EGGI.map(e=>({...e,sz:1.3})):[...ISLANDS,...Object.values(SPECIAL)]}
 function renderMini(){
   $('miniSvg').innerHTML=`${[...ISLANDS,...Object.values(SPECIAL)].map(i=>{const [x,y]=WORLD.at[i.id];return `<ellipse cx="${x}" cy="${y+10}" rx="200" ry="95" fill="${i.ground}" stroke="${O}" stroke-width="22"/>`}).join('')}<rect id="miniCam" fill="none" stroke="#ffd23f" stroke-width="30" rx="40"/>`;
 }
@@ -1282,7 +1287,7 @@ function goPage(n){
 }
 function pagerUI(){
   $('chip').textContent=[`Drag to explore · tap an island to sail there`,`World Tour · tap a country to say hello`,`Dino Eggs · tap an island, then hatch the eggs`][state.page];
-  $('dots').innerHTML=PAGES.map((n,i)=>`<button aria-label="${n}" aria-current="${i===state.page}"></button>`).join('');
+  $('dots').innerHTML=PAGES.map((n,i)=>`<button aria-current="${i===state.page}">${n}</button>`).join('');
 }
 
 /* ---------- TUNE WRITER (music staff) ---------- */
