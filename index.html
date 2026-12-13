@@ -932,7 +932,7 @@ function renderSpecial(){
   $('spScene').innerHTML=scene(d)+(id==='clock'?`<g id="debris" visibility="hidden" stroke="${O}" stroke-width="4"><g><circle r="16" fill="#e9c46a"/><circle r="5" fill="${O}"/></g><rect x="-26" y="-7" width="52" height="14" rx="3" fill="#8a4b2a"/><g><circle r="12" fill="#c9ced6"/><path d="M-12 0h24M0-12v24" fill="none"/></g><rect x="-20" y="-6" width="40" height="12" rx="3" fill="#9a5a34"/><path d="M-14 0q4-12 8 0t8 0 8 0" fill="none" stroke="#c9ced6" stroke-width="5"/><g><circle r="14" fill="#fffaf0"/><path d="M0 0v-9M0 0h6" fill="none" stroke-width="3"/></g></g><use id="climber" width="84" height="84" visibility="hidden"/><g id="boom" visibility="hidden"><path d="${star(0,0,12,150,92)}" fill="#ffd23f" stroke="${O}" stroke-width="7"/><path d="${star(0,0,12,104,66,.26)}" fill="#ff5d3a"/><text y="24" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="74" fill="#fff" stroke="${O}" stroke-width="8" paint-order="stroke">BOOM!</text></g>`:'');
   $('spName').innerHTML=`${d.name}<span>${d.blurb}</span>`;
   $('spStage').style.setProperty('--pad',d.pad[0]);$('spStage').style.setProperty('--padb',d.pad[1]);
-  $('spSpeedL').hidden=id!=='stampede';$('lyric').hidden=id!=='clock';$('ckKeys').hidden=id!=='clock';state.clockKey=0;$('spMusic').hidden=true;
+  $('spSpeedL').hidden=id!=='stampede';$('lyric').hidden=id!=='clock';$('ckKeys').hidden=true;state.clockKey=0;state.ckMusic=false;$('spMusic').hidden=true;
   $('ckKeys').innerHTML=`<button class="sw" role="switch" aria-checked="${state.ckMusic===false}" aria-label="Background sound: Hickory tune or Do Re Mi"><span>♫ Tune</span><i></i><span>Do Re Mi</span></button>`;
   $('pkTitle').textContent=id==='stampede'?'Build your herd':'Choose the climbers';
   $('pkHint').textContent=id==='stampede'?'Tap animals to add them to the herd, or press A to Z for one animal per letter. The letters light up as you cover the alphabet.':'Pick as many animals as you like, in order. Number one climbs first and the clock strikes once; number two hears it strike twice, and so on. Big animals like the hippo, elephant, bears, whale and dinosaurs are too heavy: BOOM, the clock gets squashed, then it rebuilds itself for the next climber.';
@@ -992,15 +992,14 @@ function bell(t){one({w:'sine',f:[khz(12)]},t,1.5,.42,1);one({w:'sine',f:[khz(19
 function clockStart(){
   const t0=ac.currentTime+.1,plan=clockPlan(t0),C=[0,2,4,5,7,9,11,12],hz=khz;
   plan.forEach(s=>{const x=byKey(s.key);
-    const st=(s.up-s.start)/8;if(state.ckMusic===false)C.forEach((c,j)=>one({w:s.hv?'triangle':'sine',f:[hz(c)/(s.hv?2:1)],fl:['lowpass',hz(c)*3,.7]},s.start+j*st,st*.9,.42,1));
+    const st=(s.up-s.start)/8;if(state.ckMusic===false)C.forEach((c,j)=>one({w:'sine',f:[hz(c)/(s.hv?2:1)],fl:['lowpass',hz(c)*2,.7]},s.start+j*st,st*1.1,.26,1));
     if(s.hv){boom(s.up+.15);C.forEach((c,j)=>one({w:'sine',f:[hz(c)*2]},s.down+j*.15,.2,.25,1))}else for(let j=0;j<s.n;j++)bell(s.up+j*.6);
     call(x.a,s.strike+.05);
-    if(state.ckMusic===false)[...C].reverse().forEach((c,j)=>one({w:'sine',f:[hz(c)]},s.shout+j*.2,.2,.35,1));
+    if(state.ckMusic===false)[...C].reverse().forEach((c,j)=>one({w:'sine',f:[hz(c)],fl:['lowpass',hz(c)*2,.7]},s.shout+j*.2,.26,.22,1));
   });
   const end=plan.length?plan[plan.length-1].end:t0;
   for(let t=t0,j=0;t<end;t+=.6,j++)one({w:'sine',f:j%2?[700,560]:[940,760]},t,.06,.16,1);
   clk={plan,end};soft=true;try{$('spScene').unpauseAnimations()}catch(e){}
-  if(state.ckMusic!==false&&!musicTO)musicLoop();
   cancelAnimationFrame(clkRaf);clkRaf=requestAnimationFrame(clockFrame);
   clearTimeout(clkLoop);clkLoop=setTimeout(()=>{if(clk)clockStart()},(end-ac.currentTime)*1000);
 }
@@ -1129,7 +1128,7 @@ function boot(saved){
   ISLANDS.forEach(i=>{on[i.id]=i.animals.map((_,k)=>!!(saved?.on?.[i.id]?.[k]??(i.id==='farm'&&[0,1,2].includes(k))));
     pat[i.id]=i.animals.map((_,k)=>ok(saved?.pat?.[i.id]?.[k]))});
   const okKeys=(a,d)=>Array.isArray(a)?a.filter(k=>typeof k==='string'&&byKey(k)).slice(0,d.max):d.def.slice();
-  state={isle:ISLANDS.some(i=>i.id===saved?.isle)?saved.isle:'farm',view:saved?.view==='isle'?'isle':'world',on,pat,solo:null,spId:null,clockKey:0,ckMusic:saved?.ckMusic!==false,
+  state={isle:ISLANDS.some(i=>i.id===saved?.isle)?saved.isle:'farm',view:saved?.view==='isle'?'isle':'world',on,pat,solo:null,spId:null,clockKey:0,ckMusic:false,
     sp:{stampede:okKeys(saved?.sp?.stampede,SPECIAL.stampede),clock:okKeys(saved?.sp?.clock,SPECIAL.clock)}};
   $('spBack').onclick=showWorld;
   $('spPlay').onclick=()=>{if(spTimer||clk)spStop();else spStart()};
