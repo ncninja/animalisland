@@ -162,7 +162,7 @@ h1{font:700 clamp(34px,5.4vw,54px)/1.05 Fredoka,system-ui,sans-serif;letter-spac
 .pk[aria-pressed=true]{background:var(--sun)}
 .pk .ord{background:var(--o);color:#fff;border-radius:99px;min-width:24px;text-align:center;font-size:14px;margin-left:2px}
 .keys{position:absolute;right:16px;top:72px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px;max-width:440px}
-.keys button{border:3px solid var(--o);border-radius:10px;background:#fff;color:var(--o);font:600 14px Fredoka,sans-serif;min-width:40px;min-height:36px;cursor:pointer;box-shadow:0 3px 0 var(--o)}
+.keys button{border:3px solid var(--o);border-radius:12px;background:#fff;color:var(--o);font:600 15px Fredoka,sans-serif;min-width:40px;min-height:40px;padding:0 12px;cursor:pointer;box-shadow:0 3px 0 var(--o)}
 .keys button[aria-pressed=true]{background:var(--sun)}
 .speed{display:flex;align-items:center;gap:8px;font:600 16px Fredoka,sans-serif}
 .speed input{width:130px;accent-color:#ffd23f}
@@ -237,7 +237,7 @@ h1{font:700 clamp(34px,5.4vw,54px)/1.05 Fredoka,system-ui,sans-serif;letter-spac
       <div id="spLayer"></div>
       <h2 class="isle-name" id="spName"></h2>
       <div class="nav"><button class="btn" id="spBack">◀ Map</button></div>
-      <div class="keys" id="ckKeys" role="group" aria-label="Clock music key" hidden></div>
+      <div class="keys" id="ckKeys" role="group" aria-label="Background sound" hidden></div>
       <p class="lyric" id="lyric" aria-live="polite" hidden></p>
     </div>
     <div class="bar">
@@ -925,8 +925,8 @@ function renderSpecial(){
   $('spScene').innerHTML=scene(d)+(id==='clock'?`<g id="debris" visibility="hidden" stroke="${O}" stroke-width="4"><g><circle r="16" fill="#e9c46a"/><circle r="5" fill="${O}"/></g><rect x="-26" y="-7" width="52" height="14" rx="3" fill="#8a4b2a"/><g><circle r="12" fill="#c9ced6"/><path d="M-12 0h24M0-12v24" fill="none"/></g><rect x="-20" y="-6" width="40" height="12" rx="3" fill="#9a5a34"/><path d="M-14 0q4-12 8 0t8 0 8 0" fill="none" stroke="#c9ced6" stroke-width="5"/><g><circle r="14" fill="#fffaf0"/><path d="M0 0v-9M0 0h6" fill="none" stroke-width="3"/></g></g><use id="climber" width="84" height="84" visibility="hidden"/><g id="boom" visibility="hidden"><path d="${star(0,0,12,150,92)}" fill="#ffd23f" stroke="${O}" stroke-width="7"/><path d="${star(0,0,12,104,66,.26)}" fill="#ff5d3a"/><text y="24" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="74" fill="#fff" stroke="${O}" stroke-width="8" paint-order="stroke">BOOM!</text></g>`:'');
   $('spName').innerHTML=`${d.name}<span>${d.blurb}</span>`;
   $('spStage').style.setProperty('--pad',d.pad[0]);$('spStage').style.setProperty('--padb',d.pad[1]);
-  $('spSpeedL').hidden=id!=='stampede';$('lyric').hidden=id!=='clock';$('ckKeys').hidden=true;state.clockKey=0;$('spMusic').hidden=id!=='clock';$('spMusic').textContent=state.ckMusic===false?'♫ Music off':'♫ Music on';$('spMusic').setAttribute('aria-pressed',state.ckMusic!==false);
-  $('ckKeys').innerHTML=KEYN.map((n,i)=>`<button data-k="${i}" aria-pressed="${(state.clockKey||0)===i}">${n}</button>`).join('');
+  $('spSpeedL').hidden=id!=='stampede';$('lyric').hidden=id!=='clock';$('ckKeys').hidden=id!=='clock';state.clockKey=0;$('spMusic').hidden=true;
+  $('ckKeys').innerHTML=`<button data-m="tune" aria-pressed="${state.ckMusic!==false}">♫ Hickory tune</button><button data-m="scale" aria-pressed="${state.ckMusic===false}">Do Re Mi</button>`;
   $('pkTitle').textContent=id==='stampede'?'Build your herd':'Choose the climbers';
   $('pkHint').textContent=id==='stampede'?'Tap animals to add them to the herd, or press A to Z for one animal per letter. The letters light up as you cover the alphabet.':'Pick as many animals as you like, in order. Number one climbs first and the clock strikes once; number two hears it strike twice, and so on. Big animals like the hippo, elephant, bears, whale and dinosaurs are too heavy: BOOM, the clock gets squashed, then it rebuilds itself for the next climber.';
   if(id==='clock'){try{$('spScene').pauseAnimations()}catch(e){}$('lyric').textContent='Hickory dickory dock! Press Climb to start.'}
@@ -1132,8 +1132,8 @@ function boot(saved){
   $('spAll').onclick=()=>{state.sp[spDef().id]=ALL.map(x=>x.key);renderPicker();renderLayer();if(spTimer||clk){spStop();spStart()}else spRender()};
   $('spClear').onclick=()=>{spStop();state.sp[spDef().id]=[];renderPicker();renderLayer();spRender()};
   $('spSpeed').oninput=()=>spRender();
-  $('ckKeys').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state.clockKey=+b.dataset.k;[...$('ckKeys').children].forEach(x=>x.setAttribute('aria-pressed',x===b));
-    if(audio()){ac.resume();one({w:'sine',f:[khz(0)]},ac.currentTime+.02,.5,.4,1)}if(clk){spStop();spStart()}render()});
+  $('ckKeys').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state.ckMusic=b.dataset.m==='tune';[...$('ckKeys').children].forEach(x=>x.setAttribute('aria-pressed',x===b));
+    if(clk){spStop();spStart()}render()});
   $('pk').addEventListener('click',e=>{const b=e.target.closest('.pk');if(b)spToggle(b.dataset.key)});
   mapMode=$('world').clientWidth&&$('world').clientWidth<640?'p':'l';useLayout(mapMode);renderMap();renderMini();setCam(fitAll());
   if(state.view==='isle'){$('worldView').hidden=true;$('isleView').hidden=false}
