@@ -136,6 +136,10 @@ h1{font:700 clamp(34px,5.4vw,54px)/1.05 Fredoka,system-ui,sans-serif;letter-spac
 #creditsBox a{color:inherit}
 .lyric{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:#fff;color:var(--o);border:4px solid var(--o);border-radius:18px;padding:6px 16px;font:600 clamp(15px,2vw,20px)/1.3 Fredoka,sans-serif;box-shadow:0 5px 0 var(--o);margin:0;text-align:center;width:max-content;max-width:92%}
 #spLayer{position:absolute;inset:0;pointer-events:none}
+#spLayer .runner{pointer-events:auto;cursor:pointer}
+#spLayer .runner.tapj svg{animation:hop .5s ease-out!important}
+.sptalk{position:absolute;left:50%;top:14px;transform:translateX(-50%);max-width:70%;background:#fff;border:4px solid var(--o);border-radius:18px;padding:6px 16px;font:700 20px Fredoka,sans-serif;color:var(--o);box-shadow:0 4px 0 var(--o);z-index:6;display:flex;align-items:center;gap:8px;pointer-events:none;text-align:center}
+.sptalk.pop{animation:zpop .3s ease-out}.sptalk .qsp{width:44px;height:44px}
 .runwrap{position:absolute;top:0;bottom:0;width:var(--ww,62%);left:19%}
 .running .runwrap{animation:run var(--cross,8s) linear infinite}
 @keyframes run{from{left:calc(-2% - var(--ww,62%))}to{left:104%}}
@@ -815,7 +819,7 @@ h1{font:700 clamp(34px,5.4vw,54px)/1.05 Fredoka,system-ui,sans-serif;letter-spac
   <section class="view" id="spView" hidden>
     <div class="stage" id="spStage">
       <svg id="spScene" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
-      <div id="spLayer"></div>
+      <div id="spLayer"></div><div class="sptalk" id="spTalk" hidden aria-live="polite"></div>
       <h2 class="isle-name" id="spName"></h2>
       <div class="nav"><button class="btn" id="spBack">◀ Map</button></div>
       <div class="keys" id="ckKeys" role="group" aria-label="Background sound" hidden></div>
@@ -2089,6 +2093,25 @@ SPR.sea2=[
  `<path d="M14 92q46 8 92 0" fill="none" stroke="#4cc9f0" stroke-width="6"/><ellipse cx="62" cy="80" rx="40" ry="14" fill="#8a5a3b"/><circle cx="30" cy="70" r="16" fill="#8a5a3b"/><ellipse cx="26" cy="74" rx="9" ry="7" fill="#e9d2b4"/><circle cx="18" cy="58" r="5" fill="#8a5a3b"/><circle cx="40" cy="58" r="5" fill="#8a5a3b"/>${eye(24,66,3)}${eye(36,66,3)}<circle cx="64" cy="70" r="8" fill="#c9a35f"/><path d="M50 70l6 2M78 70l-6 2" stroke-width="5"/>`,
  `<path d="M84 60l26-18v40z" fill="#f77f00"/><ellipse cx="54" cy="62" rx="38" ry="26" fill="#f77f00"/><path d="M38 38q-6 24 0 48M62 36q-6 26 0 52" fill="none" stroke="#fff" stroke-width="8"/><path d="M38 38q-6 24 0 48M62 36q-6 26 0 52" fill="none" stroke="${O}" stroke-width="2"/><path d="M50 36l8-12 10 14z" fill="#f77f00"/>${eye(28,56,5)}<path d="M18 68q4 4 8 2" fill="none" stroke-width="3"/>`];
 
+ALIEN.animals.push(
+ {n:'Martian',role:'call',s:{w:'square',f:[900,600,1200],d:.3,fl:['lowpass',2500,2]}},
+ {n:'Bubble alien',role:'call',s:{w:'sine',f:[400,1600],d:.15,r:3,g:.05}},
+ {n:'Fuzzy alien',role:'call',s:{w:'sawtooth',f:[300,350,300],d:.5,v:[25,40],fl:['lowpass',1200,2]}},
+ {n:'Alien cat',role:'call',s:{w:'sawtooth',f:[700,1100,600],d:.5,v:[10,40],fl:['bandpass',1500,3]}},
+ {n:'Moon monster',role:'call',s:{w:'sawtooth',f:[140,100],d:.6,fl:['lowpass',600,3]}},
+ {n:'Space jelly',role:'call',s:{w:'sine',f:[1200,800,1400],d:.7,v:[5,60]}},
+ {n:'Two-head alien',role:'call',s:{w:'square',f:[500,700],d:.12,r:2,g:.04,fl:['lowpass',2200,2]}},
+ {n:'Baby alien',role:'call',s:{w:'sine',f:[1600,2000,1500],d:.2,r:2,g:.06}});
+SPR.alien.push(
+ `<path d="M44 112l4-22h24l4 22z" fill="#e63946"/><path d="M40 92l-14 8M80 92l14 8" stroke-width="6"/><circle cx="60" cy="56" r="34" fill="rgba(200,235,255,.4)"/><circle cx="60" cy="62" r="22" fill="#ff6b6b"/>${eye(52,58,6)}${eye(68,58,6)}<path d="M52 72q8 5 16 0" fill="none" stroke-width="3"/><path d="M60 40V26" stroke-width="3"/><circle cx="60" cy="22" r="5" fill="#ffd23f"/><path d="M36 34q10-12 22-14" fill="none" stroke="#fff" stroke-width="5"/>`,
+ `<circle cx="60" cy="62" r="46" fill="rgba(190,235,255,.45)"/><circle cx="60" cy="68" r="22" fill="#9be15d"/><path d="M50 48l-4-10M70 48l4-10" stroke-width="3"/><circle cx="46" cy="36" r="4" fill="#ff8fab"/><circle cx="74" cy="36" r="4" fill="#ff8fab"/>${eye(52,66,5)}${eye(68,66,5)}<path d="M54 78q6 4 12 0" fill="none" stroke-width="3"/><path d="M28 40q10-16 28-20" fill="none" stroke="#fff" stroke-width="6"/>`,
+ `${[...Array(14).keys()].map(i=>{const a=i/14*Math.PI*2;return `<circle cx="${60+38*Math.cos(a)}" cy="${64+36*Math.sin(a)}" r="11" fill="#4cc9f0"/>`}).join('')}<circle cx="60" cy="64" r="38" fill="#4cc9f0"/>${eye(48,58,8)}${eye(72,58,8)}<path d="M48 80q12 10 24 0" fill="#e63946" stroke-width="3"/><path d="M46 24l-6-14M74 24l6-14" stroke-width="4"/><circle cx="40" cy="10" r="5" fill="#ffd23f"/><circle cx="80" cy="10" r="5" fill="#ffd23f"/>`,
+ `<path d="M36 112c0-20 10-30 24-30s24 10 24 30z" fill="#b388ff"/><path d="M84 104q20-4 16-24" fill="none" stroke="#b388ff" stroke-width="7"/><path d="M36 46l-6-22 18 12zM84 46l6-22-18 12z" fill="#b388ff"/><circle cx="60" cy="60" r="26" fill="#b388ff"/><path d="M50 34l-6-18M70 34l6-18" stroke-width="3"/><circle cx="44" cy="14" r="5" fill="#9be15d"/><circle cx="76" cy="14" r="5" fill="#9be15d"/>${eye(50,58,6)}${eye(70,58,6)}${eye(60,46,4)}<path d="M57 68h6l-3 4z" fill="#ff8fab"/><path d="M60 72q-5 5-10 2M60 72q5 5 10 2" fill="none" stroke-width="3"/>`,
+ `<path d="M30 112v-10M90 112v-10" stroke-width="8"/><path d="M18 106c-4-40 14-76 42-76s46 36 42 76z" fill="#adb5bd"/>${[[40,60,8],[78,52,6],[70,90,9],[36,94,5]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#8d8f99"/>`).join('')}${eye(48,72,7)}${eye(72,72,7)}<path d="M46 90q14 10 28 0" fill="#fff" stroke-width="3"/><path d="M50 90v5M60 92v5M70 90v5" stroke-width="2"/><path d="M14 80l-10-6M106 80l10-6" stroke-width="6"/>`,
+ `${[30,44,58,72,86].map((x,i)=>`<path d="M${x} 72q${i%2?8:-8} 18 0 36" fill="none" stroke="#ff8fab" stroke-width="5"><animate attributeName="d" values="M${x} 72q${i%2?8:-8} 18 0 36;M${x} 72q${i%2?-8:8} 18 0 36;M${x} 72q${i%2?8:-8} 18 0 36" dur="1.6s" repeatCount="indefinite"/></path>`).join('')}<path d="M20 74c0-30 18-50 40-50s40 20 40 50z" fill="#ffb4d9"/><path d="M30 60q30-14 60 0" fill="none" stroke="#fff" stroke-width="4" opacity=".7"/>${eye(48,56,6)}${eye(72,56,6)}<path d="M54 66q6 4 12 0" fill="none" stroke-width="3"/><circle cx="60" cy="30" r="4" fill="#fff" stroke="none"><animate attributeName="opacity" values="1;.2;1" dur="1s" repeatCount="indefinite"/></circle>`,
+ `<path d="M34 112l4-26h44l4 26z" fill="#57cc99"/><path d="M34 90l-14 8M86 90l14 8" stroke-width="6"/><path d="M44 86V70M76 86V70" stroke-width="10"/><circle cx="40" cy="52" r="20" fill="#9be15d"/><circle cx="80" cy="52" r="20" fill="#7bd3ea"/>${eye(34,50,5)}${eye(46,50,5)}${eye(80,48,7)}<path d="M34 62q6 4 12 0M74 62q6 4 12 0" fill="none" stroke-width="3"/><path d="M40 32V20M80 32V20" stroke-width="3"/><circle cx="40" cy="17" r="4" fill="#ffd23f"/><circle cx="80" cy="17" r="4" fill="#ff8fab"/>`,
+ `<ellipse cx="60" cy="96" rx="44" ry="12" fill="#adb5bd"/><path d="M26 92c0-24 14-38 34-38s34 14 34 38z" fill="rgba(190,235,255,.55)"/><circle cx="60" cy="80" r="16" fill="#9be15d"/>${eye(54,78,4)}${eye(66,78,4)}<path d="M57 86q3 2 6 0" fill="none" stroke-width="2"/><path d="M60 64v-8" stroke-width="3"/><circle cx="60" cy="54" r="3" fill="#ff8fab"/>${[[28,98],[48,104],[72,104],[92,98]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="3" fill="${['#ffd23f','#ff8fab','#4cc9f0','#57cc99'][i]}"><animate attributeName="fill" values="#fff;${['#ffd23f','#ff8fab','#4cc9f0','#57cc99'][i]};#fff" dur="1s" begin="${i*.25}s" repeatCount="indefinite"/></circle>`).join('')}`);
+
 const ALL=[...ISLANDS,EXTRA,WX,DN,HW,BABY,PET,HOLI,COOL,ALIEN,VEH,SPACE,SAF2,DINO2,SEA2].flatMap(i=>i.animals.map((a,k)=>({key:i.id+':'+k,isl:i,k,a})));
 const AZ=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
 const first=x=>x.a.n[0].toUpperCase();
@@ -2198,12 +2221,31 @@ function spApplyTheme(fade){if(state.spId!=='stampede')return;const d=spDef(),T=
   const draw=()=>{sc.innerHTML=themeScene(spTheme)||scene(d);$('spName').innerHTML=`${d.name}<span>${T.name}</span>`;sc.style.opacity=1};
   if(fade){sc.style.transition='opacity .6s';sc.style.opacity=0;setTimeout(draw,600)}else draw()}
 function spThemeNext(){const keys=Object.keys(SPTH).filter(k=>k!==spTheme);spTheme=pick(keys);spApplyTheme(true);setTimeout(()=>{if(state.spId==='stampede'&&state.view==='special')sayKid(SPTH[spTheme].say)},700)}
-function spThemeStart(){clearInterval(spThemeTimer);clearInterval(spGrowTimer);spTheme=pick(Object.keys(SPTH));spApplyTheme(false);
+function spThemeStart(){clearInterval(spThemeTimer);clearInterval(spGrowTimer);clearInterval(spTalkTimer);spQuest=null;$('spTalk').hidden=true;spTalkTimer=setInterval(()=>{if(state.view!=='special'||state.spId!=='stampede'){clearInterval(spTalkTimer);return}spNarrate()},7000);spTheme=pick(Object.keys(SPTH));spApplyTheme(false);
   spThemeTimer=setInterval(()=>{if(state.view!=='special'||state.spId!=='stampede'){clearInterval(spThemeTimer);clearInterval(spGrowTimer);return}spThemeNext()},30000);
   spGrowTimer=setInterval(()=>{if(state.view!=='special'||state.spId!=='stampede')return;const rs=[...document.querySelectorAll('#spLayer .runner:not(.big)')];if(!rs.length)return;const r=pick(rs);r.classList.add('big');
-    if(spTimer&&audio()){ac.resume();one({w:'sine',f:[180,520,400]},ac.currentTime+.01,.35,.25,1);const s=document.createElement('span');s.className='hoho';s.textContent=pick(['Ho ho ho!','HO HO HO!','Ho ho ho! 🎅']);r.appendChild(s);sayKid('Ho ho ho!');setTimeout(()=>s.remove(),2300)}setTimeout(()=>r.classList.remove('big'),2400)},2600)}
+    if(spTimer&&audio()){ac.resume();one({w:'sine',f:[180,520,400]},ac.currentTime+.01,.35,.25,1);const s=document.createElement('span');s.className='hoho';s.textContent=pick(['Ho ho ho!','HO HO HO!','Ho ho ho! 🎅']);r.appendChild(s);if(!spQuest&&Math.random()<.35)sayKid('Ho ho ho!');setTimeout(()=>s.remove(),2300)}setTimeout(()=>r.classList.remove('big'),2400)},2600)}
 function spThemeNote(step,t,sd){const T=SPTH[spTheme];if(!T.seq||step%2)return;const q=T.seq,i=(step/2)%q.length,n=q[i];if(T.bells&&step%4===0)one({n:1,d:.05,fl:['highpass',6000,1]},t,.05,.08,1);if(!n||n==='-')return;
   let len=1;while(q[(i+len)%q.length]==='-'&&len<8)len++;const f=NFQ[n]*(T.oct||1),dur=Math.min(1.2,len*sd*2*.9);one({...T.inst,f:[f]},t,dur,T.g,1);if(T.spark)one({w:'sine',f:[f*2]},t,.12,.05,1)}
+
+/* Stampede narrator: talks while the herd runs, tap any runner, and Find-the-friend quests */
+const CAT_LINES={vehicle:['Here comes the {n}! Beep beep!','Vroom vroom! The {n} is so fast!'],sea:['The {n} swims in the big blue sea!','Splash! Here comes the {n}!'],safari:['The {n} lives on the safari!','Look at the {n} run!'],dino:['Stomp stomp! The {n} is a dinosaur!','Roar! Here comes the {n}!'],space:['The {n} comes from outer space!','Blast off! Here comes the {n}!'],farm:['The {n} lives on the farm!','Hello, {n}!'],holiday:['The {n} loves holidays!','Hooray for the {n}!'],spooky:['Boo! The {n} is a little bit spooky!'],cold:['Brrr! The {n} loves the snow!'],wild:['The {n} lives in the woods!'],magic:['Wow! The {n} is magic!'],robot:['Beep boop! The {n} is a robot!']};
+const SPNUM=['one','two','three','four','five'];
+let spQuest=null,spTalkTimer=0;
+const lineFor=k=>{const x=byKey(k);return pick(CAT_LINES[catOf(k)]||['Here comes the {n}!']).replace('{n}',x.a.n.toLowerCase())};
+function spSay(t,show=true){sayKid(t);if(show){const b=$('spTalk');b.textContent='🗣️ '+t;b.hidden=false;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');clearTimeout(spSay.t);spSay.t=setTimeout(()=>{if(!spQuest)b.hidden=true},3500)}}
+function spQuestStart(){const herd=state.sp.stampede;if(herd.length<2)return;const k=pick(herd),x=byKey(k);spQuest=k;const b=$('spTalk');b.innerHTML=`🔍 Find the ${x.a.n}! ${spr(k,'qsp')}`;b.hidden=false;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');sayKid(`Can you find the ${x.a.n.toLowerCase()}? Tap it!`);
+  clearTimeout(spQuestStart.t);spQuestStart.t=setTimeout(()=>{if(spQuest===k){spQuest=null;$('spTalk').hidden=true}},20000)}
+function spNarrate(){if(state.view!=='special'||state.spId!=='stampede'||!spTimer||spQuest)return;const herd=state.sp.stampede;if(!herd.length)return;const r=Math.random();
+  if(r<.35)spQuestStart();
+  else if(r<.5&&herd.length>=3){spSay(`Let's count the friends! ${SPNUM.slice(0,Math.min(5,herd.length)).join(', ')}!`)}
+  else if(r<.6)spSay(pick(['Faster, faster!','Who is the fastest?','Tap a friend to say hello!','What a big stampede!','Run, run, run!']));
+  else spSay(lineFor(pick(herd)))}
+function spRunnerTap(el){const k=el.dataset.key;if(!k)return;const x=byKey(k);el.classList.remove('tapj');void el.offsetWidth;el.classList.add('tapj');if(audio()){ac.resume();call(x.a,ac.currentTime+.02,{gain:.9})}
+  if(spQuest){if(k===spQuest){spQuest=null;clearTimeout(spQuestStart.t);addStar&&addStar();chime();celebrate();const b=$('spTalk');b.textContent=`⭐ You found the ${x.a.n}!`;setTimeout(()=>{if(!spQuest)b.hidden=true},2500);sayKid(`Yes! You found the ${x.a.n.toLowerCase()}! Great job!`)}
+    else sayKid(`That's the ${x.a.n.toLowerCase()}! Can you find the ${byKey(spQuest).a.n.toLowerCase()}?`);return}
+  spSay(`I'm the ${x.a.n.toLowerCase()}! `+(CAT_TAP[catOf(k)]||''),false)}
+const CAT_TAP={vehicle:'Beep beep!',sea:'I love to swim!',safari:'I live on the safari!',dino:'Roar! I am a dinosaur!',space:'I come from outer space!',farm:'I live on the farm!',holiday:'I love holidays!',spooky:'Boo!',cold:'I love the snow!',wild:'I live in the woods!',magic:'I am magic!',robot:'Beep boop!'};
 
 function renderLayer(){
   const d=spDef(),sel=state.sp[d.id];
@@ -2211,7 +2253,7 @@ function renderLayer(){
   const R=sel.length>12?4:3,cols=Math.max(3,Math.ceil(sel.length/R)),ww=Math.max(62,cols*13);
   $('spStage').style.setProperty('--ww',ww+'%');$('spStage').dataset.ww=ww;
   $('spLayer').innerHTML=`<div class="runwrap">${sel.map((key,i)=>{const x=byKey(key),row=i%R,col=Math.floor(i/R);
-    return `<div class="runner" style="left:${(100-(col+1)*(100/cols)+row*(6/cols)).toFixed(2)}%;top:${(R>3?44:50)+row*(R>3?12:14)}%;z-index:${row}"><span class="dust"></span><svg viewBox="0 0 120 120"><use href="#sp-${x.isl.id}-${x.k}"/></svg></div>`}).join('')}</div>`;
+    return `<div class="runner" data-key="${key}" style="left:${(100-(col+1)*(100/cols)+row*(6/cols)).toFixed(2)}%;top:${(R>3?44:50)+row*(R>3?12:14)}%;z-index:${row}"><span class="dust"></span><svg viewBox="0 0 120 120"><use href="#sp-${x.isl.id}-${x.k}"/></svg></div>`}).join('')}</div>`;
 }
 function spRender(){
   if(!state.spId)return;const d=spDef(),bpm=+$('spSpeed').value,on=!!(spTimer||clk);
@@ -3437,6 +3479,7 @@ function boot(saved){
   $('ckKeys').addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b)return;state.ckMusic=state.ckMusic===false;b.setAttribute('aria-checked',state.ckMusic===false);
     if(clk){spStop();spStart()}render()});
   $('pk').addEventListener('click',e=>{const b=e.target.closest('.pk');if(b)spToggle(b.dataset.key)});
+  $('spLayer').addEventListener('pointerdown',e=>{const r=e.target.closest('.runner');if(r)spRunnerTap(r)});
   $('pkCats').addEventListener('click',e=>{const b=e.target.closest('.pkc');if(b)pickCat(b.dataset.cat)});
   mapMode=$('world').clientWidth&&$('world').clientWidth<640?'p':'l';useLayout(mapMode);renderMap();renderMini();setCam(fitAll());pagerUI();
   if(state.view==='isle'){$('worldView').hidden=true;$('isleView').hidden=false}
