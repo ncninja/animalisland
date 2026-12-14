@@ -698,6 +698,29 @@ h1{font:700 clamp(34px,5.4vw,54px)/1.05 Fredoka,system-ui,sans-serif;letter-spac
 .srtb.right{background:#c7f0d8;transform:scale(1.05)}.srtb.wig{animation:wig .5s ease-in-out}
 .srtdone{margin:auto;display:flex;flex-direction:column;align-items:center;font-size:90px;background:#fff;border:5px solid var(--o);border-radius:28px;padding:20px 40px;box-shadow:0 8px 0 var(--o)}
 .srtdone b{font:700 34px Fredoka,sans-serif;color:var(--o)}.srtdone small{font:700 20px Nunito,sans-serif;color:#6b5a48}
+.mg{position:absolute;inset:0;display:flex;flex-direction:column;padding:clamp(64px,11vh,90px) 14px 10px;gap:8px}
+.mgmap{width:100%;max-height:80px;flex:0 0 auto}
+.mgstage{position:relative;flex:1;min-height:0;border:5px solid var(--o);border-radius:22px;overflow:hidden;box-shadow:0 6px 0 var(--o)}
+.mgbg{position:absolute;inset:0;width:100%;height:100%}
+.mgbg .mgscroll{transition:transform .6s ease-out}
+.mgherd{position:absolute;inset:0}
+.mga{position:absolute;width:calc(clamp(60px,11vh,96px)*var(--s));aspect-ratio:1;border:0;background:none;padding:0;cursor:pointer;transform:translate(-10%,-50%);transition:left 1s cubic-bezier(.4,1.4,.6,1),top 1s}
+.mga .mgsp{width:100%;height:100%;overflow:visible;animation:breathe 2.6s ease-in-out infinite}
+.mgherd.step .mga .mgsp{animation:hop .5s ease-out}
+.mga.baby .mgsp{animation:zpop .5s ease-out,breathe 2s ease-in-out .5s infinite}
+.mga.jump{animation:mgjump 1s ease-in-out}
+@keyframes mgjump{40%{margin-top:-60px}70%{margin-top:10px}}
+.mgnum{position:absolute;right:-6px;top:-6px;width:34px;height:34px;border-radius:50%;background:var(--sun);border:3px solid var(--o);font:700 20px/28px Fredoka,sans-serif;color:var(--o)}
+.mgwater{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);width:110px;height:80px;border:4px solid var(--o);border-radius:40px;background:#bde0fe;font-size:44px;cursor:pointer;box-shadow:0 5px 0 var(--o);animation:micp 1.4s ease-in-out infinite}
+.mgwater.wig{animation:wig .4s}
+.mgcroc{position:absolute;left:48%;top:66%;width:clamp(70px,12vh,110px);aspect-ratio:1;animation:wbob 2.4s ease-in-out infinite}.mgcroc .mgsp{width:100%;height:100%}
+.mggrass{position:absolute;transform:translate(-50%,-50%);font-size:52px;border:0;background:none;cursor:pointer;animation:micp 1.4s ease-in-out infinite}
+.mggrass.eaten{animation:none;opacity:.25}
+.mgsay{position:absolute;left:50%;top:10px;transform:translateX(-50%);max-width:86%;background:#fff;border:4px solid var(--o);border-radius:18px;padding:6px 16px;font:700 clamp(17px,2.6vh,22px) Fredoka,sans-serif;color:var(--o);box-shadow:0 4px 0 var(--o);text-align:center}
+.mgsay:empty{display:none}.mgsay.pop{animation:zpop .3s ease-out}
+.mgbar{display:flex;gap:12px;align-items:center;justify-content:center;min-height:60px}
+.mgprog{width:min(40%,280px);height:20px;border:4px solid var(--o);border-radius:99px;background:#fff;overflow:hidden}.mgprog i{display:block;height:100%;width:0;background:#57cc99;transition:width .4s}
+.mgbadge{font:700 26px Fredoka,sans-serif;color:var(--o);background:var(--sun);border:4px solid var(--o);border-radius:18px;padding:6px 16px;box-shadow:0 4px 0 var(--o)}
 /* slim tune writer: one thin strip under the island */
 .comp{grid-template-columns:minmax(0,1fr);padding:8px 10px;gap:6px;border-radius:18px}
 .comp-side{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px}
@@ -1212,7 +1235,7 @@ const LAYOUT={
 const WORLD={...LAYOUT.l};
 function useLayout(m){const L=LAYOUT[m],slots=Object.values(L.at);Object.assign(WORLD,L);WORLD.at={...L.at};
   COUNTRIES.forEach((c,i)=>WORLD.at[c.id]=slots[i]);
-  const ep=m==='p'?[[440,560],[1200,560],[440,1580],[1200,1580]]:[[600,480],[1640,480],[600,1210],[1640,1210]];EGGI.forEach((e,i)=>WORLD.at[e.id]=ep[i]);const gp=m==='p'?[[300,420],[820,420],[1340,420],[300,1100],[820,1100],[1340,1100],[820,1780]]:[[330,470],[880,470],[1420,470],[1960,470],[600,1200],[1150,1200],[1700,1200]];GAMES.forEach((g,i)=>WORLD.at[g.id]=gp[i]);PUZZLES.forEach((g,i)=>WORLD.at[g.id]=gp[i]);ZHL.forEach((g,i)=>WORLD.at[g.id]=gp[i]);WHYC.forEach((g,i)=>WORLD.at[g.id]=gp[i]);DAILY.forEach((g,i)=>WORLD.at[g.id]=(DAILY.length<=7?gp:slots)[i]);WORLD.at.castle=m==='p'?[L.w/2,L.h*.28]:[L.w*.28,L.h/2-60];WORLD.at.ship=m==='p'?[L.w/2,L.h*.68]:[L.w*.72,L.h/2-40];WORLD.at.myfarm=[L.w/2,L.h/2-60];WORLD.at.mc3d=[L.w/2,L.h/2-60]}
+  const ep=m==='p'?[[440,560],[1200,560],[440,1580],[1200,1580]]:[[600,480],[1640,480],[600,1210],[1640,1210]];EGGI.forEach((e,i)=>WORLD.at[e.id]=ep[i]);const gp=m==='p'?[[300,420],[820,420],[1340,420],[300,1100],[820,1100],[1340,1100],[820,1780]]:[[330,470],[880,470],[1420,470],[1960,470],[600,1200],[1150,1200],[1700,1200]];GAMES.forEach((g,i)=>WORLD.at[g.id]=gp[i]);PUZZLES.forEach((g,i)=>WORLD.at[g.id]=gp[i]);ZHL.forEach((g,i)=>WORLD.at[g.id]=gp[i]);WHYC.forEach((g,i)=>WORLD.at[g.id]=gp[i]);DAILY.forEach((g,i)=>WORLD.at[g.id]=(DAILY.length<=7?gp:slots)[i]);WORLD.at.castle=m==='p'?[L.w/2,L.h*.28]:[L.w*.28,L.h/2-60];WORLD.at.ship=m==='p'?[L.w/2,L.h*.68]:[L.w*.72,L.h/2-40];WORLD.at.myfarm=[L.w/2,L.h/2-60];WORLD.at.mc3d=[L.w/2,L.h/2-60];MIGJ.forEach((g,i)=>WORLD.at[g.id]=[L.w/2,L.h/2-60])}
 /* Special islands: they borrow animals from every other island */
 const SPECIAL={
  stampede:{id:'stampede',name:'Stampede Island',blurb:'Pick a herd and run together',max:Infinity,def:['farm:5','safari:3','safari:1','ice:5','stone:2','farm:0'],
@@ -1271,7 +1294,7 @@ function renderMap(){
     ${n?`<g transform="translate(118 122)"><circle r="24" fill="#ffd23f" stroke="${O}" stroke-width="5"/><text y="9" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="24" fill="${O}">♪${n}</text></g>`:''}
    </g></g>`}).join('')}`;
 }
-function pageTiles(){return state.page===1?COUNTRIES.map(c=>({...c,label:`${c.flag} ${c.name}`})):state.page===2?EGGI.map(e=>({...e,sz:1.3})):state.page===3?GAMES.map(g=>({...g,sz:1})):state.page===4?[{...HWCAST,sz:1.6},{...HWSHIP,sz:1.6}]:state.page===5?[{...FARMTILE,sz:2}]:state.page===6?PUZZLES.map(z=>({...z,sz:1})):state.page===7?ZHL.map(z=>({...z,sz:1})):state.page===8?WHYC.map(z=>({...z,sz:1})):state.page===9?DAILY.map(z=>({...z,sz:1})):state.page===10?[{...MCTILE,sz:2}]:[...ISLANDS,...Object.values(SPECIAL)]}
+function pageTiles(){return state.page===1?COUNTRIES.map(c=>({...c,label:`${c.flag} ${c.name}`})):state.page===2?EGGI.map(e=>({...e,sz:1.3})):state.page===3?GAMES.map(g=>({...g,sz:1})):state.page===4?[{...HWCAST,sz:1.6},{...HWSHIP,sz:1.6}]:state.page===5?[{...FARMTILE,sz:2}]:state.page===6?PUZZLES.map(z=>({...z,sz:1})):state.page===7?ZHL.map(z=>({...z,sz:1})):state.page===8?WHYC.map(z=>({...z,sz:1})):state.page===9?DAILY.map(z=>({...z,sz:1})):state.page===10?[{...MCTILE,sz:2}]:state.page===11?MIGJ.map(z=>({...z,sz:1.6})):[...ISLANDS,...Object.values(SPECIAL)]}
 function renderMini(){
   $('miniSvg').innerHTML=`${[...ISLANDS,...Object.values(SPECIAL)].map(i=>{const [x,y]=WORLD.at[i.id];return `<ellipse cx="${x}" cy="${y+10}" rx="200" ry="95" fill="${i.ground}" stroke="${O}" stroke-width="22"/>`}).join('')}<rect id="miniCam" fill="none" stroke="#ffd23f" stroke-width="30" rx="40"/>`;
 }
@@ -1449,7 +1472,7 @@ function render(){
   $('play').textContent=timer?'■ Stop':'▶ Play song';
   $('count').textContent=`${n} of ${isl.animals.length} singing`;
   $('tempo').textContent=`${isl.bpm} bpm`;
-  $('sub').textContent=state.view==='x'?(COUNTRY[state.xId]?'Meet the animals and hear how people say hello here.':'Crack the eggs to see which dinosaurs hatch.'):state.view==='world'?['Pick an island on the map to visit its animals.','Tour the world: tap a country to visit.','Find the dinosaur eggs: tap an island.','Simple, calm games: tap one to play.','A spooky castle and a pirate ship: tap one to go in.','Your own farm: feed the animals every day and watch them grow.','Animal puzzles: start with 4 pieces, then try 8, 16 or 32.','Teacher Panda says a word in Chinese and English. Then you say it!','Big questions with simple answers, pictures and a quick quiz.','New little games to try. Tap one to play.','A big 3D world: farm, mountains, ocean, forest, dinos and a spooky wood.'][state.page||0]:state.view==='f'?'Pick a food, then tap a hungry animal. Feed everyone once a day.':state.view==='h'?'Tap everything: windows, pumpkins, the door, the moon and all the friends.':state.view==='g'?'Play at your own pace. There is no wrong answer here.':state.view==='special'?(state.spId==='stampede'?'Choose a herd from every island and let them run.':'Choose who climbs the clock, then listen for the strikes.'):'Tap an animal, write its tune on the staff, then save it to the island song.';
+  $('sub').textContent=state.view==='x'?(COUNTRY[state.xId]?'Meet the animals and hear how people say hello here.':'Crack the eggs to see which dinosaurs hatch.'):state.view==='world'?['Pick an island on the map to visit its animals.','Tour the world: tap a country to visit.','Find the dinosaur eggs: tap an island.','Simple, calm games: tap one to play.','A spooky castle and a pirate ship: tap one to go in.','Your own farm: feed the animals every day and watch them grow.','Animal puzzles: start with 4 pieces, then try 8, 16 or 32.','Teacher Panda says a word in Chinese and English. Then you say it!','Big questions with simple answers, pictures and a quick quiz.','New little games to try. Tap one to play.','A big 3D world: farm, mountains, ocean, forest, dinos and a spooky wood.','Help the animals on their great journeys across the world.'][state.page||0]:state.view==='f'?'Pick a food, then tap a hungry animal. Feed everyone once a day.':state.view==='h'?'Tap everything: windows, pumpkins, the door, the moon and all the friends.':state.view==='g'?'Play at your own pace. There is no wrong answer here.':state.view==='special'?(state.spId==='stampede'?'Choose a herd from every island and let them run.':'Choose who climbs the clock, then listen for the strikes.'):'Tap an animal, write its tune on the staff, then save it to the island song.';
 }
 function bounce(k,notes=true){
   const b=$('ani-'+k);if(!b)return;
@@ -2112,6 +2135,11 @@ SPR.alien.push(
  `<path d="M34 112l4-26h44l4 26z" fill="#57cc99"/><path d="M34 90l-14 8M86 90l14 8" stroke-width="6"/><path d="M44 86V70M76 86V70" stroke-width="10"/><circle cx="40" cy="52" r="20" fill="#9be15d"/><circle cx="80" cy="52" r="20" fill="#7bd3ea"/>${eye(34,50,5)}${eye(46,50,5)}${eye(80,48,7)}<path d="M34 62q6 4 12 0M74 62q6 4 12 0" fill="none" stroke-width="3"/><path d="M40 32V20M80 32V20" stroke-width="3"/><circle cx="40" cy="17" r="4" fill="#ffd23f"/><circle cx="80" cy="17" r="4" fill="#ff8fab"/>`,
  `<ellipse cx="60" cy="96" rx="44" ry="12" fill="#adb5bd"/><path d="M26 92c0-24 14-38 34-38s34 14 34 38z" fill="rgba(190,235,255,.55)"/><circle cx="60" cy="80" r="16" fill="#9be15d"/>${eye(54,78,4)}${eye(66,78,4)}<path d="M57 86q3 2 6 0" fill="none" stroke-width="2"/><path d="M60 64v-8" stroke-width="3"/><circle cx="60" cy="54" r="3" fill="#ff8fab"/>${[[28,98],[48,104],[72,104],[92,98]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="3" fill="${['#ffd23f','#ff8fab','#4cc9f0','#57cc99'][i]}"><animate attributeName="fill" values="#fff;${['#ffd23f','#ff8fab','#4cc9f0','#57cc99'][i]};#fff" dur="1s" begin="${i*.25}s" repeatCount="indefinite"/></circle>`).join('')}`);
 
+/* ---------- PAGE: BIG JOURNEYS (animal migrations, step by step, hands-on and talking) ---------- */
+SAF2.animals.push({n:'Wildebeest',role:'call',s:{w:'sawtooth',f:[180,120],d:.3,r:2,g:.08,fl:['lowpass',600,3]}});
+SPR.saf2.push(`<path d="M30 92v20M42 94v18M74 94v18M86 92v20" stroke-width="5"/><path d="M22 72q-8 10-2 22" fill="none" stroke-width="5"/><ellipse cx="54" cy="80" rx="34" ry="19" fill="#7a736b"/><path d="M64 64q14-12 24 2l4 16-22 6z" fill="#5a544e"/><path d="M70 62l3 7M76 59l3 7M82 58l2 7" stroke="#2b2b2b" stroke-width="3"/>
+ <path d="M84 50q10-4 16 4l10 30q2 8-6 8l-8-2-14-28z" fill="#5a544e"/><path d="M98 78q-4 14 2 22" stroke="#2b2b2b" stroke-width="5" fill="none"/><path d="M86 50q-12-8-6-18M100 52q10-8 4-18" fill="none" stroke="#3a3a3a" stroke-width="5"/>${eye(96,62,3.5)}<circle cx="106" cy="86" r="2" fill="${O}" stroke="none"/>`);
+
 const ALL=[...ISLANDS,EXTRA,WX,DN,HW,BABY,PET,HOLI,COOL,ALIEN,VEH,SPACE,SAF2,DINO2,SEA2].flatMap(i=>i.animals.map((a,k)=>({key:i.id+':'+k,isl:i,k,a})));
 const AZ=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
 const first=x=>x.a.n[0].toUpperCase();
@@ -2426,14 +2454,14 @@ function enterX(id){
   if(busy)return;busy=true;state.xId=id;
   animVB(cam,isleBox(id),700,()=>{state.view='x';$('worldView').hidden=true;const v=$('xView');v.hidden=false;v.classList.remove('enter');void v.offsetWidth;v.classList.add('enter');renderX();render();busy=false;$('xBack').focus({preventScroll:true})});
 }
-const PAGES=['Animal Islands','World Tour','Dino Eggs','Play Time','Halloween','My Farm','Puzzles','Learn Chinese','Why? Why?','Daily Fun','3D World'];
+const PAGES=['Animal Islands','World Tour','Dino Eggs','Play Time','Halloween','My Farm','Puzzles','Learn Chinese','Why? Why?','Daily Fun','3D World','Big Journeys'];
 function goPage(n){
   if(busy)return;state.page=(n+PAGES.length)%PAGES.length;renderMap();setCam(fitAll());
   $('map').classList.remove('flip');void $('map').getBoundingClientRect();$('map').classList.add('flip');
   pagerUI();render();
 }
 function pagerUI(){
-  $('chip').textContent=[`Drag to explore · tap an island to sail there`,`World Tour · tap a country to say hello`,`Dino Eggs · tap an island, then hatch the eggs`,`Play Time · tap a game to play`,`Halloween · tap the castle or the pirate ship`,`My Farm · tap the farm to feed your animals`,`Puzzles · pick an animal puzzle`,`Learn Chinese · 跟熊猫老师说中文`,`Why? Why? · pick a topic to explore`,`Daily Fun · something new to play`,`3D World · walk around and build!`][state.page];
+  $('chip').textContent=[`Drag to explore · tap an island to sail there`,`World Tour · tap a country to say hello`,`Dino Eggs · tap an island, then hatch the eggs`,`Play Time · tap a game to play`,`Halloween · tap the castle or the pirate ship`,`My Farm · tap the farm to feed your animals`,`Puzzles · pick an animal puzzle`,`Learn Chinese · 跟熊猫老师说中文`,`Why? Why? · pick a topic to explore`,`Daily Fun · something new to play`,`3D World · walk around and build!`,`Big Journeys · follow the animals on their great trips`][state.page];
   $('dots').innerHTML=PAGES.map((n,i)=>`<button aria-current="${i===state.page}">${n}</button>`).join('');
 }
 
@@ -2471,9 +2499,10 @@ const spr=(key,cls='')=>{const x=byKey(key);return `<svg class="${cls}" viewBox=
 function renderG(){
   const g=GAME[state.gId];gClear();
   $('gStage').style.background=`linear-gradient(${g.sky[0]},${g.sky[1]})`;
-  $('gName').innerHTML=`${g.name}<span>${g.hint}</span>`;$('gArea').innerHTML='';$('gArea').className='garea '+g.id+(PZ[g.id]?' pzarea':'')+(ZH[g.id]||WHY[g.id]||g.id==='dBlocks'||g.id==='dSort'?' flat':'');$('gArea').style.background=ZH[g.id]||WHY[g.id]||g.id==='dBlocks'||g.id==='dSort'?`linear-gradient(${g.sky[0]},${g.sky[1]})`:'';
+  $('gName').innerHTML=`${g.name}<span>${g.hint}</span>`;$('gArea').innerHTML='';$('gArea').className='garea '+g.id+(PZ[g.id]?' pzarea':'')+(ZH[g.id]||WHY[g.id]||MIG[g.id]||g.id==='dBlocks'||g.id==='dSort'?' flat':'');$('gArea').style.background=ZH[g.id]||WHY[g.id]||MIG[g.id]||g.id==='dBlocks'||g.id==='dSort'?`linear-gradient(${g.sky[0]},${g.sky[1]})`:'';
   if(PZ[g.id]){startPuzzle();return}
   if(ZH[g.id]){startZh();return}
+  if(MIG[g.id]){startMig(g.id);return}
   if(WHY[g.id]){startWhy();return}
   if(DF[g.id]){({dMonster:startMonster,dTrain:startTrain,dBlocks:startBlocks,dSort:startSort})[g.id]();return}
   ({gBubble:startBubbles,gPeek:startPeek,gShadow:startShadow,gPiano:startPiano,gMath:startMath,gABC:startABC,gRoll:startRoll})[g.id]();
@@ -3358,6 +3387,72 @@ function mcWire(){
 const MCTILE={id:'mc3d',name:'3D World',ground:'#6cc24a',edge:'#9a6a3a',sky:['#8fd3ff','#dff5ff'],pad:['#6cc24a','#3f7a2a']};
 MINI.mc3d=`<g stroke="${O}" stroke-width="4" stroke-linejoin="round">${[[-120,-20],[-60,-20],[0,-20],[60,-20],[-90,-60],[-30,-60],[30,-60],[-60,-100]].map(([x,y],i)=>`<path d="M${x} ${y}l30-15 30 15-30 15z" fill="${['#6cc24a','#6cc24a','#8d8f93','#6cc24a','#c99a5b','#6cc24a','#f0d58c','#ffffff'][i]}"/><path d="M${x} ${y}v34l30 15V${y+15}z" fill="#9a6a3a"/><path d="M${x+60} ${y}v34l-30 15V${y+15}z" fill="#7a5230"/>`).join('')}</g><text x="140" y="10" font-size="70" text-anchor="middle" stroke="none">🚜</text>`;
 
+const MIGJ=[{id:'jGnu',name:'Wildebeest Trek',ground:'#e9c46a',edge:'#f6e1a6',sky:['#ffe0a3','#fff4dc'],pad:['#a0673a','#6b4423'],hint:'Help the big herd walk to green grass!'}];
+MIGJ.forEach(z=>{MINI[z.id]=`<path d="M-150 -20q80-60 150-20t150-20" fill="none" stroke="#8a5a2b" stroke-width="8" stroke-dasharray="14 10"/>${[[-150,-20,'🍼'],[-40,-50,'💧'],[60,-40,'🌊'],[150,-40,'🌿']].map(([x,y,e])=>`<text x="${x}" y="${y+12}" font-size="34" text-anchor="middle" stroke="none">${e}</text>`).join('')}<use href="#sp-saf2-8" x="-90" y="-110" width="80" height="80"/><use href="#sp-saf2-8" x="-20" y="-118" width="70" height="70"/><use href="#sp-safari-3" x="40" y="-110" width="70" height="70"/>`});
+const MIG=Object.fromEntries(MIGJ.map(z=>[z.id,z]));Object.assign(GAME,MIG);
+const GNU='saf2:8',ZEB='safari:3';
+const MSTOP=[['🍼','Serengeti','Tanzania'],['💧','Grumeti River',''],['🌊','Mara River',''],['🌿','Masai Mara','Kenya']];
+function migMap(stop){const xs=[90,370,640,910];return `<svg class="mgmap" viewBox="0 0 1000 90" aria-hidden="true"><path d="M90 50C200 10 280 80 370 50S540 20 640 50 820 80 910 50" fill="none" stroke="#8a5a2b" stroke-width="7" stroke-dasharray="16 10"/>
+  ${MSTOP.map(([e,n,c],i)=>`<g opacity="${i<=stop?1:.35}"><circle cx="${xs[i]}" cy="50" r="24" fill="${i<=stop?'#ffd23f':'#fff'}" stroke="${O}" stroke-width="4"/><text x="${xs[i]}" y="60" font-size="26" text-anchor="middle">${e}</text><text x="${xs[i]}" y="88" font-size="15" font-weight="700" text-anchor="middle" fill="${O}" font-family="Fredoka,sans-serif">${n}</text></g>`).join('')}
+  <use href="#sp-${GNU.replace(':','-')}" x="${xs[Math.max(0,stop)]-26}" y="-8" width="52" height="52"/></svg>`}
+function migBg(kind){
+  const sky=kind==='dry'?['#ffd89a','#fff1d6']:kind==='green'?['#9fdcff','#e9f9ff']:['#bfe6ff','#f2fbff'];
+  const ground=kind==='dry'?'#e3c07a':kind==='green'?'#7cc85a':'#b9d27a';
+  let s=`<defs><linearGradient id="mgsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs><rect width="1000" height="460" fill="url(#mgsky)"/><g stroke="${O}" stroke-width="5" stroke-linejoin="round">`;
+  s+=kind==='dry'?`<circle cx="860" cy="80" r="48" fill="#ffb703"/>`:`<circle cx="860" cy="80" r="40" fill="#ffe36b"/>${P.cloud(160,40,.8)}`;
+  s+=`<path d="M0 210q200-40 500-10t500-10V460H0z" fill="${ground}"/><g class="mgscroll">${P.acacia(140,300,.55)}${P.acacia(640,290,.5)}${P.acacia(1100,300,.55)}${P.acacia(1500,296,.5)}</g>`;
+  if(kind==='dry')s+=`<path d="M120 330l30 10 20-14M600 380l40 6 16 18M820 300l-20 16 30 10" fill="none" stroke="#b08a4a" stroke-width="4"/>`;
+  if(kind==='green')s+=[[80,300],[260,360],[460,320],[700,370],[900,310]].map(([x,y])=>`<path d="M${x} ${y}l8-26 8 26 8-20 8 20" fill="#4e9a2b"/>`).join('');
+  if(kind==='drink')s+=`<path d="M0 380q250-30 500 0t500 0V460H0z" fill="#4cc9f0"/><path d="M80 410q20-8 40 0M480 420q20-8 40 0M800 405q20-8 40 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`;
+  if(kind==='river')s+=`<path d="M420 200q-20 130 10 260h170q-40-130-10-260z" fill="#4cc9f0"/><path d="M450 260q16-6 32 0M470 340q16-6 32 0M455 410q16-6 32 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`;
+  return s+`</g>`}
+let mg=null;
+function migSay(lines,done){talk(lines.map(t=>({t,lang:'en-US',show:()=>{const b=$('mgSay');if(b){b.textContent=t;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}}})),done)}
+const MSTEPS=[
+ {stop:0,bg:'serengeti',say:['This is the Serengeti in Africa.','Lots and lots of baby wildebeest are born here.','A baby can stand up just a few minutes after it is born!','Tap the mommy wildebeest to meet their babies.'],act:'babies'},
+ {stop:0,bg:'dry',say:['Oh no! The rain stopped and the grass is dry.','The herd is hungry. Let\'s walk north to find green grass!','Tap the Walk button to walk.'],act:'walk'},
+ {stop:1,bg:'serengeti',say:['Zebras walk together with the wildebeest. They are friends!','Let\'s count the zebras. Tap each one!'],act:'zebras'},
+ {stop:1,bg:'drink',say:['This is the Grumeti River.','Everybody is so thirsty! Tap the water to drink.'],act:'drink'},
+ {stop:1,bg:'dry',say:['Ahh, that feels better. Let\'s keep walking north!','Tap the Walk button.'],act:'walk'},
+ {stop:2,bg:'river',say:['This is the big Mara River. The herd has to swim across!','A crocodile is watching. Let\'s help them swim fast.','Tap each wildebeest to jump into the river!'],act:'cross'},
+ {stop:3,bg:'green',say:['Hooray! We made it to the Masai Mara in Kenya!','There is lots of yummy green grass here.','Tap the grass to eat!'],act:'eat'},
+ {stop:3,bg:'green',say:['More than one million wildebeest make this trip every year!','When the rain comes back, they walk all the way home again.','It is a big circle, every single year. You are a migration hero!'],act:'end'}];
+function startMig(id){mg={id,step:0};migStep()}
+function migStep(){
+  const S=MSTEPS[mg.step],A=$('gArea');mg.busy=true;mg.count=0;
+  A.innerHTML=`<div class="mg">${migMap(S.stop)}<div class="mgstage"><svg class="mgbg" viewBox="0 0 1000 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${migBg(S.bg)}</svg><div class="mgherd" id="mgHerd"></div><div class="mgsay" id="mgSay"></div></div><div class="mgbar" id="mgBar"></div></div>`;
+  const H=$('mgHerd'),put=(k,x,y,s,extra='',cls='')=>`<button class="mga ${cls}" data-mg="${extra}" style="left:${x}%;top:${y}%;--s:${s}" aria-label="${byKey(k).a.n}">${spr(k,'mgsp')}</button>`;
+  let h='';
+  if(S.act==='babies'){h=[[14,52],[44,58],[74,50]].map(([x,y],i)=>put(GNU,x,y,1.1,'mom'+i)).join('')+[[30,40],[60,38],[86,44],[4,64]].map(([x,y])=>put(GNU,x,y,.8)).join('')}
+  else if(S.act==='walk'){h=[...Array(10).keys()].map(i=>put(i%4===3?ZEB:GNU,6+(i%5)*16+(i>4?8:0),40+(i>4?18:0)+(i%2)*4,.85)).join('');$('mgBar').innerHTML=`<button class="zb mic ready" data-mg="walk">🐾 Walk!</button><div class="mgprog"><i id="mgProg"></i></div>`}
+  else if(S.act==='zebras'){h=[...Array(5).keys()].map(i=>put(ZEB,8+i*18,48+(i%2)*10,1,'zeb'+i)).join('')+[[20,34],[56,32],[84,36]].map(([x,y])=>put(GNU,x,y,.75)).join('')}
+  else if(S.act==='drink'){h=[...Array(6).keys()].map(i=>put(i===2?ZEB:GNU,6+i*15,50,.95)).join('')+`<button class="mgwater" data-mg="drink" aria-label="Water">💧</button>`}
+  else if(S.act==='cross'){h=[...Array(8).keys()].map(i=>put(GNU,4+(i%4)*9,36+Math.floor(i/4)*24+(i%2)*4,.8,'x'+i,'left')).join('')+`<div class="mgcroc">${spr('prehistoric:4','mgsp')}</div>`}
+  else if(S.act==='eat'){h=[...Array(7).keys()].map(i=>put(i%3===2?ZEB:GNU,6+i*13,46+(i%2)*10,.9)).join('')+[[14,82],[50,84],[84,80]].map(([x,y],i)=>`<button class="mggrass" data-mg="grass${i}" style="left:${x}%;top:${y}%" aria-label="Grass">🌿</button>`).join('')}
+  else if(S.act==='end'){h=[...Array(12).keys()].map(i=>put(i%4===3?ZEB:i%5===0?GNU:GNU,4+(i%6)*15,38+Math.floor(i/6)*22,i%5===0?.6:.85)).join('');$('mgBar').innerHTML=`<div class="mgbadge">🏅 Migration Hero!</div><button class="zb" data-mg="again">🔁 Go again</button>`}
+  H.innerHTML=h;
+  migSay(S.say,()=>{if(!mg||MSTEPS[mg.step]!==S)return;mg.busy=false;if(S.act==='end'){celebrate();addStar()}});
+}
+function migNext(){if(!mg)return;mg.step++;if(mg.step>=MSTEPS.length)mg.step=0;gTimers.push(setTimeout(()=>{if(mg)migStep()},900))}
+function migGood(say,next){chime();addStar();if(say)migSay([say],next?()=>migNext():null);else if(next)migNext()}
+function migTap(b){if(!mg)return;const v=b.dataset.mg||'',S=MSTEPS[mg.step];
+  if(v==='again'){mg.step=0;migStep();return}
+  if(b.classList.contains('mga')&&audio()){ac.resume();call(byKey(b.querySelector('use').getAttribute('href').slice(4).replace('-',':')).a,ac.currentTime+.02,{gain:.6,short:true})}
+  if(S.act==='babies'&&v.startsWith('mom')&&!b.dataset.done){b.dataset.done=1;mg.count++;const r=b.getBoundingClientRect(),H=$('mgHerd').getBoundingClientRect();const k=document.createElement('div');k.className='mga baby';k.style.cssText=`left:${(r.right-H.left)/H.width*100-2}%;top:${(r.top-H.top)/H.height*100+6}%;--s:.55`;k.innerHTML=spr(GNU,'mgsp');$('mgHerd').appendChild(k);
+    const n=['One','Two','Three'][mg.count-1];if(mg.count<3)migSay([`${n} baby!`]);else migGood('Three babies! Hello, little ones!',true);return}
+  if(S.act==='walk'&&v==='walk'){mg.count++;const p=Math.min(100,mg.count*20);$('mgProg').style.width=p+'%';const H=$('mgHerd');H.classList.remove('step');void H.offsetWidth;H.classList.add('step');
+    const sc=document.querySelector('.mgscroll');if(sc)sc.setAttribute('transform',`translate(${-mg.count*90} 0)`);if(audio()){ac.resume();for(let i=0;i<4;i++)one({n:1,d:.06,fl:['lowpass',300,1]},ac.currentTime+.02+i*.12,.06,.4,1)}
+    if(mg.count===1)migSay(['Walk, walk, walk!']);if(mg.count>=5){b.disabled=true;migGood(S.stop===0?'We made it to the Grumeti River!':'We made it to the Mara River!',true)}return}
+  if(S.act==='zebras'&&v.startsWith('zeb')&&!b.dataset.done){b.dataset.done=1;mg.count++;const t=document.createElement('span');t.className='mgnum';t.textContent=mg.count;b.appendChild(t);
+    if(mg.count<5)migSay([['One','Two','Three','Four'][mg.count-1]+'!']);else migGood('Five zebras! Great counting!',true);return}
+  if(S.act==='drink'&&v==='drink'){mg.count++;b.classList.remove('wig');void b.offsetWidth;b.classList.add('wig');if(audio()){ac.resume();one({w:'sine',f:[600,300]},ac.currentTime+.02,.15,.3,1)}
+    if(mg.count===1)migSay(['Slurp!']);else if(mg.count===2)migSay(['Slurp, slurp!']);else if(mg.count>=3&&!mg.done3){mg.done3=1;migGood('Ahh! Everybody had a drink.',true)}return}
+  if(S.act==='cross'&&v.startsWith('x')&&!b.dataset.done){b.dataset.done=1;mg.count++;b.classList.add('jump');b.style.left=(64+((mg.count-1)%4)*9)+'%';if(audio()){ac.resume();one({n:1,d:.3,fl:['bandpass',900,1]},ac.currentTime+.25,.3,.5,1)}
+    if(mg.count<8)migSay([`${mg.count}! Splash!`]);else{mg.done8=1;migSay(['Eight! Everybody swam across!','The crocodile just waved goodbye.'],()=>migNext());chime();addStar()}return}
+  if(S.act==='eat'&&v.startsWith('grass')&&!b.dataset.done){b.dataset.done=1;mg.count++;b.classList.add('eaten');if(audio()){ac.resume();for(let i=0;i<3;i++)one({n:1,d:.05,fl:['bandpass',2000,2]},ac.currentTime+.02+i*.15,.05,.3,1)}
+    if(mg.count<3)migSay(['Munch, munch!']);else migGood('Yum! Everybody is full and happy.',true);return}
+}
+
 /* ---------- TUNE WRITER (music staff) ---------- */
 let ed=null; // {k, n:[16 staff positions or null], m:'call'|'tone', col}
 const ROLES={bass:'Bass part',beat:'Beat part',lead:'Melody part',harm:'Harmony part',arp:'Sparkle part',call:'Shout part'};
@@ -3462,7 +3557,7 @@ function boot(saved){
   $('gSound').onclick=()=>{kidSound=kidSound===1?.5:kidSound===.5?0:1;$('gSound').textContent=kidSound===1?'🔊 Sound':kidSound?'🔉 Soft':'🔇 Quiet';if(!kidSound)try{speechSynthesis.cancel()}catch(e){}};
   $('gArea').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b)return;
     if(b.dataset.d){dTap(b);return}
-    if(b.classList.contains('bub'))popBubble(b);else if(b.classList.contains('num'))pickNum(b);else if(b.classList.contains('lvl')){mathMax=+b.dataset.m;startMath()}else if(b.classList.contains('abcb'))showLetter(b.dataset.l);else if(b.classList.contains('bush'))openBush(b);else if(b.classList.contains('sh'))pickShadow(b);else if(b.classList.contains('key')){pianoDown=true;playKey(b)}else if(b.classList.contains('rlvb')){rollLv=+b.dataset.i;startRoll()}else if(b.classList.contains('pznb')){pzN=+b.dataset.n;startPuzzle()}else if(b.dataset.z){if(b.dataset.z==='mic')zhListen();else if(b.dataset.z==='listen'){if(zh&&!zh.quiz)zhTeach()}else if(b.dataset.z==='next'&&zh&&!zh.quiz){zh.i++;zhWord()}}else if(b.classList.contains('zq'))zhPick(b);else if(b.dataset.w){b.dataset.w==='tell'?whyTell():whyNext()}else if(b.classList.contains('wq-o'))whyPick(b)});
+    if(b.classList.contains('bub'))popBubble(b);else if(b.classList.contains('num'))pickNum(b);else if(b.classList.contains('lvl')){mathMax=+b.dataset.m;startMath()}else if(b.classList.contains('abcb'))showLetter(b.dataset.l);else if(b.classList.contains('bush'))openBush(b);else if(b.classList.contains('sh'))pickShadow(b);else if(b.classList.contains('key')){pianoDown=true;playKey(b)}else if(b.classList.contains('rlvb')){rollLv=+b.dataset.i;startRoll()}else if(b.classList.contains('pznb')){pzN=+b.dataset.n;startPuzzle()}else if(b.dataset.z){if(b.dataset.z==='mic')zhListen();else if(b.dataset.z==='listen'){if(zh&&!zh.quiz)zhTeach()}else if(b.dataset.z==='next'&&zh&&!zh.quiz){zh.i++;zhWord()}}else if(b.classList.contains('zq'))zhPick(b);else if(b.dataset.w){b.dataset.w==='tell'?whyTell():whyNext()}else if(b.classList.contains('wq-o'))whyPick(b);else if(b.dataset.mg!==undefined&&MIG[state.gId])migTap(b)});
   $('gArea').addEventListener('click',e=>{if(e.target.closest('#abcCard'))$('abcCard').hidden=true});
   $('gArea').addEventListener('pointerover',e=>{if(!pianoDown)return;const b=e.target.closest('.key');if(b)playKey(b)});
   addEventListener('pointerup',()=>pianoDown=false);

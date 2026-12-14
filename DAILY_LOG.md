@@ -11,3 +11,4 @@
 - 2026-12-13: Stampede themes that switch on their own every 30s (desert, Christmas with Jingle Bells, Easter, Halloween with Mountain King, outer space with Twinkle Twinkle), random animals grow big while running, 5 aliens.
 - 2026-12-13: 48 new characters (20 vehicles, 6 space, 8 safari, 6 dinosaurs, 8 sea), group buttons in the picker with Run these!, Ho ho ho when a runner grows big, and the Sort it! group game on Daily Fun.
 - 2026-12-13: 8 more aliens; Stampede narrator talks while running, every runner can be tapped (jumps, sound, says who it is), and Find-the-friend quests with stars.
+- 2026-12-13: Big Journeys page with the Wildebeest Trek (Serengeti to Masai Mara: meet babies, walk, count zebras, drink, swim the Mara River, eat green grass). Future journeys to be added one at a time.
