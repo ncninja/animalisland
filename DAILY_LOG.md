@@ -14,3 +14,4 @@
 - 2026-12-13: Big Journeys page with the Wildebeest Trek (Serengeti to Masai Mara: meet babies, walk, count zebras, drink, swim the Mara River, eat green grass). Future journeys to be added one at a time.
 - 2026-12-13: Praise and award pop-ups (You're a superstar! etc.) across games, and the Find it! game on Daily Fun (find the chicken / car, by group).
 - 2026-12-13: My Farm: real photos (Wikimedia Commons), real voices for babies, tap-to-meet cards with facts, petting, wool shearing, rooster at sunrise, Real/Cartoon switch.
+- 2026-12-14: Big Journeys: Whale Journey (humpback whales, Alaska to Hawaii and back: feed krill, swim, blowhole spouts, sing whale songs, meet calves, breach). New Humpback whale character. Big Journeys tiles now sit side by side.
