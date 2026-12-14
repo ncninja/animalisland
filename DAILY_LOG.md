@@ -13,3 +13,4 @@
 - 2026-12-13: 8 more aliens; Stampede narrator talks while running, every runner can be tapped (jumps, sound, says who it is), and Find-the-friend quests with stars.
 - 2026-12-13: Big Journeys page with the Wildebeest Trek (Serengeti to Masai Mara: meet babies, walk, count zebras, drink, swim the Mara River, eat green grass). Future journeys to be added one at a time.
 - 2026-12-13: Praise and award pop-ups (You're a superstar! etc.) across games, and the Find it! game on Daily Fun (find the chicken / car, by group).
+- 2026-12-13: My Farm: real photos (Wikimedia Commons), real voices for babies, tap-to-meet cards with facts, petting, wool shearing, rooster at sunrise, Real/Cartoon switch.
