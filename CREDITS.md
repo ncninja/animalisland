@@ -41,3 +41,12 @@ Real animal recordings used in Animal Islands. The rest of the sounds are made l
 - Cartoon insect running fast, Mixkit Free License, https://mixkit.co/free-sound-effects/animals/
 
 SoundBible "Attribution 3.0" sounds require this credit to stay visible; the game also lists it under "Sound credits".
+
+## Farm photos (Wikimedia Commons, resized and cropped)
+- hen: [Dorking Henne.JPG](https://commons.wikimedia.org/wiki/File:Dorking_Henne.JPG) by 3268zauber, CC BY-SA 3.0
+- duck: [Female Mallard Duck Rest 3.jpg](https://commons.wikimedia.org/wiki/File:Female_Mallard_Duck_Rest_3.jpg) by Acarpentier, CC BY 3.0
+- duckling: [Female Mallard duckling.jpg](https://commons.wikimedia.org/wiki/File:Female_Mallard_duckling.jpg) by Shawn Hart, CC BY-SA 4.0
+- chick: [Segunda nidada de pollos 04.JPG](https://commons.wikimedia.org/wiki/File:Segunda_nidada_de_pollos_04.JPG) by Román J. chacón R, CC BY-SA 4.0
+- lamb: [Lamb 09807-a.jpg](https://commons.wikimedia.org/wiki/File:Lamb_09807-a.jpg) by Nevit Dilmen, CC BY-SA 3.0
+- sheep: [Swaledale Sheep, Lake District, England - June 2009.jpg](https://commons.wikimedia.org/wiki/File:Swaledale_Sheep,_Lake_District,_England_-_June_2009.jpg) by User:Diliff, CC BY-SA 3.0
+- rooster: [Rooster - Gallus gallus domesticus.jpg](https://commons.wikimedia.org/wiki/File:Rooster_-_Gallus_gallus_domesticus.jpg) by MrPanyGoff, CC BY-SA 3.0
