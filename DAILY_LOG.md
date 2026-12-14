@@ -12,3 +12,4 @@
 - 2026-12-13: 48 new characters (20 vehicles, 6 space, 8 safari, 6 dinosaurs, 8 sea), group buttons in the picker with Run these!, Ho ho ho when a runner grows big, and the Sort it! group game on Daily Fun.
 - 2026-12-13: 8 more aliens; Stampede narrator talks while running, every runner can be tapped (jumps, sound, says who it is), and Find-the-friend quests with stars.
 - 2026-12-13: Big Journeys page with the Wildebeest Trek (Serengeti to Masai Mara: meet babies, walk, count zebras, drink, swim the Mara River, eat green grass). Future journeys to be added one at a time.
+- 2026-12-13: Praise and award pop-ups (You're a superstar! etc.) across games, and the Find it! game on Daily Fun (find the chicken / car, by group).

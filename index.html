@@ -721,6 +721,25 @@ h1{font:700 clamp(34px,5.4vw,54px)/1.05 Fredoka,system-ui,sans-serif;letter-spac
 .mgbar{display:flex;gap:12px;align-items:center;justify-content:center;min-height:60px}
 .mgprog{width:min(40%,280px);height:20px;border:4px solid var(--o);border-radius:99px;background:#fff;overflow:hidden}.mgprog i{display:block;height:100%;width:0;background:#57cc99;transition:width .4s}
 .mgbadge{font:700 26px Fredoka,sans-serif;color:var(--o);background:var(--sun);border:4px solid var(--o);border-radius:18px;padding:6px 16px;box-shadow:0 4px 0 var(--o)}
+#award{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%) scale(.3);opacity:0;z-index:200;pointer-events:none;background:#fff8d6;border:6px solid var(--o);border-radius:30px;box-shadow:0 10px 0 var(--o),0 0 0 10px rgba(255,210,63,.5);padding:14px 34px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+#award .awe{font-size:clamp(70px,13vh,120px);line-height:1;animation:wspin 1.6s ease-in-out}
+#award b{font:700 clamp(28px,5vh,44px) Fredoka,sans-serif;color:#e63946;white-space:nowrap}
+#award small{font:700 18px Nunito,sans-serif;color:#6b5a48}
+#award.show{animation:awpop 1.9s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes awpop{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}15%{transform:translate(-50%,-50%) scale(1.1);opacity:1}25%{transform:translate(-50%,-50%) scale(1)}85%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(-50%,-60%) scale(.8);opacity:0}}
+.fnd{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;gap:8px;padding:clamp(64px,11vh,90px) 14px 10px}
+.fndcats{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.fndc{border:3px solid var(--o);border-radius:99px;background:#fff;padding:5px 12px;font:700 16px Fredoka,sans-serif;color:var(--o);cursor:pointer;box-shadow:0 3px 0 var(--o)}
+.fndc[aria-pressed=true]{background:var(--sun)}
+.fndq{display:flex;align-items:center;gap:10px;background:#fff;border:4px solid var(--o);border-radius:20px;padding:6px 16px;font:700 clamp(22px,4vh,32px) Fredoka,sans-serif;color:var(--o);box-shadow:0 4px 0 var(--o)}
+.fndq b{color:#e63946}.fndcount{font-size:18px;color:#6b5a48;margin-left:8px}
+.fndsay{width:48px;height:48px;border:3px solid var(--o);border-radius:50%;background:#cde7ff;font-size:22px;cursor:pointer}
+.fndgrid{flex:1;min-height:0;width:100%;max-width:1000px;display:grid;gap:10px;align-content:center;justify-content:center}
+.fndi{position:relative;border:4px solid var(--o);border-radius:20px;background:#fff;box-shadow:0 5px 0 var(--o);cursor:pointer;padding:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0}
+.fndi .fndsp{width:80%;height:80%;flex:1;min-height:0}
+.fndn{font:700 15px Fredoka,sans-serif;color:var(--o);min-height:18px}
+.fndi.right{background:#c7f0d8;animation:zpop .5s ease-out}.fndi.right::after{content:'⭐';position:absolute;top:-14px;right:-10px;font-size:34px}
+.fndi.wig{animation:wig .5s ease-in-out}
 /* slim tune writer: one thin strip under the island */
 .comp{grid-template-columns:minmax(0,1fr);padding:8px 10px;gap:6px;border-radius:18px}
 .comp-side{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px}
@@ -2184,7 +2203,7 @@ function sortRound(){
   setTimeout(()=>{if(srt&&srt.key===key){if(audio()){ac.resume();call(x.a,ac.currentTime+.02,{gain:.6})}sayKid(`Where does the ${x.a.n.toLowerCase()} go?`)}},300)}
 function sortTap(b){if(!srt||srt.busy)return;const c=b.dataset.c,x=byKey(srt.key);
   if(c===srt.right){srt.busy=true;srt.n++;srt.score++;addStar();chime();b.classList.add('right');const q=$('srtQ');q.classList.add('fly');const r=b.getBoundingClientRect(),G=$('gArea').getBoundingClientRect();sparkle(r.left-G.left+r.width/2-16,r.top-G.top+10);
-    sayKid(`Yes! The ${x.a.n.toLowerCase()} is ${CAT_SAY[c]}!`);gTimers.push(setTimeout(sortRound,1700))}
+    cheer(`Yes! The ${x.a.n.toLowerCase()} is ${CAT_SAY[c]}!`);gTimers.push(setTimeout(sortRound,1700))}
   else{b.classList.remove('wig');void b.offsetWidth;b.classList.add('wig');sayKid('Hmm, try the other one!')}}
 
 function renderPicker(){
@@ -2270,7 +2289,7 @@ function spNarrate(){if(state.view!=='special'||state.spId!=='stampede'||!spTime
   else if(r<.6)spSay(pick(['Faster, faster!','Who is the fastest?','Tap a friend to say hello!','What a big stampede!','Run, run, run!']));
   else spSay(lineFor(pick(herd)))}
 function spRunnerTap(el){const k=el.dataset.key;if(!k)return;const x=byKey(k);el.classList.remove('tapj');void el.offsetWidth;el.classList.add('tapj');if(audio()){ac.resume();call(x.a,ac.currentTime+.02,{gain:.9})}
-  if(spQuest){if(k===spQuest){spQuest=null;clearTimeout(spQuestStart.t);addStar&&addStar();chime();celebrate();const b=$('spTalk');b.textContent=`⭐ You found the ${x.a.n}!`;setTimeout(()=>{if(!spQuest)b.hidden=true},2500);sayKid(`Yes! You found the ${x.a.n.toLowerCase()}! Great job!`)}
+  if(spQuest){if(k===spQuest){spQuest=null;clearTimeout(spQuestStart.t);addStar&&addStar();chime();celebrate();const b=$('spTalk');b.textContent=`⭐ You found the ${x.a.n}!`;setTimeout(()=>{if(!spQuest)b.hidden=true},2500);cheer(`Yes! You found the ${x.a.n.toLowerCase()}!`)}
     else sayKid(`That's the ${x.a.n.toLowerCase()}! Can you find the ${byKey(spQuest).a.n.toLowerCase()}?`);return}
   spSay(`I'm the ${x.a.n.toLowerCase()}! `+(CAT_TAP[catOf(k)]||''),false)}
 const CAT_TAP={vehicle:'Beep beep!',sea:'I love to swim!',safari:'I live on the safari!',dino:'Roar! I am a dinosaur!',space:'I come from outer space!',farm:'I live on the farm!',holiday:'I love holidays!',spooky:'Boo!',cold:'I love the snow!',wild:'I live in the woods!',magic:'I am magic!',robot:'Beep boop!'};
@@ -2499,12 +2518,12 @@ const spr=(key,cls='')=>{const x=byKey(key);return `<svg class="${cls}" viewBox=
 function renderG(){
   const g=GAME[state.gId];gClear();
   $('gStage').style.background=`linear-gradient(${g.sky[0]},${g.sky[1]})`;
-  $('gName').innerHTML=`${g.name}<span>${g.hint}</span>`;$('gArea').innerHTML='';$('gArea').className='garea '+g.id+(PZ[g.id]?' pzarea':'')+(ZH[g.id]||WHY[g.id]||MIG[g.id]||g.id==='dBlocks'||g.id==='dSort'?' flat':'');$('gArea').style.background=ZH[g.id]||WHY[g.id]||MIG[g.id]||g.id==='dBlocks'||g.id==='dSort'?`linear-gradient(${g.sky[0]},${g.sky[1]})`:'';
+  $('gName').innerHTML=`${g.name}<span>${g.hint}</span>`;$('gArea').innerHTML='';$('gArea').className='garea '+g.id+(PZ[g.id]?' pzarea':'')+(ZH[g.id]||WHY[g.id]||MIG[g.id]||g.id==='dBlocks'||g.id==='dSort'||g.id==='dFind'?' flat':'');$('gArea').style.background=ZH[g.id]||WHY[g.id]||MIG[g.id]||g.id==='dBlocks'||g.id==='dSort'||g.id==='dFind'?`linear-gradient(${g.sky[0]},${g.sky[1]})`:'';
   if(PZ[g.id]){startPuzzle();return}
   if(ZH[g.id]){startZh();return}
   if(MIG[g.id]){startMig(g.id);return}
   if(WHY[g.id]){startWhy();return}
-  if(DF[g.id]){({dMonster:startMonster,dTrain:startTrain,dBlocks:startBlocks,dSort:startSort})[g.id]();return}
+  if(DF[g.id]){({dMonster:startMonster,dTrain:startTrain,dBlocks:startBlocks,dSort:startSort,dFind:startFind})[g.id]();return}
   ({gBubble:startBubbles,gPeek:startPeek,gShadow:startShadow,gPiano:startPiano,gMath:startMath,gABC:startABC,gRoll:startRoll})[g.id]();
 }
 /* Roll the Ball: push an animal ball along a track, level by level */
@@ -2747,7 +2766,7 @@ function clap(n=1){const A=[...document.querySelectorAll('#pzAud .aud')];for(let
 function pzPlaced(el){chime();addStar();clap(1);const r=el.getBoundingClientRect(),A=$('gArea').getBoundingClientRect();sparkle(r.left-A.left+r.width/2-10,r.top-A.top+r.height/2-10);
   pz.left--;if(pz.left>0)return;const z=pz.z;
   gTimers.push(setTimeout(()=>{if(PZ[state.gId]!==z)return;document.querySelector('.pzboard').classList.add('win');celebrate();clap(9);
-    z.a.forEach(([k],i)=>setTimeout(()=>kidCall(byKey(k).a,.5),500+i*700));sayKid(`Hooray! You made the ${z.name}!`)},500));
+    z.a.forEach(([k],i)=>setTimeout(()=>kidCall(byKey(k).a,.5),500+i*700));cheer(`Hooray! You made the ${z.name}!`)},500));
 }
 
 /* ---------- shared: talk a list of lines in different languages, one after another ---------- */
@@ -2804,7 +2823,7 @@ function zhTeach(){const w=zh.L.items[zh.i];zhMicBtn('hide');
 function zhWord(){if(zh.i>=zh.L.items.length){zhQuiz();return}const w=zh.L.items[zh.i];zh.tries=0;$('zChat').innerHTML='';zhCard(w);zhTeach()}
 const zhNorm=s=>(s||'').replace(/[\s，。！？、,.!?…~]/g,'');
 function zhMatch(alts,w){const ts=[w.zh,...(w.ok||[])].map(zhNorm);return alts.map(zhNorm).some(a=>a&&ts.some(t=>a.includes(t)||(t.includes(a)&&a.length>=Math.max(1,t.length-1))))}
-function zhGood(heard){const w=zh.L.items[zh.i];zhMicBtn('hide');if(heard)zhChat('k',heard+' ✓','');addStar();chime();
+function zhGood(heard){awardShow();const w=zh.L.items[zh.i];zhMicBtn('hide');if(heard)zhChat('k',heard+' ✓','');addStar();chime();
   const A=$('zCard'),r=A.getBoundingClientRect(),G=$('gArea').getBoundingClientRect();sparkle(r.left-G.left+r.width/2-16,r.top-G.top+20);sparkle(r.left-G.left+r.width/2+20,r.top-G.top+60);
   const p=pick([['太棒了！','Great job!'],['真厉害！','Wow, amazing!'],['说得真好！','You said it so well!'],['好极了！','Super!']]);
   talk([{t:p[0],lang:'zh-CN',show:()=>zhChat('t',p[0]+' ⭐',p[1])},{t:p[1],lang:'en-US',pause:700}],()=>{if(zh&&ZH[state.gId]===zh.L){zh.i++;zhWord()}});
@@ -2883,10 +2902,12 @@ const WHY=Object.fromEntries(WHYC.map(c=>[c.id,c]));Object.assign(GAME,WHY);
 const DAILY=[
  {id:'dMonster',name:'Number Monster',ground:'#d9c7ff',edge:'#f3edff',sky:['#cdb8ff','#f5f0ff'],pad:['#9b5de5','#5a2a9a'],hint:'Feed the monster just the right number of snacks.'},
  {id:'dTrain',name:'Pattern Train',ground:'#ffd6a5',edge:'#fff1e0',sky:['#bfe9ff','#f0fbff'],pad:['#e63946','#8a1c24'],hint:'What comes next? Finish the pattern.'},
+ {id:'dFind',name:'Find it!',ground:'#cde7ff',edge:'#f0f8ff',sky:['#d7efff','#f4fbff'],pad:['#4cc9f0','#1f6f8b'],hint:'Listen, then tap the right one!'},
  {id:'dSort',name:'Sort it!',ground:'#ffe0c2',edge:'#fff6ec',sky:['#ffe9c7','#fff8ec'],pad:['#ff8fab','#c75a78'],hint:'Tap the group it belongs to.'},
  {id:'dBlocks',name:'Block World',ground:'#86c45a',edge:'#c9e9a8',sky:['#8fd3ff','#dff5ff'],pad:['#6cc24a','#3f7a2a'],hint:'Pick a block or an animal, then tap the world.'}];
 const DF=Object.fromEntries(DAILY.map(g=>[g.id,g]));Object.assign(GAME,DF);
 MINI.dMonster=`<g transform="translate(-60 -130) scale(.62)">${''}<ellipse cx="100" cy="120" rx="80" ry="74" fill="#9b5de5" stroke="${O}" stroke-width="7"/><circle cx="100" cy="88" r="28" fill="#fff" stroke="${O}" stroke-width="6"/><circle cx="104" cy="92" r="12" fill="${O}"/><ellipse cx="100" cy="146" rx="34" ry="20" fill="#3a1450" stroke="${O}" stroke-width="6"/></g><g font-family="Fredoka,sans-serif" font-weight="700" font-size="64" text-anchor="middle" stroke="${O}" stroke-width="4" paint-order="stroke"><text x="130" y="-14" fill="#ffd23f">3</text></g><text x="-150" y="-10" font-size="50" text-anchor="middle">🍎</text>`;
+MINI.dFind=`<g font-size="70" text-anchor="middle" stroke="none"><text x="-80" y="-6">🐔</text><text x="10" y="-6">🚗</text><text x="100" y="-6">🐳</text><text x="40" y="-60" font-size="64">🔍</text></g>`;
 MINI.dSort=`<g font-size="64" text-anchor="middle" stroke="none"><text x="-90" y="-10">🚗</text><text x="0" y="-40">❓</text><text x="90" y="-10">🐳</text></g><path d="M-140 10h100l-10 40h-80zM40 10h100l-10 40H50z" fill="#c99a5b" stroke="${O}" stroke-width="5"/>`;
 MINI.dBlocks=`${[[-150,-40,'#6cc24a'],[-100,-40,'#6cc24a'],[-50,-40,'#9a6a3a'],[0,-40,'#6cc24a'],[50,-40,'#8d8f93'],[100,-40,'#6cc24a'],[-100,-90,'#c99a5b'],[50,-90,'#f4891f'],[0,-90,'#bfe8ff'],[0,-140,'#e63946']].map(([x,y,c])=>`<rect x="${x}" y="${y}" width="50" height="50" fill="${c}" stroke="${O}" stroke-width="4"/>`).join('')}<use href="#sp-farm-1" x="-170" y="-118" width="76" height="76"/>`;
 MINI.dTrain=`${[-150,-60,30,120].map((x,i)=>`<rect x="${x}" y="-60" width="80" height="50" rx="10" fill="${['#e63946','#ffd23f','#4cc9f0','#ffd23f'][i]}"/><circle cx="${x+18}" cy="-6" r="12" fill="#444"/><circle cx="${x+62}" cy="-6" r="12" fill="#444"/>`).join('')}<text x="160" y="-26" font-family="Fredoka,sans-serif" font-weight="700" font-size="44" text-anchor="middle" fill="#fff" stroke="${O}" stroke-width="4" paint-order="stroke">?</text>`;
@@ -3098,7 +3119,7 @@ function openBuild(){if(busy)return;stop();closeComp();bwTheme=state.isle;state.
 function backToIsle(){gClear();bw=null;state.view='isle';$('gView').hidden=true;const v=$('isleView');v.hidden=false;bwTheme='daily';renderStage();render();$('build').focus({preventScroll:true})}
 addEventListener('resize',()=>{if(bw&&state.view==='g'&&state.gId==='dBlocks')bwLayout()});
 
-function dTap(b){const d=b.dataset.d;if(d==='bw'){bwPick(b);return}if(d==='sort'){sortTap(b);return}
+function dTap(b){const d=b.dataset.d;if(d==='bw'){bwPick(b);return}if(d==='sort'){sortTap(b);return}if(d==='find'||d==='findc'||d==='findsay'){findTap(b);return}
   if(d==='mlv'){dMax=+b.dataset.m;startMonster()}else if(d==='food')monFeed(b);else if(d==='mon')monTap(b);
   else if(d==='opt')trainPick(b);else if(d==='car')trainCar(b);else if(d==='eng'){toot();b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop')}else if(d==='slot'&&dt&&!dt.done){softPop();sayKid('Who goes here?')}}
 let why=null;
@@ -3117,7 +3138,7 @@ function whyTell(){const Q=why.c.qs[why.i];if(why.step)return;why.step=1;$('wTel
 function whyQuiz(){const Q=why.c.qs[why.i],z=Q.quiz,order=z.o.map((e,k)=>[e,k]).sort(()=>Math.random()-.5);const w=$('wQuiz');w.hidden=false;
   w.innerHTML=`<b>${z.q}</b><div class="zopts">${order.map(([e,k])=>`<button class="wq-o" data-k="${k}">${e}</button>`).join('')}</div>`;talk([{t:z.q,lang:'en-US'}]);}
 function whyPick(b){const Q=why.c.qs[why.i],z=Q.quiz;if(why.step>1)return;
-  if(+b.dataset.k===z.a){why.step=2;b.classList.add('right');chime();addStar();const say=z.why||'Yes! You got it!';talk([{t:say,lang:'en-US'}]);$('wNext').hidden=false;$('wNext').classList.add('ready');
+  if(+b.dataset.k===z.a){why.step=2;b.classList.add('right');chime();addStar();const say=(z.why||'Yes! You got it!')+' '+praiseLine();talk([{t:say,lang:'en-US'}]);awardShow();$('wNext').hidden=false;$('wNext').classList.add('ready');
     const r=b.getBoundingClientRect(),G=$('gArea').getBoundingClientRect();sparkle(r.left-G.left+r.width/2-16,r.top-G.top)}
   else{b.classList.remove('wig');void b.offsetWidth;b.classList.add('wig');talk([{t:'Hmm, try the other one!',lang:'en-US'}])}}
 function whyNext(){why.i++;if(why.i>=why.c.qs.length){why.i=0;celebrate();talk([{t:`Hooray! You learned ${why.c.qs.length} new things!`,lang:'en-US'}],()=>{if(why&&WHY[state.gId]===why.c)whyShow()});return}whyShow()}
@@ -3434,7 +3455,7 @@ function migStep(){
   migSay(S.say,()=>{if(!mg||MSTEPS[mg.step]!==S)return;mg.busy=false;if(S.act==='end'){celebrate();addStar()}});
 }
 function migNext(){if(!mg)return;mg.step++;if(mg.step>=MSTEPS.length)mg.step=0;gTimers.push(setTimeout(()=>{if(mg)migStep()},900))}
-function migGood(say,next){chime();addStar();if(say)migSay([say],next?()=>migNext():null);else if(next)migNext()}
+function migGood(say,next){chime();addStar();const pr=praiseLine();awardShow(pr);if(say)migSay([say,pr],next?()=>migNext():null);else if(next)migNext()}
 function migTap(b){if(!mg)return;const v=b.dataset.mg||'',S=MSTEPS[mg.step];
   if(v==='again'){mg.step=0;migStep();return}
   if(b.classList.contains('mga')&&audio()){ac.resume();call(byKey(b.querySelector('use').getAttribute('href').slice(4).replace('-',':')).a,ac.currentTime+.02,{gain:.6,short:true})}
@@ -3452,6 +3473,42 @@ function migTap(b){if(!mg)return;const v=b.dataset.mg||'',S=MSTEPS[mg.step];
   if(S.act==='eat'&&v.startsWith('grass')&&!b.dataset.done){b.dataset.done=1;mg.count++;b.classList.add('eaten');if(audio()){ac.resume();for(let i=0;i<3;i++)one({n:1,d:.05,fl:['bandpass',2000,2]},ac.currentTime+.02+i*.15,.05,.3,1)}
     if(mg.count<3)migSay(['Munch, munch!']);else migGood('Yum! Everybody is full and happy.',true);return}
 }
+
+/* ---------- Praise and awards (shared by all games) ---------- */
+const PRAISE=["You did it!","You're great!","That's awesome!","You're a superstar!","You're the best!","Amazing job!","Wow, so smart!","High five!","Super duper!","You're a champion!"];
+const AWARD_E=['🏆','🌟','🥇','👑','🎖️','💫','🦄','🚀'];
+let awardN=0;try{awardN=+localStorage.getItem('ai-awards')||0}catch(e){}
+const praiseLine=()=>pick(PRAISE);
+function awardShow(text){awardN++;try{localStorage.setItem('ai-awards',awardN)}catch(e){}
+  let A=document.getElementById('award');if(!A){A=document.createElement('div');A.id='award';A.setAttribute('aria-live','polite');document.body.appendChild(A)}
+  A.innerHTML=`<span class="awe">${pick(AWARD_E)}</span><b>${text||praiseLine()}</b><small>🏆 ${awardN} awards</small>`;A.classList.remove('show');void A.offsetWidth;A.classList.add('show');clearTimeout(awardShow.t);awardShow.t=setTimeout(()=>A.classList.remove('show'),1900)}
+function cheer(prefix){const p=praiseLine();sayKid(prefix?prefix+' '+p:p);awardShow(p);try{celebrate()}catch(e){}}
+/* ---------- Find it! game: "Find the chicken!" ---------- */
+const FINDC=[['mix','🌈','Mix'],['farm','🐮','Farm'],['vehicle','🚗','Vehicles'],['sea','🐳','Sea'],['safari','🦁','Safari'],['dino','🦖','Dinos'],['space','🚀','Space'],['holiday','🎄','Holidays']];
+let fd=null;
+function startFind(){fd=fd&&fd.cat?{cat:fd.cat,n:0,size:4}:{cat:'mix',n:0,size:4};findRound()}
+function findPool(){if(fd.cat!=='mix')return catKeys(fd.cat);return ['farm','vehicle','sea','safari','dino','space'].flatMap(c=>catKeys(c))}
+function findRound(){
+  const pool=findPool(),seen=new Set(),items=[];for(const k of pool.slice().sort(()=>Math.random()-.5)){const n=byKey(k).a.n;if(seen.has(n))continue;seen.add(n);items.push(k);if(items.length>=fd.size)break}
+  fd.target=pick(items);fd.busy=false;const t=byKey(fd.target).a.n;
+  $('gArea').innerHTML=`<div class="fnd"><div class="fndcats">${FINDC.map(([id,e,n])=>`<button class="fndc" data-d="findc" data-c="${id}" aria-pressed="${fd.cat===id}">${e} ${n}</button>`).join('')}</div>
+   <div class="fndq"><button class="fndsay" data-d="findsay" aria-label="Say it again">🔊</button>🔍 Find the <b>${t}</b>!<span class="fndcount">⭐ ${fd.n}</span></div>
+   <div class="fndgrid" style="--cols:${items.length<=4?2:items.length<=6?3:items.length<=8?4:3}">${items.map(k=>`<button class="fndi" data-d="find" data-k="${k}" aria-label="${byKey(k).a.n}">${spr(k,'fndsp')}<span class="fndn"></span></button>`).join('')}</div></div>`;
+  findFit();setTimeout(()=>{if(fd&&fd.target&&byKey(fd.target).a.n===t)sayKid(`Find the ${t.toLowerCase()}!`)},350)}
+function findFit(){const G=document.querySelector('.fndgrid');if(!G)return;const n=G.children.length,W=G.clientWidth,H=G.clientHeight,gap=10;let best=[1,40];
+  for(let c=1;c<=n;c++){const r=Math.ceil(n/c),s=Math.min((W-(c-1)*gap)/c,(H-(r-1)*gap)/r);if(s>best[1])best=[c,s]}
+  const s=Math.floor(Math.min(best[1],220));G.style.gridTemplateColumns=`repeat(${best[0]},${s}px)`;[...G.children].forEach(b=>{b.style.width=b.style.height=s+'px'})}
+addEventListener('resize',()=>{if(state.gId==='dFind')findFit()});
+function findTap(b){const d=b.dataset.d;
+  if(d==='findc'){fd.cat=b.dataset.c;fd.size=4;softPop();const C=FINDC.find(x=>x[0]===fd.cat);sayKid(C[2]+'!');findRound();return}
+  if(d==='findsay'){sayKid(`Find the ${byKey(fd.target).a.n.toLowerCase()}!`);return}
+  if(d!=='find'||fd.busy)return;const k=b.dataset.k,x=byKey(k);if(audio()){ac.resume();call(x.a,ac.currentTime+.02,{gain:.7,short:true})}
+  b.querySelector('.fndn').textContent=x.a.n;
+  if(k===fd.target){fd.busy=true;fd.n++;b.classList.add('right');addStar();chime();cheer(`You found the ${x.a.n.toLowerCase()}!`);
+    if(fd.n%2===0)fd.size=Math.min(9,fd.size+1);
+    if(fd.n%5===0)setTimeout(()=>{awardShow(`${fd.n} finds! Trophy time!`);sayKid(`Wow! ${fd.n} finds! You get a trophy!`)},2000);
+    gTimers.push(setTimeout(()=>{if(fd&&state.gId==='dFind')findRound()},fd.n%5===0?4200:2300))}
+  else{b.classList.remove('wig');void b.offsetWidth;b.classList.add('wig');sayKid(`That's the ${x.a.n.toLowerCase()}! Can you find the ${byKey(fd.target).a.n.toLowerCase()}?`)}}
 
 /* ---------- TUNE WRITER (music staff) ---------- */
 let ed=null; // {k, n:[16 staff positions or null], m:'call'|'tone', col}
