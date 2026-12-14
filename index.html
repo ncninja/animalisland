@@ -1890,7 +1890,62 @@ SPR.holi=[
   <path d="M34 44l-4-22 18 12zM86 44l4-22-18 12z" fill="#f4a261"/><circle cx="60" cy="58" r="26" fill="#f4a261"/><path d="M52 34v-8M60 33v-9M68 34v-8" stroke="#c97a3a" stroke-width="4"/><path d="M44 30L58 2l14 28z" fill="#4cc9f0"/><path d="M48 22l16-4M52 12l10-2" stroke="#ffd23f" stroke-width="4"/><circle cx="58" cy="2" r="5" fill="#ffd23f"/>
   ${eye(50,56,5)}${eye(70,56,5)}<path d="M57 64h6l-3 4z" fill="#ff8fab"/><path d="M60 68q-5 5-10 2M60 68q5 5 10 2M28 62l14 2M28 70l14-2M92 62l-14 2M92 70l-14-2" fill="none" stroke-width="3"/>${hCheek(44,66)}${hCheek(76,66)}<path d="M34 98l52-6" stroke="#9b5de5" stroke-width="5"/>`];
 
-const ALL=[...ISLANDS,EXTRA,WX,DN,HW,BABY,PET,HOLI].flatMap(i=>i.animals.map((a,k)=>({key:i.id+':'+k,isl:i,k,a})));
+/* Robo pals (original transforming robots) and cool friends */
+const COOL={id:'cool',name:'Robots and cool friends',animals:[
+ {n:'Robo racer',role:'call',s:{w:'square',f:[200,800,300,900],d:.5,n:.2,fl:['lowpass',2500,2]}},
+ {n:'Robo jet',role:'call',s:{w:'square',f:[300,1000,400,1200],d:.5,n:.2,fl:['lowpass',3000,2]}},
+ {n:'Robo digger',role:'call',s:{w:'square',f:[150,600,200,700],d:.55,n:.3,fl:['lowpass',2000,2]}},
+ {n:'Robo rex',role:'call',s:{w:'sawtooth',f:[120,500,160,90],d:.6,n:.2,fl:['lowpass',1500,2]}},
+ {n:'Robo shark',role:'call',s:{w:'square',f:[250,900,350,800],d:.5,n:.25,fl:['lowpass',2200,2]}},
+ {n:'Robo train',role:'call',s:{w:'square',f:[180,700,250,700],d:.5,n:.3,fl:['lowpass',2400,2]}},
+ {n:'Astronaut',role:'call',s:{w:'sine',f:[1200],d:.08,r:3,g:.06}},
+ {n:'Rocket',role:'call',s:{n:1,d:.8,fl:['bandpass',600,1]}},
+ {n:'UFO',role:'call',s:{w:'sine',f:[400,1200,400],d:.8,v:[8,80]}},
+ {n:'Unicorn',role:'call',s:{w:'triangle',f:[1300,1800,1500],d:.3,r:2,g:.05}},
+ {n:'Ninja panda',role:'call',s:{w:'sawtooth',f:[400,900],d:.15,fl:['bandpass',1500,3]}},
+ {n:'Monster truck',role:'call',s:{w:'sawtooth',f:[80,140,90],d:.7,fl:['lowpass',500,2]}}]};
+const tfm=(a,b,dur)=>{const k='0;.42;.5;.92;1';return `<g>${a}<animate attributeName="opacity" values="1;1;0;0;1" keyTimes="${k}" dur="${dur}s" repeatCount="indefinite"/></g><g opacity="0">${b}<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="${k}" dur="${dur}s" repeatCount="indefinite"/></g>
+  <g opacity="0" stroke="none"><path d="M60 30l6 22 22 6-22 6-6 22-6-22-22-6 22-6z" fill="#fff"/><path d="M60 40l4 14 14 4-14 4-4 14-4-14-14-4 14-4z" fill="#ffd23f"/><animate attributeName="opacity" values="0;0;1;0;0;1;0" keyTimes="0;.44;.47;.53;.94;.97;1" dur="${dur}s" repeatCount="indefinite"/></g>`};
+const robo=(c,a,crest)=>`<path d="M40 112V90h14v22zM66 112V90h14v22z" fill="${a}"/><path d="M36 112h20M64 112h20" stroke-width="5"/><rect x="18" y="58" width="14" height="30" rx="6" fill="${a}"/><rect x="88" y="58" width="14" height="30" rx="6" fill="${a}"/><circle cx="25" cy="92" r="6" fill="#adb5bd"/><circle cx="95" cy="92" r="6" fill="#adb5bd"/>
+  <rect x="32" y="54" width="56" height="38" rx="7" fill="${c}"/><circle cx="31" cy="58" r="8" fill="#3a3a44"/><circle cx="89" cy="58" r="8" fill="#3a3a44"/><circle cx="31" cy="58" r="3" fill="#adb5bd" stroke="none"/><circle cx="89" cy="58" r="3" fill="#adb5bd" stroke="none"/><circle cx="60" cy="72" r="8" fill="#7df9ff"/><path d="M44 84h32" stroke-width="3"/>
+  ${crest}<rect x="43" y="24" width="34" height="30" rx="7" fill="${c}"/><rect x="47" y="31" width="26" height="12" rx="5" fill="#2b2d42"/><circle cx="54" cy="37" r="3.5" fill="#7df9ff" stroke="none"/><circle cx="66" cy="37" r="3.5" fill="#7df9ff" stroke="none"/><path d="M53 48q7 4 14 0" fill="none" stroke-width="3"/>`;
+const whl=(x,y,r=11)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#2b2d42"/><circle cx="${x}" cy="${y}" r="${r*.42}" fill="#adb5bd"/>`;
+SPR.cool=[
+ tfm(robo('#f77f00','#c25e00','<path d="M60 24V12" stroke-width="4"/><circle cx="60" cy="10" r="4" fill="#ffd23f"/>'),
+   `<path d="M8 90q2-18 22-22l16-14h26l16 14q24 4 24 22z" fill="#f77f00"/><path d="M50 58h20l10 10H44z" fill="#bde0fe"/><path d="M8 76h10" stroke-width="4"/><circle cx="62" cy="80" r="9" fill="#fff"/><text x="62" y="85" font-size="13" font-weight="700" text-anchor="middle" fill="${O}" stroke="none" font-family="sans-serif">5</text>${whl(32,92)}${whl(90,92)}`,4),
+ tfm(robo('#9b5de5','#6a3fa0','<path d="M48 26l-8-14 14 8zM72 26l8-14-14 8z" fill="#9b5de5"/>'),
+   `<path d="M10 64q30-12 70-8l26 8-26 8q-40 4-70-8z" fill="#9b5de5"/><path d="M50 60L34 30h12l22 30zM50 68L34 98h12l22-30z" fill="#6a3fa0"/><path d="M14 64L4 48h8l10 12z" fill="#6a3fa0"/><path d="M84 58q10 2 14 6-6 2-14 2z" fill="#bde0fe"/><path d="M0 64h-0" /><circle cx="60" cy="64" r="3" fill="#ffd23f" stroke="none"/>`,4.6),
+ tfm(robo('#2ec4b6','#1b8a80','<path d="M50 24l10-10 10 10z" fill="#ffd23f"/>'),
+   `<path d="M14 96h60v16H14z" fill="#3a3a44"/>${[22,36,50,64].map(x=>`<circle cx="${x}" cy="104" r="5" fill="#adb5bd"/>`).join('')}<path d="M20 70h44v26H20z" fill="#2ec4b6"/><path d="M26 74h18v12H26z" fill="#bde0fe"/>${thick('M60 74L86 40L104 66','#ffd23f',7)}<path d="M98 62l14 4-4 16-16-6z" fill="#ffd23f"/>`,5.2),
+ tfm(robo('#57cc99','#2a7a55','<path d="M44 26l4-10 6 8 6-10 6 10 6-8 4 10z" fill="#ffd23f"/>'),
+   `<path d="M18 94q-14-2-14-10 10 4 22 0l10-24q8-18 30-20l16-2q20 0 22 16l-2 10-14 2-4 8q-2 14-14 20l2 14h-10l-2-12-14 2 2 10H38l-2-14z" fill="#57cc99"/><path d="M76 46l14-2" stroke-width="3"/><circle cx="84" cy="34" r="4" fill="#ffd23f"/><path d="M78 54l4 4 4-4 4 4" fill="#fff" stroke-width="2"/><path d="M66 72l10 6" stroke-width="5"/>${[[40,70],[50,62],[60,60]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.5" fill="#adb5bd" stroke="none"/>`).join('')}`,4.3),
+ tfm(robo('#4cc9f0','#1f6f8b','<path d="M60 24L54 8l14 16z" fill="#4cc9f0"/>'),
+   `<path d="M6 70q30-30 76-14l20-14-4 22 4 22-20-12q-46 18-76-4z" fill="#4cc9f0"/><path d="M48 52l10-20 12 22z" fill="#1f6f8b"/><path d="M30 76q14 8 28 2" fill="#fff" stroke-width="2"/><circle cx="24" cy="64" r="4" fill="#7df9ff"/><path d="M36 68v8M42 68v8" stroke-width="2"/>${[[60,66],[70,66]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.5" fill="#adb5bd" stroke="none"/>`).join('')}`,4.8),
+ tfm(robo('#ff8fab','#c75a78','<path d="M52 24v-8h16v8z" fill="#3a3a44"/>'),
+   `<path d="M10 100l10-12h70v12z" fill="#ffd23f"/><path d="M20 60h56v36H20z" fill="#ff8fab"/><path d="M76 44h22v52H76z" fill="#c75a78"/><path d="M80 50h14v14H80z" fill="#bde0fe"/><path d="M30 46h12v14H30z" fill="#3a3a44"/><path d="M28 40h16v6H28z" fill="#3a3a44"/><circle cx="34" cy="30" r="5" fill="#fff"/><circle cx="40" cy="22" r="4" fill="#fff"/>${whl(32,100,9)}${whl(56,100,9)}${whl(86,100,9)}`,5.5),
+ /* Astronaut cat */
+ `<rect x="26" y="66" width="68" height="44" rx="14" fill="#fff"/><rect x="20" y="70" width="14" height="30" rx="6" fill="#adb5bd"/><path d="M44 112v-10M76 112v-10" stroke-width="6"/><rect x="50" y="78" width="20" height="14" rx="3" fill="#4cc9f0"/><circle cx="55" cy="85" r="2" fill="#e63946" stroke="none"/><circle cx="64" cy="85" r="2" fill="#ffd23f" stroke="none"/>
+  <circle cx="60" cy="44" r="30" fill="#dff5ff"/><path d="M44 36l-2-12 10 6zM76 36l2-12-10 6z" fill="#f4a261"/><circle cx="60" cy="46" r="18" fill="#f4a261"/>${eye(53,44,4)}${eye(67,44,4)}<path d="M58 51h4l-2 3z" fill="#ff8fab"/><path d="M60 54q-3 3-6 1M60 54q3 3 6 1" fill="none" stroke-width="2"/><path d="M40 30q8-10 20-10" fill="none" stroke="#fff" stroke-width="5"/>
+  <path d="M96 30v40" stroke-width="3"/><path d="M96 30h18l-4 7 4 7H96z" fill="#e63946"/>`,
+ /* Rocket with a face */
+ `<g stroke="none"><path d="M50 98q10 26 20 0z" fill="#ffd23f"><animate attributeName="d" values="M50 98q10 26 20 0z;M50 98q10 16 20 0z;M50 98q10 26 20 0z" dur=".3s" repeatCount="indefinite"/></path><path d="M54 98q6 14 12 0z" fill="#f77f00"/></g>
+  <path d="M60 6c-16 14-22 34-22 56v36h44V62c0-22-6-42-22-56z" fill="#fff"/><path d="M60 6c-8 7-13 15-16 24h32c-3-9-8-17-16-24z" fill="#e63946"/><path d="M38 72L20 94v6h18zM82 72l18 22v6H82z" fill="#e63946"/><path d="M52 98v-10h16v10z" fill="#adb5bd"/>
+  <circle cx="60" cy="54" r="12" fill="#bde0fe"/>${eye(56,52,3)}${eye(64,52,3)}<path d="M56 58q4 3 8 0" fill="none" stroke-width="2"/>`,
+ /* UFO with an alien */
+ `<g stroke="none" opacity=".55"><path d="M42 82L26 116h68L78 82z" fill="#fff59d"><animate attributeName="opacity" values=".2;.7;.2" dur="1.6s" repeatCount="indefinite"/></path></g><path d="M36 54c0-16 10-26 24-26s24 10 24 26z" fill="#bde0fe"/><circle cx="60" cy="44" r="12" fill="#57cc99"/><path d="M52 34l-4-8M68 34l4-8" stroke-width="3"/><circle cx="48" cy="25" r="3" fill="#57cc99"/><circle cx="72" cy="25" r="3" fill="#57cc99"/>${eye(55,44,4)}${eye(65,44,4)}
+  <ellipse cx="60" cy="64" rx="48" ry="16" fill="#adb5bd"/><ellipse cx="60" cy="60" rx="30" ry="8" fill="#ced4da"/>${[[22,66,'#e63946'],[42,72,'#ffd23f'],[60,74,'#57cc99'],[78,72,'#4cc9f0'],[98,66,'#ff8fab']].map(([x,y,c],i)=>`<circle cx="${x}" cy="${y}" r="4" fill="${c}"><animate attributeName="fill" values="${c};#fff;${c}" dur="1s" begin="${i*.2}s" repeatCount="indefinite"/></circle>`).join('')}`,
+ /* Unicorn */
+ `<path d="M30 112c0-16 6-28 18-34l20-6 12 12v28z" fill="#fff"/><path d="M50 30l-6-26 16 22z" fill="#ffd23f"/><path d="M46 14l8 2M47 20l8 2" stroke="#f4b400" stroke-width="2"/>
+  
+  <path d="M38 40c4-14 18-16 30-10 10 6 10 22 2 36l-6 12H40c-10-10-12-24-2-38z" fill="#fff"/><ellipse cx="40" cy="66" rx="12" ry="10" fill="#ffd6e7"/><circle cx="36" cy="66" r="2" fill="${O}" stroke="none"/><circle cx="44" cy="66" r="2" fill="${O}" stroke="none"/>${eye(54,46,5)}<path d="M58 30l6-10 4 12z" fill="#fff"/>${hCheek(50,58)}${[['#ff8fab',0],['#ffd23f',8],['#57cc99',16],['#4cc9f0',24],['#9b5de5',32]].map(([c,o])=>`<path d="M${66+o*.15} ${24+o*.9}q18 2 26 ${20+o*.3}q-12-2-22-${1}z" fill="${c}"/>`).join('')}`,
+ /* Ninja panda */
+ `<ellipse cx="60" cy="94" rx="28" ry="22" fill="#2b2d42"/><ellipse cx="60" cy="96" rx="16" ry="14" fill="#fff"/><circle cx="36" cy="30" r="10" fill="${O}"/><circle cx="84" cy="30" r="10" fill="${O}"/><circle cx="60" cy="52" r="26" fill="#fff"/>
+  <path d="M34 44h52v12H34z" fill="#e63946"/><path d="M86 48q14-6 20-16M86 52q16 0 24-8" fill="none" stroke="#e63946" stroke-width="6"/><ellipse cx="50" cy="50" rx="8" ry="6" fill="${O}"/><ellipse cx="70" cy="50" rx="8" ry="6" fill="${O}"/><circle cx="51" cy="50" r="3" fill="#fff" stroke="none"/><circle cx="71" cy="50" r="3" fill="#fff" stroke="none"/>
+  <ellipse cx="60" cy="62" rx="4" ry="3" fill="${O}"/><path d="M54 68q6 4 12 0" fill="none" stroke-width="3"/><path d="M22 92l14-6M98 92l-14-6" stroke-width="7"/>`,
+ /* Monster truck */
+ `${whl(30,92,20)}${whl(90,92,20)}<path d="M16 74V60h22l10-16h30l8 16h18v14z" fill="#e63946"/><path d="M52 48h22l6 12H48z" fill="#bde0fe"/><path d="M24 66q10-6 16 0t16 0" fill="none" stroke="#ffd23f" stroke-width="4"/><path d="M98 64h8" stroke-width="4"/>${eye(60,54,3)}${eye(70,54,3)}<path d="M30 74v-4M90 74v-4" stroke-width="5"/>`];
+
+const ALL=[...ISLANDS,EXTRA,WX,DN,HW,BABY,PET,HOLI,COOL].flatMap(i=>i.animals.map((a,k)=>({key:i.id+':'+k,isl:i,k,a})));
 const AZ=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
 const first=x=>x.a.n[0].toUpperCase();
 const ORDER=ALL.map(x=>x.key).sort(()=>Math.random()-.5);
@@ -3106,7 +3161,7 @@ async function delRec(){
 const nextId=d=>{const i=ISLANDS.findIndex(x=>x.id===state.isle),n=ISLANDS.length;return ISLANDS[(i+d+n)%n].id};
 
 function boot(saved){
-  $('sprites').innerHTML=[...ISLANDS,EXTRA,WX,DN,HW,BABY,PET,HOLI].map(i=>SPR[i.id].map((sv,k)=>`<symbol id="sp-${i.id}-${k}" viewBox="0 0 120 120"><g stroke="${O}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${sv}</g></symbol>`).join('')).join('');
+  $('sprites').innerHTML=[...ISLANDS,EXTRA,WX,DN,HW,BABY,PET,HOLI,COOL].map(i=>SPR[i.id].map((sv,k)=>`<symbol id="sp-${i.id}-${k}" viewBox="0 0 120 120"><g stroke="${O}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${sv}</g></symbol>`).join('')).join('');
   if(!saved?.on){try{saved=JSON.parse(localStorage.getItem('animal-islands-v1'))||{}}catch(e){saved={}}}
   const on={},pat={},ok=p=>p&&Array.isArray(p.n)&&p.n.length===16?{n:p.n.map(v=>Number.isInteger(v)&&v>=0&&v<POS?v:null),m:p.m==='tone'?'tone':'call'}:null;
   ISLANDS.forEach(i=>{on[i.id]=i.animals.map((_,k)=>!!(saved?.on?.[i.id]?.[k]??(i.id==='farm'&&[0,1,2].includes(k))));
