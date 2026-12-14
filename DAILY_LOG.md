@@ -6,3 +6,4 @@
 - 2026-12-13: 3D World: big Hickory Dickory grandfather clock in the middle (real-time hands, pendulum, mouse runs up when tapped), safari area, more animals, and a 🐾 picker to place any of the 102 animals.
 - 2026-12-13: 3D World: fly mode, line-up animals that follow you, Big Run race round a track with a chase camera, levels and stars, sea to the horizon.
 - 2026-12-13: 3D World clock: every tap sends a random animal up and down the clock; several can climb at once.
+- 2026-12-13: 20 holiday characters (Easter, Christmas, Valentine's, Thanksgiving, St Patrick's, Lunar New Year, Mid-Autumn, Halloween, birthdays) added to Stampede Island and every animal picker.
