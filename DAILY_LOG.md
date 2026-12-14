@@ -8,3 +8,4 @@
 - 2026-12-13: 3D World clock: every tap sends a random animal up and down the clock; several can climb at once.
 - 2026-12-13: 20 holiday characters (Easter, Christmas, Valentine's, Thanksgiving, St Patrick's, Lunar New Year, Mid-Autumn, Halloween, birthdays) added to Stampede Island and every animal picker.
 - 2026-12-13: Robo pals (6 original robots that transform into a race car, jet, digger, dino, shark and train) and cool friends (astronaut, rocket, UFO, unicorn, ninja panda, monster truck).
+- 2026-12-13: Stampede themes that switch on their own every 30s (desert, Christmas with Jingle Bells, Easter, Halloween with Mountain King, outer space with Twinkle Twinkle), random animals grow big while running, 5 aliens.
