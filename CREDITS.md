@@ -75,3 +75,20 @@ SoundBible "Attribution 3.0" sounds require this credit to stay visible; the gam
 Credit: NOAA/NOS/NMS/CINMS; National Marine Sanctu, Public domain
 - humpback: [001 Humpback whale breaching in Ballena Marine National Park Photo by Giles Laurent.jpg](https://commons.wikimedia.org/wiki/File:001_Humpback_whale_breaching_in_Ballena_Marine_National_Park_Photo_by_Giles_Laurent.jpg) by Giles Laurent, CC BY-SA 4.0
 - ray2: [Spotted Eagle Ray (Aetobatus narinari)2.jpg](https://commons.wikimedia.org/wiki/File:Spotted_Eagle_Ray_(Aetobatus_narinari)2.jpg) by john norton, CC BY 2.0
+
+## Great Migration photos (Wikimedia Commons, resized and cropped)
+- s_plain: [NgoroNgoro Crater, Tanzania, Africa.jpg](https://commons.wikimedia.org/wiki/File:NgoroNgoro_Crater,_Tanzania,_Africa.jpg) by Gary, CC BY 2.0
+- s_zebra: [Eastern Serengeti 2012 05 31 2931 (7522624524).jpg](https://commons.wikimedia.org/wiki/File:Eastern_Serengeti_2012_05_31_2931_(7522624524).jpg) by Harvey Barrison from Massapequa, NY, USA, CC BY-SA 2.0
+- s_dust: [Nyumbu.jpg](https://commons.wikimedia.org/wiki/File:Nyumbu.jpg) by Samson Kapinga, CC BY-SA 4.0
+- s_run: [039 Juvenile blue wildebeest covered in mud running in the Serengeti National Park Photo by Giles Laurent.jpg](https://commons.wikimedia.org/wiki/File:039_Juvenile_blue_wildebeest_covered_in_mud_running_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg) by Giles Laurent, CC BY-SA 4.0
+- s_jump: [Western white-bearded wildebeest (Connochaetes taurinus mearnsi) Mara River crossing 2c.jpg](https://commons.wikimedia.org/wiki/File:Western_white-bearded_wildebeest_(Connochaetes_taurinus_mearnsi)_Mara_River_crossing_2c.jpg) by Charles J. Sharp, CC BY-SA 4.0
+- s_cross: [Western white-bearded wildebeest (Connochaetes taurinus mearnsi) Mara River crossing 1a.jpg](https://commons.wikimedia.org/wiki/File:Western_white-bearded_wildebeest_(Connochaetes_taurinus_mearnsi)_Mara_River_crossing_1a.jpg) by Charles J. Sharp, CC BY-SA 4.0
+- s_cross2: [Western white-bearded wildebeest (Connochaetes taurinus mearnsi) Mara River crossing 2c.jpg](https://commons.wikimedia.org/wiki/File:Western_white-bearded_wildebeest_(Connochaetes_taurinus_mearnsi)_Mara_River_crossing_2c.jpg) by Charles J. Sharp, CC BY-SA 4.0
+- s_climb: [Western white-bearded wildebeest (Connochaetes taurinus mearnsi) Mara River crossing 2e descending cliff.jpg](https://commons.wikimedia.org/wiki/File:Western_white-bearded_wildebeest_(Connochaetes_taurinus_mearnsi)_Mara_River_crossing_2e_descending_cliff.jpg) by Charles J. Sharp, CC BY-SA 4.0
+- s_zherd: [Zebra herd, Maasai Mara National Reserve, Kenya.jpg](https://commons.wikimedia.org/wiki/File:Zebra_herd,_Maasai_Mara_National_Reserve,_Kenya.jpg) by Daniel Case, CC BY-SA 4.0
+- s_herd: [Wildebeest crossing the riverbank during the Great Migration, Serengeti National Park.jpg](https://commons.wikimedia.org/wiki/File:Wildebeest_crossing_the_riverbank_during_the_Great_Migration,_Serengeti_National_Park.jpg) by Agness Abubakar Saidi, CC0
+- wildebeest: [Blue wildebeest (Connochaetes taurinus taurinus) female and calf.jpg](https://commons.wikimedia.org/wiki/File:Blue_wildebeest_(Connochaetes_taurinus_taurinus)_female_and_calf.jpg) by Charles J. Sharp, CC BY-SA 4.0
+- zebra: [Equus quagga burchellii - Etosha, 2014.jpg](https://commons.wikimedia.org/wiki/File:Equus_quagga_burchellii_-_Etosha,_2014.jpg) by Yathin S Krishnappa, CC BY-SA 3.0
+- gazelle: [Gacela de Thomson (Eudorcas thomsonii), parque nacional de Amboseli, Kenia, 2024-05-23, DD 09.jpg](https://commons.wikimedia.org/wiki/File:Gacela_de_Thomson_(Eudorcas_thomsonii),_parque_nacional_de_Amboseli,_Kenia,_2024-05-23,_DD_09.jpg) by Diego Delso, CC BY-SA 4.0
+- lion: [002 The lion king Snyggve in the Serengeti National Park Photo by Giles Laurent.jpg](https://commons.wikimedia.org/wiki/File:002_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg) by Giles Laurent, CC BY-SA 4.0
+- croc: [Kenyan crocodile (Crocodylus niloticus pauciscutatus).jpg](https://commons.wikimedia.org/wiki/File:Kenyan_crocodile_(Crocodylus_niloticus_pauciscutatus).jpg) by Charles J. Sharp, CC BY-SA 4.0
