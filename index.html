@@ -830,6 +830,23 @@ h1{font:700 clamp(34px,5.4vw,54px)/1.05 Fredoka,system-ui,sans-serif;letter-spac
 .gmface{width:62px;height:62px;padding:0;border:4px solid #fff;border-radius:50%;overflow:hidden;box-shadow:0 0 0 3px var(--o),0 4px 0 3px var(--o);cursor:pointer;background:#fff}
 .gmface img{width:100%;height:100%;object-fit:cover;pointer-events:none}
 .gmface:active{transform:translateY(3px)}
+.gmrun{position:absolute;inset:0;z-index:3}
+.gmr{position:absolute;left:0;top:0;padding:0;border:0;background:none;cursor:pointer;will-change:transform;-webkit-tap-highlight-color:transparent}
+.gmr svg{width:100%;height:100%;display:block;overflow:visible;pointer-events:none;filter:drop-shadow(0 0 2px rgba(255,250,235,.9)) drop-shadow(0 6px 3px rgba(40,25,5,.35))}
+.gmrb{display:block;width:100%;height:100%;animation:gmbob .5s ease-in-out infinite}
+@keyframes gmbob{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-7%) rotate(-3deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-4%) rotate(2deg)}}
+.gmr .lg{animation:gmthigh .5s linear infinite}
+.gmr .knf{animation:gmknf .5s linear infinite}.gmr .knh{animation:gmknh .5s linear infinite}
+@keyframes gmthigh{0%{transform:rotate(30deg)}50%{transform:rotate(-34deg)}100%{transform:rotate(30deg)}}
+@keyframes gmknf{0%{transform:rotate(8deg)}20%{transform:rotate(80deg)}45%{transform:rotate(30deg)}55%{transform:rotate(0)}100%{transform:rotate(8deg)}}
+@keyframes gmknh{0%{transform:rotate(-6deg)}25%{transform:rotate(-55deg)}50%{transform:rotate(-10deg)}100%{transform:rotate(-6deg)}}
+.gmr .tl{animation:gmtail .5s ease-in-out infinite;transform-origin:44px 64px}
+@keyframes gmtail{50%{transform:rotate(-14deg)}}
+.gmr.hop .gmrb{animation:gmhop .6s ease-out}
+@keyframes gmhop{40%{transform:translateY(-40%) rotate(-8deg)}}
+.gmview.paused .gmr *{animation-play-state:paused!important}
+@keyframes gmkick{from{transform:scale(.4);opacity:.9}to{transform:translate(-80px,-30px) scale(1.6);opacity:0}}
+.gmnarrow .gmcap{bottom:auto;top:74px;width:calc(100% - 24px)}
 /* slim tune writer: one thin strip under the island */
 .comp{grid-template-columns:minmax(0,1fr);padding:8px 10px;gap:6px;border-radius:18px}
 .comp-side{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px}
@@ -3848,7 +3865,7 @@ function startGnu(){const A=$('gArea');
  <div class="gmbar"><button class="aqm" data-d="gmc" data-v="pause" id="gmPause">⏸ Pause</button><button class="aqm" data-d="gmc" data-v="lang" id="gmLang">中文</button>
  ${GMA.map(a=>`<button class="gmface" data-d="gmf" data-k="${a.k}" aria-label="${a.n}"><img src="${GMPH[a.k]}" alt="" draggable="false"></button>`).join('')}</div>
  <div class="aqcard" id="gmCard" hidden></div>`;
- gm={i:-1,paused:false,zh:false,card:null,snd:null,front:'gmA'};const me=gm;
+ gm={i:-1,paused:false,zh:false,card:null,snd:null,front:'gmA'};const me=gm;gmRunInit();
  gmNext();gTimers.push(setInterval(()=>{if(gm===me&&!gm.paused&&!gm.card)gmNext()},9000),setInterval(gmDustPuff,260),setInterval(gmThump,420));
  setTimeout(()=>{if(gm===me)gmSndStart()},300);
  requestAnimationFrame(function loop(){if(gm!==me)return;if(state.gId!=='dGnu'||state.view!=='g'){gmSndStop();gm=null;return}requestAnimationFrame(loop)})}
@@ -3863,17 +3880,56 @@ function gmTap(b){const d=b.dataset.d;if(!gm)return;
  if(d==='gmc'){const v=b.dataset.v;
   if(v==='pause'){gm.paused=!gm.paused;$('gmView')||0;document.querySelector('.gmview').classList.toggle('paused',gm.paused);b.textContent=gm.paused?'▶ Go':'⏸ Pause';if(gm.paused){gmSndStop();speechSynthesis.cancel()}else{gmSndStart();gmNext()}softPop();return}
   if(v==='lang'){gm.zh=!gm.zh;b.textContent=gm.zh?'English':'中文';const s=GMS[gm.i];const cap=$('gmCap');cap.querySelector('b').textContent=gm.zh?s.zh:s.en;cap.querySelector('span').textContent=gm.zh?s.en:s.zh;talk(gm.zh?[{t:s.zh,lang:'zh-CN'}]:[{t:s.en,lang:'en-US'}]);return}
-  if(v==='x'){gm.card=null;$('gmCard').hidden=true;return}
+  if(v==='x'){gm.card=null;$('gmCard').hidden=true;gm.t=0;return}
   const a=gm.card;if(!a)return;
   if(v==='hear'){gmVoice(a.a);return}
   if(v==='more'){a.fi=(a.fi+1)%a.a.f.length;$('gmCard').querySelector('.aqfact').textContent=a.a.f[a.fi];talk([{t:a.a.f[a.fi],lang:'en-US'}]);return}
   if(v==='zh'){talk([{t:a.a.n,lang:'en-US'},{t:a.a.zh,lang:'zh-CN'}]);return}return}
- if(d==='gmf'){const a=GMA.find(x=>x.k===b.dataset.k);if(!a)return;gm.card={a,fi:0};const C=$('gmCard'),r=$('gArea').getBoundingClientRect();
+ if(d==='gmr'){b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop');const r=gm.run.find(x=>x.el===b);if(r){r.hop=1;setTimeout(()=>r.hop=0,600)}}
+ if(d==='gmf'||d==='gmr'){const a=GMA.find(x=>x.k===b.dataset.k);if(!a)return;gm.card={a,fi:0};const C=$('gmCard'),r=$('gArea').getBoundingClientRect();
   C.innerHTML=`<button class="aqx" data-d="gmc" data-v="x" aria-label="Close">✕</button><div class="aqpic"><img src="${GMPH[a.k]}" alt=""></div><h3>${a.n} <small>${a.zh}</small></h3><p class="aqfact">${a.f[0]}</p><div class="aqb"><button data-d="gmc" data-v="hear">🔊 Hear</button><button data-d="gmc" data-v="more">💡 Tell me more</button><button data-d="gmc" data-v="zh">中文</button></div>`;
   C.classList.toggle('wide',r.height<620);C.querySelector('.aqpic img').style.maxHeight=(r.height<620?r.height*.5:r.height*.36)+'px';C.hidden=false;C.classList.remove('pop');void C.offsetWidth;C.classList.add('pop');
   gmVoice(a);talk([{t:`This is a ${a.n.toLowerCase()}!`,lang:'en-US'},{t:a.f[0],lang:'en-US'}]);addStar()}}
 function openGnu(){if(busy)return;stop();closeComp();aqIsle=true;state.gId='dGnu';state.view='g';
   $('isleView').hidden=true;const v=$('gView');v.hidden=false;v.classList.remove('enter');void v.offsetWidth;v.classList.add('enter');gStars=0;$('gStars').textContent='⭐ 0';renderG();render();$('gBack').focus({preventScroll:true})}
+
+/* Great Migration: animated runners (left to right) */
+let gmUid=0;
+function gmLeg(x,y,c,hc,d,front,sc){const L=sc||1;return `<g transform="translate(${x} ${y})"><g class="lg" style="animation-delay:${d}s"><rect x="-4.5" y="-4" width="9" height="${34*L}" rx="4.5" fill="${c}" stroke="#2b1d0e" stroke-width="1.5"/><g transform="translate(0 ${28*L})"><g class="${front?'knf':'knh'}" style="animation-delay:${d}s"><rect x="-3" y="0" width="6" height="${32*L}" rx="3" fill="${c}" stroke="#2b1d0e" stroke-width="1.5"/><rect x="-4" y="${29*L}" width="8" height="6" rx="2" fill="${hc}"/></g></g></g></g>`}
+function gmLegs(fx,hx,y,c,c2,hc,sc){return {back:gmLeg(fx-9,y,c2,hc,-.08,1,sc)+gmLeg(hx-9,y,c2,hc,-.36,0,sc),front:gmLeg(fx,y,c,hc,0,1,sc)+gmLeg(hx,y,c,hc,-.3,0,sc)}}
+function gmRunnerSVG(k){const id='gmc'+(++gmUid),O='#2b1d0e';
+ if(k==='zebra'){const L=gmLegs(150,72,82,'#fff','#e9e9e9','#111');
+  const st=[60,74,88,102,116,130,144,158].map((x,i)=>`<path d="M${x} 40q${-8} 30 ${4} 62" stroke="#111" stroke-width="7" fill="none"/>`).join('');
+  return `<svg viewBox="0 0 230 160">${L.back}<path d="M32 66q-18 10 -16 34" stroke="#111" stroke-width="5" fill="none" class="tl"/><defs><clipPath id="${id}"><ellipse cx="110" cy="70" rx="64" ry="27"/><path d="M150 52L178 22L198 30L208 52L196 60L170 62Z"/></clipPath></defs>
+  <ellipse cx="110" cy="70" rx="64" ry="27" fill="#fff" stroke="${O}" stroke-width="3"/><path d="M150 52L178 22L198 30L208 52L196 60L170 62Z" fill="#fff" stroke="${O}" stroke-width="3" stroke-linejoin="round"/><g clip-path="url(#${id})">${st}<path d="M166 30l8 28M178 28l6 26M190 32l2 22" stroke="#111" stroke-width="6"/></g>
+  <path d="M200 44q12 6 10 14l-12 2z" fill="#222"/><path d="M152 46Q166 22 180 18" stroke="#111" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="192" cy="38" r="3" fill="#111"/><path d="M184 22l2-12 6 10z" fill="#fff" stroke="${O}" stroke-width="2"/>${L.front}</svg>`}
+ if(k==='lion'){const L=gmLegs(150,74,84,'#d4a259','#c08c45','#8a5a2a');
+  return `<svg viewBox="0 0 230 160">${L.back}<path d="M48 66q-30 -6 -36 20" stroke="#c08c45" stroke-width="5" fill="none" class="tl"/><circle cx="12" cy="88" r="6" fill="#5a3410"/>
+  <ellipse cx="110" cy="72" rx="62" ry="24" fill="#d4a259" stroke="${O}" stroke-width="3"/><circle cx="176" cy="50" r="30" fill="#7a4a1c" stroke="${O}" stroke-width="3"/><ellipse cx="186" cy="54" rx="18" ry="16" fill="#e0b56c" stroke="${O}" stroke-width="2.5"/><circle cx="190" cy="48" r="2.6" fill="#111"/><path d="M200 56q4 3 0 6" stroke="#111" stroke-width="3" fill="none"/><circle cx="170" cy="30" r="5" fill="#e0b56c" stroke="${O}" stroke-width="2"/>${L.front}</svg>`}
+ if(k==='gazelle'){const L=gmLegs(140,78,72,'#c98f4f','#b57d42','#3a2410',.85);
+  return `<svg viewBox="0 0 230 160">${L.back}<path d="M50 60l-10 6" stroke="#222" stroke-width="5"/><ellipse cx="108" cy="62" rx="50" ry="20" fill="#c98f4f" stroke="${O}" stroke-width="3"/><path d="M62 66q46 18 92 0q-10 14 -46 16q-36 -2 -46 -16z" fill="#fff"/><path d="M64 66q44 10 90 0" stroke="#222" stroke-width="5" fill="none"/>
+  <path d="M142 50L166 22L182 26L192 42L180 48L156 56Z" fill="#c98f4f" stroke="${O}" stroke-width="3" stroke-linejoin="round"/><path d="M172 22q-4 -18 6 -26M178 24q0 -18 12 -24" stroke="#2b1d0e" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="180" cy="32" r="2.6" fill="#111"/><path d="M176 36q4 6 12 6" stroke="#fff" stroke-width="3" fill="none"/>${L.front}</svg>`}
+ const L=gmLegs(152,74,80,'#5a5048','#4a4038','#1d1712');
+ return `<svg viewBox="0 0 230 160">${L.back}<path d="M44 62q-20 8 -18 36" stroke="#1d1712" stroke-width="6" fill="none" class="tl"/>
+  <path d="M46 70q0 -24 40 -30q50 -10 78 -14q22 6 22 26q-4 30 -60 36q-62 6 -80 -18z" fill="#5a5048" stroke="${O}" stroke-width="3"/><path d="M120 34q20 -8 44 -8l0 34q-24 6 -44 4z" fill="#3e352e"/>
+  <path d="M152 34L178 30L204 58L196 70L180 68L160 56Z" fill="#3e352e" stroke="${O}" stroke-width="3" stroke-linejoin="round"/><path d="M162 54q4 22 -4 30q14 -6 18 -20" fill="#1d1712"/><path d="M168 34q-14 -16 -2 -22M178 32q10 -16 24 -10" stroke="#d9cbb5" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="184" cy="44" r="2.8" fill="#eee"/>${L.front}</svg>`}
+const GMRUN={wildebeest:{w:1,sp:1},zebra:{w:1.08,sp:1},gazelle:{w:.95,sp:1.25},lion:{w:1,sp:1.15}};
+function gmSpawn(){if(!gm||gm.paused||gm.card||!gm.run)return;const L=$('gmRun');if(!L)return;
+ const r=Math.random(),k=gm.lionNext?'lion':r<.55?'wildebeest':r<.85?'zebra':'gazelle';gm.lionNext=false;if(Math.random()<.04)gm.lionNext=true;
+ const n=k==='lion'?1:1+(Math.random()*3|0);
+ for(let i=0;i<n;i++){const W=gm.W,H=gm.H,depth=Math.random(),sc=.55+depth*.5,h=H*.24*sc*GMRUN[k].w,w=h*230/160,yFoot=H*(.42+depth*.28),b=document.createElement('button');
+  b.className='gmr';b.dataset.d='gmr';b.dataset.k=k;b.setAttribute('aria-label',k);b.style.width=w+'px';b.style.height=h+'px';b.style.zIndex=10+Math.round(depth*50);b.innerHTML=`<span class="gmrb" style="animation-delay:${-Math.random()}s">${gmRunnerSVG(k)}</span>`;
+  L.appendChild(b);gm.run.push({el:b,k,x:-w-i*w*.7-Math.random()*40,y:yFoot-h,w,v:(W/5.5)*(.8+depth*.4)*GMRUN[k].sp*(.92+Math.random()*.16)})}}
+function gmRunStep(now){if(!gm||!gm.run)return;const dt=Math.min(.05,(now-(gm.t||now))/1000);gm.t=now;if(gm.paused||gm.card)return;
+ for(const r of [...gm.run]){r.x+=r.v*dt*(r.hop?1.4:1);r.el.style.transform=`translate(${r.x}px,${r.y}px)`;
+  if(r.x>gm.W+20){r.el.remove();gm.run.splice(gm.run.indexOf(r),1)}}
+ if(Math.random()<dt*6&&gm.run.length){const r=pick(gm.run);const D=$('gmDust');if(D){const s=document.createElement('i'),z=r.w*.5;s.style.cssText=`left:${r.x}px;top:${r.y+r.w*.5}px;width:${z}px;height:${z*.5}px;animation-name:gmkick;animation-duration:1.6s`;D.appendChild(s);setTimeout(()=>s.remove(),1700)}}}
+function gmRunInit(){const A=$('gArea').getBoundingClientRect();gm.W=A.width;gm.H=A.height;gm.run=[];gm.t=0;
+ const v=document.querySelector('.gmview');const L=document.createElement('div');L.className='gmrun';L.id='gmRun';v.appendChild(L);
+ $('gArea').classList.toggle('gmnarrow',gm.W<900);
+ for(let i=0;i<6;i++){gmSpawn();for(const r of gm.run)r.x+=gm.W*.16}
+ gTimers.push(setInterval(gmSpawn,900));const me=gm;requestAnimationFrame(function loop(now){if(gm!==me)return;gmRunStep(now);requestAnimationFrame(loop)})}
+addEventListener('resize',()=>{if(gm&&state.gId==='dGnu'){const A=$('gArea').getBoundingClientRect();gm.W=A.width;gm.H=A.height;$('gArea').classList.toggle('gmnarrow',gm.W<900)}});
 
 /* ---------- TUNE WRITER (music staff) ---------- */
 let ed=null; // {k, n:[16 staff positions or null], m:'call'|'tone', col}

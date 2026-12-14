@@ -17,3 +17,4 @@
 - 2026-12-14: Big Journeys: Whale Journey (humpback whales, Alaska to Hawaii and back: feed krill, swim, blowhole spouts, sing whale songs, meet calves, breach). New Humpback whale character. Big Journeys tiles now sit side by side.
 - 2026-12-14: Aquarium: 21 real sea animal photos swimming in a tank (Sea Island button + Daily Fun tile), Learn / Tag / Find modes, facts with Chinese names.
 - 2026-12-14: Great Migration watch mode: real photos of wildebeest and zebras (plains, dust, Mara River crossing) in an endless panning show with hoof rumble, bilingual narration, route map and meet-the-animal cards (Safari Island button + Daily Fun tile).
+- 2026-12-14: Great Migration: animated wildebeest, zebras, gazelles and lions gallop left to right in front of the photos (legs move, bodies bounce, dust kicks up); tap one to meet it.
