@@ -18,3 +18,4 @@
 - 2026-12-14: Aquarium: 21 real sea animal photos swimming in a tank (Sea Island button + Daily Fun tile), Learn / Tag / Find modes, facts with Chinese names.
 - 2026-12-14: Great Migration watch mode: real photos of wildebeest and zebras (plains, dust, Mara River crossing) in an endless panning show with hoof rumble, bilingual narration, route map and meet-the-animal cards (Safari Island button + Daily Fun tile).
 - 2026-12-14: Great Migration: animated wildebeest, zebras, gazelles and lions gallop left to right in front of the photos (legs move, bodies bounce, dust kicks up); tap one to meet it.
+- 2026-12-15: Daily Fun: Match Pairs memory game (flip two cards to find twins; farm, safari, sea, dino, Halloween or vehicle cards; 6, 8 or 12 cards; animals make their sound and names are spoken; gentle try-again, no timer).

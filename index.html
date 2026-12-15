@@ -698,6 +698,32 @@ h1{font:700 clamp(34px,5.4vw,54px)/1.05 Fredoka,system-ui,sans-serif;letter-spac
 .srtb.right{background:#c7f0d8;transform:scale(1.05)}.srtb.wig{animation:wig .5s ease-in-out}
 .srtdone{margin:auto;display:flex;flex-direction:column;align-items:center;font-size:90px;background:#fff;border:5px solid var(--o);border-radius:28px;padding:20px 40px;box-shadow:0 8px 0 var(--o)}
 .srtdone b{font:700 34px Fredoka,sans-serif;color:var(--o)}.srtdone small{font:700 20px Nunito,sans-serif;color:#6b5a48}
+.mm{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;gap:10px;padding:clamp(70px,11vh,92px) 16px 14px}
+.mmbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.mmt{min-width:64px;min-height:64px;border:4px solid var(--o);border-radius:18px;background:#fff;box-shadow:0 4px 0 var(--o);font-size:34px;cursor:pointer;padding:0 6px}
+.mmt[aria-pressed="true"]{background:#ffd23f;transform:translateY(2px);box-shadow:0 2px 0 var(--o)}
+.mmt.sz{font:700 20px Fredoka,sans-serif;color:var(--o);padding:0 12px}
+.mmsep{width:10px}
+.mmsay{font:700 clamp(20px,2.6vw,28px) Fredoka,sans-serif;color:var(--o);background:#fff;border:4px solid var(--o);border-radius:18px;padding:4px 18px;min-height:46px;text-align:center}
+.mmsay.pop{animation:mmpop .4s ease-out}
+@keyframes mmpop{0%{transform:scale(.8)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+.mmgrid{flex:1;width:100%;display:grid;justify-content:center;align-content:center;gap:var(--g,14px)}
+.mmc{width:var(--cs);height:var(--cs);perspective:900px;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mmi{position:relative;display:block;width:100%;height:100%;transition:transform .45s ease;transform-style:preserve-3d}
+.mmc.up .mmi,.mmc.ok .mmi{transform:rotateY(180deg)}
+.mmf,.mmb{position:absolute;inset:0;border:5px solid var(--o);border-radius:22px;box-shadow:0 6px 0 var(--o);backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;align-items:center;justify-content:center}
+.mmb{background:repeating-linear-gradient(45deg,var(--c1) 0 14px,var(--c2) 14px 28px);font-size:calc(var(--cs)*.38)}
+.mmb span{background:#fff;border:4px solid var(--o);border-radius:50%;width:56%;height:56%;display:flex;align-items:center;justify-content:center;font-size:calc(var(--cs)*.26)}
+.mmf{background:#fff;transform:rotateY(180deg);flex-direction:column}
+.mmf svg{width:78%;height:78%}
+.mmc.ok .mmf{background:#c7f0d8;animation:mmhop .6s ease-out}
+@keyframes mmhop{0%,100%{transform:rotateY(180deg) translateY(0)}40%{transform:rotateY(180deg) translateY(-14px) scale(1.06)}}
+.mmc.ok .mmf::after{content:'⭐';position:absolute;top:-14px;right:-10px;font-size:28px}
+.mmc.no .mmi{animation:mmwig .5s ease-in-out}
+@keyframes mmwig{25%{transform:rotateY(180deg) rotate(-5deg)}50%{transform:rotateY(180deg) rotate(5deg)}75%{transform:rotateY(180deg) rotate(-2deg)}}
+.mmdone{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:8px;background:#fff;border:5px solid var(--o);border-radius:28px;padding:18px 34px;box-shadow:0 8px 0 var(--o);z-index:3;animation:mmpop .5s ease-out}
+.mmdone b{font:700 clamp(24px,3vw,32px) Fredoka,sans-serif;color:var(--o);text-align:center}.mmdone .big{font-size:70px;line-height:1}
+.mmagain{min-height:72px;min-width:200px;border:5px solid var(--o);border-radius:22px;background:#57cc99;color:#fff;font:700 28px Fredoka,sans-serif;box-shadow:0 6px 0 var(--o);cursor:pointer;text-shadow:0 2px 0 var(--o)}
 .mg{position:absolute;inset:0;display:flex;flex-direction:column;padding:clamp(64px,11vh,90px) 14px 10px;gap:8px}
 .mgmap{width:100%;max-height:80px;flex:0 0 auto}
 .mgstage{position:relative;flex:1;min-height:0;border:5px solid var(--o);border-radius:22px;overflow:hidden;box-shadow:0 6px 0 var(--o)}
@@ -2632,12 +2658,12 @@ const spr=(key,cls='')=>{const x=byKey(key);return `<svg class="${cls}" viewBox=
 function renderG(){
   const g=GAME[state.gId];gClear();
   $('gStage').style.background=`linear-gradient(${g.sky[0]},${g.sky[1]})`;
-  $('gName').innerHTML=`${g.name}<span>${g.hint}</span>`;$('gArea').innerHTML='';$('gArea').className='garea '+g.id+(PZ[g.id]?' pzarea':'')+(ZH[g.id]||WHY[g.id]||MIG[g.id]||g.id==='dBlocks'||g.id==='dSort'||g.id==='dFind'||g.id==='dAqua'||g.id==='dGnu'?' flat':'');$('gArea').style.background=ZH[g.id]||WHY[g.id]||MIG[g.id]||g.id==='dBlocks'||g.id==='dSort'||g.id==='dFind'||g.id==='dAqua'||g.id==='dGnu'?`linear-gradient(${g.sky[0]},${g.sky[1]})`:'';
+  $('gName').innerHTML=`${g.name}<span>${g.hint}</span>`;$('gArea').innerHTML='';$('gArea').className='garea '+g.id+(PZ[g.id]?' pzarea':'')+(ZH[g.id]||WHY[g.id]||MIG[g.id]||g.id==='dBlocks'||g.id==='dSort'||g.id==='dFind'||g.id==='dAqua'||g.id==='dGnu'||g.id==='dMatch'?' flat':'');$('gArea').style.background=ZH[g.id]||WHY[g.id]||MIG[g.id]||g.id==='dBlocks'||g.id==='dSort'||g.id==='dFind'||g.id==='dAqua'||g.id==='dGnu'||g.id==='dMatch'?`linear-gradient(${g.sky[0]},${g.sky[1]})`:'';
   if(PZ[g.id]){startPuzzle();return}
   if(ZH[g.id]){startZh();return}
   if(MIG[g.id]){startMig(g.id);return}
   if(WHY[g.id]){startWhy();return}
-  if(DF[g.id]){({dMonster:startMonster,dTrain:startTrain,dBlocks:startBlocks,dSort:startSort,dFind:startFind,dAqua:startAqua,dGnu:startGnu})[g.id]();return}
+  if(DF[g.id]){({dMonster:startMonster,dTrain:startTrain,dBlocks:startBlocks,dSort:startSort,dFind:startFind,dAqua:startAqua,dGnu:startGnu,dMatch:startMatch})[g.id]();return}
   ({gBubble:startBubbles,gPeek:startPeek,gShadow:startShadow,gPiano:startPiano,gMath:startMath,gABC:startABC,gRoll:startRoll})[g.id]();
 }
 /* Roll the Ball: push an animal ball along a track, level by level */
@@ -3055,6 +3081,7 @@ const DAILY=[
  {id:'dAqua',name:'Aquarium',ground:'#9fdcff',edge:'#e6f7ff',sky:['#1aa0d8','#0a4a78'],pad:['#1f6f8b','#0b3d5c'],hint:'Real sea animals! Tap one to meet it.'},
  {id:'dFind',name:'Find it!',ground:'#cde7ff',edge:'#f0f8ff',sky:['#d7efff','#f4fbff'],pad:['#4cc9f0','#1f6f8b'],hint:'Listen, then tap the right one!'},
  {id:'dSort',name:'Sort it!',ground:'#ffe0c2',edge:'#fff6ec',sky:['#ffe9c7','#fff8ec'],pad:['#ff8fab','#c75a78'],hint:'Tap the group it belongs to.'},
+ {id:'dMatch',name:'Match Pairs',ground:'#c7f0d8',edge:'#f0fff6',sky:['#bff0d6','#f2fff8'],pad:['#57cc99','#2a7a55'],hint:'Flip two cards. Can you find the twins?'},
  {id:'dBlocks',name:'Block World',ground:'#86c45a',edge:'#c9e9a8',sky:['#8fd3ff','#dff5ff'],pad:['#6cc24a','#3f7a2a'],hint:'Pick a block or an animal, then tap the world.'}];
 const DF=Object.fromEntries(DAILY.map(g=>[g.id,g]));Object.assign(GAME,DF);
 MINI.dMonster=`<g transform="translate(-60 -130) scale(.62)">${''}<ellipse cx="100" cy="120" rx="80" ry="74" fill="#9b5de5" stroke="${O}" stroke-width="7"/><circle cx="100" cy="88" r="28" fill="#fff" stroke="${O}" stroke-width="6"/><circle cx="104" cy="92" r="12" fill="${O}"/><ellipse cx="100" cy="146" rx="34" ry="20" fill="#3a1450" stroke="${O}" stroke-width="6"/></g><g font-family="Fredoka,sans-serif" font-weight="700" font-size="64" text-anchor="middle" stroke="${O}" stroke-width="4" paint-order="stroke"><text x="130" y="-14" fill="#ffd23f">3</text></g><text x="-150" y="-10" font-size="50" text-anchor="middle">🍎</text>`;
@@ -3062,6 +3089,7 @@ MINI.dGnu=`<rect x="-150" y="-120" width="300" height="130" rx="18" fill="#f6c76
 MINI.dAqua=`<rect x="-150" y="-120" width="300" height="130" rx="18" fill="#1aa0d8" stroke="${O}" stroke-width="6"/><g font-size="58" text-anchor="middle" stroke="none"><text x="-80" y="-30">🐬</text><text x="20" y="-50">🦈</text><text x="95" y="-10">🐢</text><text x="-10" y="0" font-size="40">🐠</text></g>`;
 MINI.dFind=`<g font-size="70" text-anchor="middle" stroke="none"><text x="-80" y="-6">🐔</text><text x="10" y="-6">🚗</text><text x="100" y="-6">🐳</text><text x="40" y="-60" font-size="64">🔍</text></g>`;
 MINI.dSort=`<g font-size="64" text-anchor="middle" stroke="none"><text x="-90" y="-10">🚗</text><text x="0" y="-40">❓</text><text x="90" y="-10">🐳</text></g><path d="M-140 10h100l-10 40h-80zM40 10h100l-10 40H50z" fill="#c99a5b" stroke="${O}" stroke-width="5"/>`;
+MINI.dMatch=`${[[-150,'#ff8fab',0],[-75,'#fff','farm-0'],[0,'#ff8fab',0],[75,'#fff','farm-0']].map(([x,c,u])=>`<rect x="${x}" y="-120" width="66" height="92" rx="12" fill="${c}" stroke="${O}" stroke-width="5"/>`+(u?`<use href="#sp-${u}" x="${x+3}" y="-104" width="60" height="60"/>`:`<text x="${x+33}" y="-60" font-size="34" text-anchor="middle" stroke="none">🐾</text>`)).join('')}`;
 MINI.dBlocks=`${[[-150,-40,'#6cc24a'],[-100,-40,'#6cc24a'],[-50,-40,'#9a6a3a'],[0,-40,'#6cc24a'],[50,-40,'#8d8f93'],[100,-40,'#6cc24a'],[-100,-90,'#c99a5b'],[50,-90,'#f4891f'],[0,-90,'#bfe8ff'],[0,-140,'#e63946']].map(([x,y,c])=>`<rect x="${x}" y="${y}" width="50" height="50" fill="${c}" stroke="${O}" stroke-width="4"/>`).join('')}<use href="#sp-farm-1" x="-170" y="-118" width="76" height="76"/>`;
 MINI.dTrain=`${[-150,-60,30,120].map((x,i)=>`<rect x="${x}" y="-60" width="80" height="50" rx="10" fill="${['#e63946','#ffd23f','#4cc9f0','#ffd23f'][i]}"/><circle cx="${x+18}" cy="-6" r="12" fill="#444"/><circle cx="${x+62}" cy="-6" r="12" fill="#444"/>`).join('')}<text x="160" y="-26" font-family="Fredoka,sans-serif" font-weight="700" font-size="44" text-anchor="middle" fill="#fff" stroke="${O}" stroke-width="4" paint-order="stroke">?</text>`;
 
@@ -3130,6 +3158,51 @@ function trainPick(b){
 }
 function toot(){if(!kidSound||!audio())return;ac.resume();const t=ac.currentTime+.02;[0,.35].forEach(d=>{one({w:'triangle',f:[392]},t+d,.28,.22*kidSound,1);one({w:'triangle',f:[494]},t+d,.28,.16*kidSound,1)})}
 function trainCar(b){const i=+b.dataset.i;if(!dt)return;const x=byKey(dt.keys[dt.p[i]]);b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop');kidCall(x.a,.45)}
+/* Match Pairs: a gentle memory game. Flip two cards; the same friend twice is a match. No timer, no losing. */
+const MMT=[['farm','🐮','farm friends'],['safari','🦁','safari animals'],['sea','🐳','sea friends'],['dino','🦖','dinosaurs'],['spooky','🎃','Halloween friends'],['vehicle','🚗','vehicles']];
+const MMBK=[['#ff8fab','#ffc2d1'],['#4cc9f0','#a8e6ff'],['#9b5de5','#d2b8ff'],['#f4a261','#ffd6a5'],['#57cc99','#b8f0d4']];
+let mm=null,mmTheme='farm',mmPairs=3;
+function startMatch(){
+  const seen=new Set(),keys=catKeys(mmTheme).sort(()=>Math.random()-.5).filter(k=>{const n=mmName(k).toLowerCase();if(seen.has(n))return false;seen.add(n);return true}).slice(0,mmPairs),deck=[...keys,...keys].sort(()=>Math.random()-.5),bk=pick(MMBK),T=MMT.find(t=>t[0]===mmTheme);
+  mm={deck,open:[],found:0,busy:false,done:false,flips:0};
+  $('gArea').innerHTML=`<div class="mm"><div class="mmbar">${MMT.map(t=>`<button class="mmt" data-d="mmth" data-t="${t[0]}" aria-pressed="${t[0]===mmTheme}" aria-label="${t[2]}">${t[1]}</button>`).join('')}<span class="mmsep"></span>${[3,4,6].map(n=>`<button class="mmt sz" data-d="mmsz" data-n="${n}" aria-pressed="${n===mmPairs}" aria-label="${n*2} cards">🃏 ${n*2}</button>`).join('')}</div>
+   <div class="mmsay" id="mmSay">Find two the same!</div>
+   <div class="mmgrid" id="mmG" style="--c1:${bk[0]};--c2:${bk[1]}">${deck.map((k,i)=>`<button class="mmc" data-d="mmc" data-i="${i}" aria-label="Card ${i+1}"><span class="mmi"><span class="mmb"><span>${T[1]}</span></span><span class="mmf">${spr(k)}</span></span></button>`).join('')}</div></div>`;
+  mmLayout();
+  gTimers.push(setTimeout(()=>{if(state.gId==='dMatch'&&mm&&mm.flips===0)talk([{t:`Let's play match pairs with ${T[2]}!`,lang:'en-US'},{t:'Tap a card to turn it over. Then find the one that is the same!',lang:'en-US'}])},500));
+}
+function mmLayout(){const g=$('mmG');if(!g||!mm)return;const r=g.getBoundingClientRect(),n=mm.deck.length,gap=Math.max(10,Math.min(18,r.width*.015));let best=null;
+  for(let c=2;c<=n;c++){if(n%c&&c!==n)continue;const rows=Math.ceil(n/c),cs=Math.min((r.width-gap*(c-1))/c,(r.height-gap*(rows-1)-8)/rows,200);if(!best||cs>best.cs)best={c,cs}}
+  const cs=Math.max(64,Math.floor(best.cs));g.style.setProperty('--cs',cs+'px');g.style.setProperty('--g',gap+'px');g.style.gridTemplateColumns=`repeat(${best.c},${cs}px)`}
+function mmSay(t){const s=$('mmSay');if(!s)return;s.textContent=t;s.classList.remove('pop');void s.offsetWidth;s.classList.add('pop')}
+function mmName(k){return byKey(k).a.n}
+function matchTap(b){
+  const d=b.dataset.d;
+  if(d==='mmth'){mmTheme=b.dataset.t;softPop();startMatch();return}
+  if(d==='mmsz'){mmPairs=+b.dataset.n;softPop();startMatch();return}
+  if(d==='mmagain'){softPop();startMatch();return}
+  if(d!=='mmc'||!mm||mm.done)return;
+  const i=+b.dataset.i;
+  if(b.classList.contains('ok')||b.classList.contains('up')){b.classList.remove('no');void b.offsetWidth;b.classList.add('no');return}
+  if(mm.busy)return;
+  b.classList.add('up');mm.open.push(i);mm.flips++;softPop();
+  const k=mm.deck[i],x=byKey(k);try{speechSynthesis.cancel()}catch(e){}
+  if(audio()){ac.resume();try{call(x.a,ac.currentTime+.05,{gain:.45})}catch(e){}}
+  if(mm.open.length===1){mmSay(mmName(k)+'!');sayKid(mmName(k)+'!');return}
+  const [a,c]=mm.open,cards=$('gArea').querySelectorAll('.mmc');mm.open=[];
+  if(mm.deck[a]===mm.deck[c]){mm.found++;mm.busy=true;
+    gTimers.push(setTimeout(()=>{if(!mm||state.gId!=='dMatch')return;cards[a].classList.add('ok');cards[c].classList.remove('up');cards[c].classList.add('ok');cards[a].classList.remove('up');chime();
+      const R=cards[c].getBoundingClientRect(),G=$('gArea').getBoundingClientRect();sparkle(R.left-G.left+R.width/2,R.top-G.top+10);
+      const nm=mmName(k);mmSay(`${nm} and ${nm}! A match! ⭐`);mm.busy=false;
+      if(mm.found>=mm.deck.length/2)mmWin(nm);else talk([{t:`${nm} and ${nm.toLowerCase()}! A match!`,lang:'en-US'}])},450));
+  }else{mm.busy=true;mmSay(mmName(k)+'!');sayKid(mmName(k)+'!');
+    gTimers.push(setTimeout(()=>{if(!mm||state.gId!=='dMatch')return;mmSay('Not the same. Try again! 🙂');sayKid('Oh, not the same. Try again!');
+      gTimers.push(setTimeout(()=>{if(!mm||state.gId!=='dMatch')return;cards[a].classList.remove('up');cards[c].classList.remove('up');mm.busy=false},900))},1300))}
+}
+function mmWin(nm){mm.done=true;addStar();
+  gTimers.push(setTimeout(()=>{if(!mm||state.gId!=='dMatch')return;celebrate();
+    $('gArea').querySelector('.mm').insertAdjacentHTML('beforeend',`<div class="mmdone"><span class="big">🏆</span><b>You found all the pairs!</b><button class="mmagain" data-d="mmagain">🔄 Play again</button></div>`);
+    talk([{t:`${nm} and ${nm.toLowerCase()}! A match!`,lang:'en-US'},{t:'You found all the pairs! What a great memory!',lang:'en-US'}],()=>{if(state.gId==='dMatch')awardShow()})},700))}
 /* Block World: a toddler mini block-building world with walking animals.
    Each island has its own blocks, ground, sky and animals; the Daily Fun tile uses the 'daily' theme. */
 const BWB={grass:'Grass',dirt:'Dirt',stone:'Stone',planks:'Planks',log:'Wood',leaves:'Leaves',sand:'Sand',water:'Water',glass:'Glass',brick:'Brick',gold:'Gold',diamond:'Diamond',pumpkin:'Pumpkin',tnt:'TNT',
@@ -3272,7 +3345,7 @@ function openBuild(){if(busy)return;stop();closeComp();bwTheme=state.isle;state.
 function backToIsle(){gClear();bw=null;state.view='isle';$('gView').hidden=true;const v=$('isleView');v.hidden=false;bwTheme='daily';renderStage();render();$('build').focus({preventScroll:true})}
 addEventListener('resize',()=>{if(bw&&state.view==='g'&&state.gId==='dBlocks')bwLayout()});
 
-function dTap(b){const d=b.dataset.d;if(d&&d.startsWith('aq')){aqTap(b);return}if(d&&d.startsWith('gm')){gmTap(b);return}if(d==='bw'){bwPick(b);return}if(d==='sort'){sortTap(b);return}if(d==='find'||d==='findc'||d==='findsay'){findTap(b);return}
+function dTap(b){const d=b.dataset.d;if(d&&d.startsWith('aq')){aqTap(b);return}if(d&&d.startsWith('gm')){gmTap(b);return}if(d==='bw'){bwPick(b);return}if(d==='sort'){sortTap(b);return}if(d&&d.startsWith('mm')){matchTap(b);return}if(d==='find'||d==='findc'||d==='findsay'){findTap(b);return}
   if(d==='mlv'){dMax=+b.dataset.m;startMonster()}else if(d==='food')monFeed(b);else if(d==='mon')monTap(b);
   else if(d==='opt')trainPick(b);else if(d==='car')trainCar(b);else if(d==='eng'){toot();b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop')}else if(d==='slot'&&dt&&!dt.done){softPop();sayKid('Who goes here?')}}
 let why=null;
@@ -3723,6 +3796,7 @@ function findFit(){const G=document.querySelector('.fndgrid');if(!G)return;const
   for(let c=1;c<=n;c++){const r=Math.ceil(n/c),s=Math.min((W-(c-1)*gap)/c,(H-(r-1)*gap)/r);if(s>best[1])best=[c,s]}
   const s=Math.floor(Math.min(best[1],220));G.style.gridTemplateColumns=`repeat(${best[0]},${s}px)`;[...G.children].forEach(b=>{b.style.width=b.style.height=s+'px'})}
 addEventListener('resize',()=>{if(state.gId==='dFind')findFit()});
+addEventListener('resize',()=>{if(mm&&state.view==='g'&&state.gId==='dMatch')mmLayout()});
 function findTap(b){const d=b.dataset.d;
   if(d==='findc'){fd.cat=b.dataset.c;fd.size=4;softPop();const C=FINDC.find(x=>x[0]===fd.cat);sayKid(C[2]+'!');findRound();return}
   if(d==='findsay'){sayKid(`Find the ${byKey(fd.target).a.n.toLowerCase()}!`);return}
