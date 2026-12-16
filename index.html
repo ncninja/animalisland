@@ -757,6 +757,15 @@ h1{font:700 clamp(34px,5.4vw,54px)/1.05 Fredoka,system-ui,sans-serif;letter-spac
 .mgnote{width:78px;height:78px;border:4px solid var(--o);border-radius:50%;font-size:38px;cursor:pointer;box-shadow:0 4px 0 var(--o)}
 .mgnote.on{animation:hop .5s ease-out}
 .mgnote.done{box-shadow:0 0 0 6px #fff,0 4px 0 var(--o)}
+.mgspot{position:absolute;z-index:1;width:clamp(64px,9vh,80px);aspect-ratio:1;transform:translate(-10%,-50%);border:5px dashed #fff;border-radius:50%;background:rgba(255,255,255,.3);cursor:pointer;animation:micp 1.4s ease-in-out infinite;padding:0}
+.mgspot.done{opacity:0;pointer-events:none}
+.mga.lead::before{content:'';position:absolute;inset:-8%;border-radius:50%;background:radial-gradient(circle,rgba(255,226,90,.85),rgba(255,226,90,0) 70%);animation:micp 1.2s ease-in-out infinite;z-index:-1}
+.mga.flap .mgsp{animation:mgflap .45s ease-in-out 3}
+@keyframes mgflap{50%{transform:translateY(-14%) scaleY(.86) rotate(-6deg)}}
+.mgsky .mga .mgsp{animation:mgglide 2.2s ease-in-out infinite}
+@keyframes mgglide{50%{transform:translateY(-8%) rotate(-3deg)}}
+@media (orientation:portrait){.mgsky .mga{width:calc(clamp(56px,7vh,80px)*var(--s))}.mgsky .mgspot{width:56px}}
+.mghonk{position:absolute;z-index:3;pointer-events:none;transform:translate(-50%,0);font:700 26px Fredoka,sans-serif;color:var(--o);background:#fff;border:4px solid var(--o);border-radius:16px;padding:2px 10px;animation:mgspout 1.3s ease-out forwards}
 .mgbadge{font:700 26px Fredoka,sans-serif;color:var(--o);background:var(--sun);border:4px solid var(--o);border-radius:18px;padding:6px 16px;box-shadow:0 4px 0 var(--o)}
 #award{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%) scale(.3);opacity:0;z-index:200;pointer-events:none;background:#fff8d6;border:6px solid var(--o);border-radius:30px;box-shadow:0 10px 0 var(--o),0 0 0 10px rgba(255,210,63,.5);padding:14px 34px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
 #award .awe{font-size:clamp(70px,13vh,120px);line-height:1;animation:wspin 1.6s ease-in-out}
@@ -2299,6 +2308,10 @@ SAF2.animals.push({n:'Wildebeest',role:'call',s:{w:'sawtooth',f:[180,120],d:.3,r
 SPR.saf2.push(`<path d="M30 92v20M42 94v18M74 94v18M86 92v20" stroke-width="5"/><path d="M22 72q-8 10-2 22" fill="none" stroke-width="5"/><ellipse cx="54" cy="80" rx="34" ry="19" fill="#7a736b"/><path d="M64 64q14-12 24 2l4 16-22 6z" fill="#5a544e"/><path d="M70 62l3 7M76 59l3 7M82 58l2 7" stroke="#2b2b2b" stroke-width="3"/>
  <path d="M84 50q10-4 16 4l10 30q2 8-6 8l-8-2-14-28z" fill="#5a544e"/><path d="M98 78q-4 14 2 22" stroke="#2b2b2b" stroke-width="5" fill="none"/><path d="M86 50q-12-8-6-18M100 52q10-8 4-18" fill="none" stroke="#3a3a3a" stroke-width="5"/>${eye(96,62,3.5)}<circle cx="106" cy="86" r="2" fill="${O}" stroke="none"/>`);
 
+EXTRA.animals.push({n:'Canada goose',role:'call',s:{w:'sawtooth',f:[420,330],d:.22,r:2,g:.09,fl:['bandpass',900,3]}});
+SPR.xtra.push(`<path d="M44 90l-4 18h-8M64 90l2 18h-8" fill="none" stroke="#2b2b2b" stroke-width="5" stroke-linecap="round"/><path d="M20 70l-16-8 4 16z" fill="#2b2b2b"/><ellipse cx="52" cy="74" rx="36" ry="20" fill="#8c7b66"/><path d="M24 80q28 18 62 4-8 12-30 12-22 0-32-16z" fill="#efe6d6"/><path d="M28 68q22-16 50-6-12 14-50 6z" fill="#6b5a46"/><path d="M36 66l10 4M50 62l10 4" fill="none" stroke="#efe6d6" stroke-width="3"/>
+ <path d="M76 66q6-24 10-38" fill="none" stroke="${O}" stroke-width="18" stroke-linecap="round"/><path d="M76 66q6-24 10-38" fill="none" stroke="#2b2b2b" stroke-width="11" stroke-linecap="round"/><ellipse cx="94" cy="26" rx="15" ry="11" fill="#2b2b2b"/><path d="M84 30q6 8 14 4l-2-8z" fill="#fff"/><path d="M107 22l12 5-12 5z" fill="#2b2b2b"/>${eye(98,20,3.5)}`);
+const GOOSE='xtra:'+(EXTRA.animals.length-1);
 const ALL=[...ISLANDS,EXTRA,WX,DN,HW,BABY,PET,HOLI,COOL,ALIEN,VEH,SPACE,SAF2,DINO2,SEA2].flatMap(i=>i.animals.map((a,k)=>({key:i.id+':'+k,isl:i,k,a})));
 const AZ=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
 const first=x=>x.a.n[0].toUpperCase();
@@ -3637,6 +3650,8 @@ MINI.mc3d=`<g stroke="${O}" stroke-width="4" stroke-linejoin="round">${[[-120,-2
 const MIGJ=[{id:'jGnu',name:'Wildebeest Trek',ground:'#e9c46a',edge:'#f6e1a6',sky:['#ffe0a3','#fff4dc'],pad:['#a0673a','#6b4423'],hint:'Help the big herd walk to green grass!'},{id:'jWhale',name:'Whale Journey',ground:'#4cc9f0',edge:'#bde0fe',sky:['#bde0fe','#eef9ff'],pad:['#3a86c8','#22577a'],hint:'Swim with the humpback whales to warm water!'}];
 MIGJ.forEach(z=>{MINI[z.id]=`<path d="M-150 -20q80-60 150-20t150-20" fill="none" stroke="#8a5a2b" stroke-width="8" stroke-dasharray="14 10"/>${[[-150,-20,'🍼'],[-40,-50,'💧'],[60,-40,'🌊'],[150,-40,'🌿']].map(([x,y,e])=>`<text x="${x}" y="${y+12}" font-size="34" text-anchor="middle" stroke="none">${e}</text>`).join('')}<use href="#sp-saf2-8" x="-90" y="-110" width="80" height="80"/><use href="#sp-saf2-8" x="-20" y="-118" width="70" height="70"/><use href="#sp-safari-3" x="40" y="-110" width="70" height="70"/>`});
 MINI.jWhale=`<path d="M-150 -20q80-60 150-20t150-20" fill="none" stroke="#22577a" stroke-width="8" stroke-dasharray="14 10"/>${[[-150,-20,'🦐'],[-40,-50,'🌊'],[60,-40,'🌺'],[150,-40,'🧊']].map(([x,y,e])=>`<text x="${x}" y="${y+12}" font-size="34" text-anchor="middle" stroke="none">${e}</text>`).join('')}<use href="#sp-sea2-8" x="-110" y="-125" width="110" height="110"/><use href="#sp-sea2-8" x="10" y="-100" width="60" height="60"/>`;
+MIGJ.push({id:'jGeese',name:'Goose Journey',ground:'#f4a261',edge:'#ffd8a8',sky:['#ffd8a8','#fff3e0'],pad:['#c8553d','#8a3b2a'],hint:'Fly south with the Canada geese for winter!'});
+MINI.jGeese=`<path d="M-150 -20q80-60 150-20t150-20" fill="none" stroke="#8a3b2a" stroke-width="8" stroke-dasharray="14 10"/>${[[-150,-20,'🍁'],[-40,-50,'💧'],[60,-40,'🌽'],[150,-40,'☀️']].map(([x,y,e])=>`<text x="${x}" y="${y+12}" font-size="34" text-anchor="middle" stroke="none">${e}</text>`).join('')}${[[20,-140,80],[-40,-116,60],[-40,-170,60],[-90,-96,50]].map(([x,y,w])=>`<use href="#sp-${GOOSE.replace(':','-')}" x="${x}" y="${y}" width="${w}" height="${w}"/>`).join('')}`;
 const MIG=Object.fromEntries(MIGJ.map(z=>[z.id,z]));Object.assign(GAME,MIG);
 const GNU='saf2:8',ZEB='safari:3';
 const MSTOP=[['🍼','Serengeti','Tanzania'],['💧','Grumeti River',''],['🌊','Mara River',''],['🌿','Masai Mara','Kenya']];
@@ -3732,6 +3747,71 @@ const JRN={
    {stop:2,bg:'warm',say:['Welcome to Hawaii! The water here is warm and calm.','Mommy whales have their babies here. A baby whale is called a calf.','Tap the mommy whales to meet their calves.'],act:'calf'},
    {stop:2,bg:'warm',say:['Humpback whales love to jump out of the water. This is called a breach!','Then they land with a giant splash.','Tap each whale to make it jump!'],act:'breach'},
    {stop:3,bg:'cold',say:['In spring, the mommies and their calves swim all the way back to Alaska to eat krill again.','That is about five thousand kilometers each way. What a big journey!','They go there and back every single year. You are a whale journey hero!'],act:'end'}]}};
+/* Goose Journey: Canada geese fly south for winter (uses JRN build/tap hooks) */
+function skyBg(kind){
+  const sky=kind==='fall'?['#ffd8a8','#fff3e0']:kind==='warm'?['#ffe7a8','#fffbe8']:['#8fd3ff','#e6f7ff'];
+  let s=`<defs><linearGradient id="mgsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs><rect width="1000" height="460" fill="url(#mgsky)"/><g stroke="${O}" stroke-width="5" stroke-linejoin="round">`;
+  const tree=(x,y,c)=>`<rect x="${x-7}" y="${y-50}" width="14" height="50" fill="#7a4a1f"/><circle cx="${x-20}" cy="${y-66}" r="26" fill="${c}"/><circle cx="${x+20}" cy="${y-68}" r="26" fill="${c}"/><circle cx="${x}" cy="${y-90}" r="28" fill="${c}"/>`;
+  if(kind==='sky'){s+=`<circle cx="880" cy="70" r="40" fill="#ffe36b"/><path d="M0 400q250-20 500 0t500 0V460H0z" fill="#9bd16b"/><path d="M0 430h1000" stroke="#6fae4a" stroke-width="4"/><g class="mgscroll">`;
+    for(let x=-100;x<2200;x+=300)s+=P.cloud(x,60+((x/300)%3+3)%3*70,.6+((x/100)%2)*.2);
+    for(let x=0;x<2200;x+=160)s+=`<rect x="${x}" y="412" width="70" height="16" rx="4" fill="${['#e9c46a','#57cc99','#c58a2c'][(x/160)%3]}" stroke-width="3"/>`;
+    return s+`</g></g>`}
+  s+=kind==='warm'?`<circle cx="860" cy="180" r="40" fill="#ffb703"/>`:`<circle cx="860" cy="74" r="36" fill="#ffe36b"/>${P.cloud(140,40,.6)}`;
+  const ground=kind==='fall'?'#c9b458':kind==='field'?'#e9c46a':'#7cc85a';
+  const hz=kind==='lake'?300:230;s+=`<path d="M0 ${hz}q250-30 500-6t500-4V460H0z" fill="${ground}"/><g class="mgscroll">`;
+  if(kind==='fall')s+=tree(90,250,'#f77f00')+tree(300,236,'#e63946')+tree(720,236,'#ffb703')+tree(930,250,'#f4a261')+[[160,320],[420,300],[600,360],[860,330],[250,400]].map(([x,y],i)=>`<path d="M${x} ${y}l10-8 10 8-10 8z" fill="${['#f77f00','#e63946','#ffb703'][i%3]}" stroke-width="3"/>`).join('');
+  if(kind==='field')s+=P.barn(860,236,.6)+[...Array(8).keys()].map(i=>`<path d="M${40+i*120} 470l40-200" fill="none" stroke="#c58a2c" stroke-width="5"/>`).join('');
+  if(kind==='lake'||kind==='warm')s+=`<path d="M60 350q440-50 880 0 40 50-60 95H120q-110-30-60-95z" fill="#4cc9f0"/><path d="M220 390q20-8 40 0M520 415q20-8 40 0M760 385q20-8 40 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`+[[40,360],[960,370]].map(([x,y])=>`<path d="M${x} ${y}v-60M${x+12} ${y}v-46M${x-12} ${y}v-40" stroke="#4e9a2b" stroke-width="6"/><ellipse cx="${x}" cy="${y-66}" rx="6" ry="14" fill="#8a5a2b" stroke-width="3"/>`).join('');
+  if(kind==='warm')s+=[[180,300],[820,290],[640,300]].map(([x,y])=>`<path d="M${x} ${y}l8-26 8 26 8-20 8 20" fill="#4e9a2b"/>`).join('')+P.flower(300,300,.5)+P.flower(720,296,.5);
+  return s+`</g></g>`}
+const GV=[[70,40],[60,31],[60,49],[50,22],[50,58],[40,13],[40,67]];
+function gvPut(put,s,extra=i=>'',order){return GV.map((p,i)=>{const [x,y]=GV[order?order[i]:i];return put(GOOSE,x,y,s,extra(i))}).join('')}
+JRN.jGeese={hero:GOOSE,line:'#8a3b2a',bg:skyBg,badge:'🏅 Goose Hero!',
+ stops:[['🍁','Canada'],['💧','Big Lake'],['🌽','Farm Field'],['☀️','Warm South']],
+ steps:[
+  {stop:0,bg:'fall',say:['This is Canada. It is fall, and the leaves are turning orange and red.','Soon the ponds will freeze and snow will cover the grass.','The goose families need to fly south to find food. Tap each goose to flap its wings and get ready!'],act:'flap'},
+  {stop:0,bg:'fall',say:['Geese fly together in a big V shape, like the letter V.','Flying in a V makes the long trip easier for everybody.','Tap the geese to make a V in the sky!'],act:'vee'},
+  {stop:0,bg:'sky',say:['Up, up and away! Let\'s fly south.','Tap the Fly button to flap and fly.'],act:'fly'},
+  {stop:1,bg:'sky',say:['The goose at the front of the V works the hardest.','So the geese take turns! When the leader gets tired, it moves to the back to rest.','Tap the shiny leader goose to give it a rest.'],act:'lead'},
+  {stop:1,bg:'sky',say:['Geese honk while they fly. Honk, honk!','Honking helps the family stay together and cheer each other on.','Tap each goose to honk!'],act:'honk'},
+  {stop:1,bg:'lake',say:['Time for a rest at a big lake.','Geese stop at lakes and ponds to rest, drink and splash.','Tap each goose to land on the water. Splash!'],act:'land'},
+  {stop:2,bg:'field',say:['Look, a farm field! The geese are hungry.','Geese like to eat grass, seeds and leftover corn.','Tap the corn to feed the geese.'],act:'corn'},
+  {stop:2,bg:'sky',say:['Everybody is full and strong. Let\'s keep flying south!','Tap the Fly button.'],act:'fly'},
+  {stop:3,bg:'warm',say:['Hooray! We made it to the warm south!','Here the water does not freeze, so there is food all winter long.','In spring the geese fly all the way back north, and fluffy baby goslings hatch. You are a goose journey hero!'],act:'end'}],
+ build(S,put,W){const st=$('gArea').querySelector('.mgstage');if(st)st.classList.toggle('mgsky',['vee','fly','lead','honk','land'].includes(S.act));
+  if(S.act==='flap')return [[8,74],[30,80],[54,74],[76,80]].map(([x,y],i)=>put(W,x,y,1.1,'fl'+i)).join('');
+  if(S.act==='vee')return GV.map(([x,y],i)=>`<button class="mgspot" data-mg="v${i}" style="left:${x}%;top:${y}%" aria-label="Spot"></button>`).join('')+GV.map((_,i)=>put(W,3+i*13,88,.8,'g'+i)).join('');
+  if(S.act==='fly'){$('mgBar').innerHTML=`<button class="zb mic ready" data-mg="fly">🪽 Fly!</button><div class="mgprog"><i id="mgProg"></i></div>`;return gvPut(put,.8)}
+  if(S.act==='lead'){mg.ord=[0,1,2,3,4,5,6];return gvPut(put,.8,i=>'ld'+i).replace('data-mg="ld0"','data-mg="ld0" data-lead="1"').replace('class="mga"','class="mga lead"')}
+  if(S.act==='honk')return [[14,40],[34,58],[52,34],[70,56],[86,38]].map(([x,y],i)=>put(W,x,y,.9,'hk'+i)).join('');
+  if(S.act==='land')return [[10,20],[32,30],[56,18],[78,28]].map(([x,y],i)=>put(W,x,y,.9,'ln'+i)).join('');
+  if(S.act==='corn'){mg.wh=[[8,62],[38,70],[68,62]];return mg.wh.map(([x,y])=>put(W,x,y,1.1)).join('')+[[22,34],[52,32],[84,36],[28,82],[58,84],[88,80]].map(([x,y],i)=>`<button class="mgkrill" data-mg="c${i}" style="left:${x}%;top:${y}%" aria-label="Corn">🌽</button>`).join('')}
+  if(S.act==='end'){$('mgBar').innerHTML=`<div class="mgbadge">${this.badge}</div><button class="zb" data-mg="again">🔁 Go again</button>`;return [[6,70,1],[22,80,.55],[32,78,.55],[48,70,1],[64,80,.55],[78,70,1]].map(([x,y,s])=>put(W,x,y,s)).join('')}
+  return null},
+ tap(S,v,b,herd){const J=this,done=()=>{b.dataset.done=1;mg.count++};
+  const honk=(el,txt='Honk!')=>{const t=document.createElement('div');t.className='mghonk';t.textContent=txt;t.style.left=`calc(${el.style.left} + 6%)`;t.style.top=`calc(${el.style.top} - 12%)`;herd.appendChild(t);setTimeout(()=>t.remove(),1400)};
+  if(S.act==='flap'&&v.startsWith('fl')&&!b.dataset.done){done();b.classList.add('flap');honk(b,'Flap!');
+    if(mg.count<4)migSay([['Flap, flap!','Strong wings!','Flap, flap, flap!'][mg.count-1]]);else migGood('Everybody is ready to fly!',true);return true}
+  if(S.act==='vee'&&(v.startsWith('g')||v.startsWith('v'))&&!b.dataset.done){
+    const g=v.startsWith('g')?b:[...herd.querySelectorAll('.mga')].find(x=>!x.dataset.done);if(!g)return true;
+    const n=mg.count,[x,y]=GV[n];g.dataset.done=1;mg.count++;g.style.left=x+'%';g.style.top=y+'%';const sp=herd.querySelector(`[data-mg="v${n}"]`);if(sp){sp.dataset.done=1;sp.classList.add('done')}
+    if(audio()){ac.resume();one({n:1,d:.25,fl:['bandpass',1200,1]},ac.currentTime+.02,.25,.3,1)}
+    if(mg.count<7)migSay([['One!','Two!','Three!','Four!','Five!','Six!'][mg.count-1]]);else{gTimers.push(setTimeout(()=>{if(mg&&J.steps[mg.step]===S)migGood('Seven geese! Look, a big V in the sky!',true)},900))}return true}
+  if(S.act==='fly'&&v==='fly'){mg.count++;$('mgProg').style.width=Math.min(100,mg.count*20)+'%';herd.classList.remove('step');void herd.offsetWidth;herd.classList.add('step');
+    const sc=document.querySelector('.mgscroll');if(sc)sc.setAttribute('transform',`translate(${-mg.count*120} 0)`);if(audio()){ac.resume();for(let i=0;i<2;i++)one({n:1,d:.18,fl:['lowpass',700,1]},ac.currentTime+.02+i*.22,.18,.35,1)}
+    if(mg.count===1)migSay(['Flap, flap, fly!']);if(mg.count>=5){b.disabled=true;migGood(mg.step<4?'Great flying! We are far away from home now.':'Look down! We made it to the warm south!',true)}return true}
+  if(S.act==='lead'&&b.dataset.lead){const bs=[...herd.querySelectorAll('.mga')];mg.count++;
+    mg.ord=mg.ord.map(p=>p===0?6:p-1);bs.forEach((x,i)=>{const [px,py]=GV[mg.ord[i]];x.style.left=px+'%';x.style.top=py+'%';x.classList.toggle('lead',mg.ord[i]===0);if(mg.ord[i]===0)x.dataset.lead=1;else delete x.dataset.lead});
+    if(mg.count<3)migSay([['Rest time! A new goose is the leader.','Thank you! Next leader, your turn!'][mg.count-1]]);else{bs.forEach(x=>{x.classList.remove('lead');delete x.dataset.lead});migGood('Taking turns is what good friends do!',true)}return true}
+  if(S.act==='honk'&&v.startsWith('hk')&&!b.dataset.done){done();honk(b);b.classList.add('flap');
+    if(mg.count<5)migSay([['Honk!','Honk, honk!','Honk!','Honk, honk, honk!'][mg.count-1]]);else migGood('Honk, honk! The whole family is together.',true);return true}
+  if(S.act==='land'&&v.startsWith('ln')&&!b.dataset.done){done();const i=+v.slice(2);b.style.top=(76+(i%2)*6)+'%';b.style.left=(16+i*20)+'%';
+    gTimers.push(setTimeout(()=>{const sp=document.createElement('div');sp.className='mgspout';sp.textContent='💦';sp.style.left=`calc(${b.style.left} + 5%)`;sp.style.top=b.style.top;herd.appendChild(sp);setTimeout(()=>sp.remove(),1400);if(audio()){ac.resume();one({n:1,d:.4,fl:['bandpass',900,1]},ac.currentTime+.02,.4,.45,1)}},900));
+    if(mg.count<4)migSay([['Splash!','Splish, splash!','Splash down!'][mg.count-1]]);else migGood('Everybody landed! Time for a nice rest.',true);return true}
+  if(S.act==='corn'&&v.startsWith('c')&&!b.dataset.done){done();const i=+v.slice(1),[x,y]=mg.wh[i%3];b.style.left=(x+9)+'%';b.style.top=y+'%';b.classList.add('gone');
+    const w=herd.querySelectorAll('.mga')[i%3];gTimers.push(setTimeout(()=>{if(w){w.classList.remove('jump');void w.offsetWidth;w.classList.add('jump')}if(audio()){ac.resume();for(let j=0;j<3;j++)one({n:1,d:.05,fl:['bandpass',2000,2]},ac.currentTime+.02+j*.12,.05,.3,1)}},600));
+    if(mg.count<6)migSay([['Peck, peck!','Yum!','Crunchy corn!','Peck!','More please!'][mg.count-1]]);else migGood('Six! The geese are full and strong.',true);return true}
+  return false}};
 function jrStep(J){
   const S=J.steps[mg.step],A=$('gArea');mg.busy=true;mg.count=0;
   A.innerHTML=`<div class="mg jr">${jrMap(J,S.stop)}<div class="mgstage"><svg class="mgbg" viewBox="0 0 1000 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${J.bg(S.bg)}</svg><div class="mgherd" id="mgHerd"></div><div class="mgsay" id="mgSay"></div></div><div class="mgbar" id="mgBar"></div></div>`;
@@ -3744,6 +3824,7 @@ function jrStep(J){
   else if(S.act==='calf'){h=[[8,54],[40,66],[70,52]].map(([x,y],i)=>put(W,x,y,1.15,'mom'+i)).join('')}
   else if(S.act==='breach'){h=[[8,66],[30,56],[54,68],[76,58]].map(([x,y],i)=>put(W,x,y,1,'br'+i)).join('')}
   else if(S.act==='end'){h=[[6,60,1],[22,72,.55],[40,58,1],[56,70,.55],[72,60,1],[86,74,.55]].map(([x,y,s])=>put(W,x,y,s)).join('');$('mgBar').innerHTML=`<div class="mgbadge">${J.badge}</div><button class="zb" data-mg="again">🔁 Go again</button>`}
+  if(J.build){const hb=J.build(S,put,W);if(hb!=null)h=hb}
   $('mgHerd').innerHTML=h;
   migSay(S.say,()=>{if(!mg||J.steps[mg.step]!==S)return;mg.busy=false;if(S.act==='end'){celebrate();addStar()}else jrFade()});
 }
@@ -3753,6 +3834,7 @@ function jrTap(J,b){const v=b.dataset.mg||'',S=J.steps[mg.step];jrFade();
   if(v==='again'){mg.step=0;jrStep(J);return}
   if(b.classList.contains('mga')&&audio()&&S.act!=='sing'){ac.resume();call(byKey(b.querySelector('use').getAttribute('href').slice(4).replace('-',':')).a,ac.currentTime+.02,{gain:.5,short:true})}
   const herd=$('mgHerd');
+  if(J.tap&&J.tap(S,v,b,herd))return;
   if(S.act==='krill'&&v.startsWith('k')&&!b.dataset.done){b.dataset.done=1;mg.count++;const i=+v.slice(1),[x,y]=mg.wh[i%3];b.style.left=(x+9)+'%';b.style.top=y+'%';b.classList.add('gone');
     const w=herd.querySelectorAll('.mga')[i%3];gTimers.push(setTimeout(()=>{if(w){w.classList.remove('jump');void w.offsetWidth;w.classList.add('jump')}if(audio()){ac.resume();one({w:'sine',f:[300,120]},ac.currentTime+.02,.25,.4,1)}},600));
     if(mg.count<6)migSay([['Gulp!','Yum!','Gulp, gulp!','Yummy krill!','More please!'][mg.count-1]]);else migGood('Six! The whales are full and strong now.',true);return}
