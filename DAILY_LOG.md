@@ -20,3 +20,4 @@
 - 2026-12-14: Great Migration: animated wildebeest, zebras, gazelles and lions gallop left to right in front of the photos (legs move, bodies bounce, dust kicks up); tap one to meet it.
 - 2026-12-15: Daily Fun: Match Pairs memory game (flip two cards to find twins; farm, safari, sea, dino, Halloween or vehicle cards; 6, 8 or 12 cards; animals make their sound and names are spoken; gentle try-again, no timer).
 - 2026-12-16: Big Journeys: Goose Journey (Canada geese fly south for winter: flap to get ready, make a V, fly, take turns leading, honk, land on a lake, eat corn in a field, reach the warm south). New Canada goose character (Woods group).
+- 2026-12-17: Daily Fun: Feelings game (how does the friend feel? 6 cartoon faces: happy, sad, angry, scared, surprised, sleepy, with Chinese words and kind tips; How do I feel? mode with a breathe-with-me bubble). Why? Why?: new Winter topic (why it is cold, seeing your breath, trees losing leaves, birds flying south).

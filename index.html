@@ -704,6 +704,31 @@ h1{font:700 clamp(34px,5.4vw,54px)/1.05 Fredoka,system-ui,sans-serif;letter-spac
 .mmt[aria-pressed="true"]{background:#ffd23f;transform:translateY(2px);box-shadow:0 2px 0 var(--o)}
 .mmt.sz{font:700 20px Fredoka,sans-serif;color:var(--o);padding:0 12px}
 .mmsep{width:10px}
+.ff{position:absolute;inset:0;container-type:size;display:flex;flex-direction:column;align-items:center;gap:10px;padding:clamp(70px,11vh,92px) 16px 14px}
+.ffbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.fft{min-height:64px;border:4px solid var(--o);border-radius:18px;background:#fff;box-shadow:0 4px 0 var(--o);font:700 22px Fredoka,sans-serif;color:var(--o);cursor:pointer;padding:0 18px}
+.fft[aria-pressed="true"]{background:#ffd23f;transform:translateY(2px);box-shadow:0 2px 0 var(--o)}
+.ffst{position:relative;flex:1;min-height:0;width:100%;max-width:960px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;align-content:center;gap:6px 18px;background:#fffaf0;border:5px solid var(--o);border-radius:24px;box-shadow:0 6px 0 var(--o);padding:10px 16px;overflow:hidden}
+.ffpal{border:0;background:none;padding:0;cursor:pointer;width:clamp(72px,24cqh,170px);height:clamp(72px,24cqh,170px);-webkit-tap-highlight-color:transparent}
+.ffpal svg{width:100%;height:100%;animation:breathe 2.4s ease-in-out infinite}
+.ffpal.hop svg{animation:ffhop .6s ease-out}
+.ffsit{font-size:clamp(48px,15cqh,104px);line-height:1;animation:wbob 2.4s ease-in-out infinite}
+.ffbub{width:clamp(60px,16cqh,120px);height:clamp(60px,16cqh,120px);animation:mmpop .5s ease-out}
+.ffbub svg{width:100%;height:100%}
+.fftx{flex:1 1 280px;max-width:520px;text-align:center;font:700 clamp(20px,4.6cqh,32px) Fredoka,sans-serif;color:var(--o)}
+.fftx small{display:block;font:700 clamp(16px,2vw,20px) Nunito,sans-serif;color:#6b5a48}
+.ffdots{position:absolute;top:8px;right:12px;display:flex;gap:6px}.ffdots i{width:14px;height:14px;border-radius:50%;border:3px solid var(--o);background:#fff}.ffdots i.on{background:#57cc99}.ffdots i.now{background:#ffd23f}
+.fffaces{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;width:100%;max-width:980px}
+.ffb{min-height:64px;border:4px solid var(--o);border-radius:20px;background:#fff;box-shadow:0 5px 0 var(--o);cursor:pointer;display:flex;flex-direction:column;align-items:center;padding:6px 4px;-webkit-tap-highlight-color:transparent}
+.ffb svg{width:clamp(44px,min(11cqw,15cqh),110px);height:clamp(44px,min(11cqw,15cqh),110px)}
+.ffb b{font:700 clamp(17px,2vw,22px) Fredoka,sans-serif;color:var(--o)}.ffb small{font:700 15px Nunito,sans-serif;color:#6b5a48}
+.ffb.right{background:#c7f0d8;transform:scale(1.06)}.ffb.wig{animation:wig .5s ease-in-out}.ffb.hop svg{animation:ffhop .6s ease-out}
+.ffbr{min-height:64px;border:4px solid var(--o);border-radius:999px;background:#bfe9ff;box-shadow:0 4px 0 var(--o);font:700 22px Fredoka,sans-serif;color:var(--o);cursor:pointer;padding:0 22px}
+.ffball{width:clamp(70px,20cqh,140px);height:clamp(70px,20cqh,140px);border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#a8e6ff 60%,#4cc9f0);border:5px solid var(--o);transition:transform 3.5s ease-in-out;transform:scale(.6);display:flex;align-items:center;justify-content:center;font-size:44px}
+.ffball.in{transform:scale(1.25)}
+.ffdone{position:absolute;inset:0;margin:auto;width:max-content;height:max-content;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:clamp(40px,14cqh,80px);line-height:1;background:#fff;border:5px solid var(--o);border-radius:28px;padding:14px 32px;box-shadow:0 8px 0 var(--o);z-index:5}
+.ffdone b{font:700 30px Fredoka,sans-serif;color:var(--o)}
+@keyframes ffhop{30%{transform:translateY(-18px) scale(1.06)}60%{transform:translateY(0) scale(.97)}}
 .mmsay{font:700 clamp(20px,2.6vw,28px) Fredoka,sans-serif;color:var(--o);background:#fff;border:4px solid var(--o);border-radius:18px;padding:4px 18px;min-height:46px;text-align:center}
 .mmsay.pop{animation:mmpop .4s ease-out}
 @keyframes mmpop{0%{transform:scale(.8)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
@@ -1401,7 +1426,7 @@ const LAYOUT={
 const WORLD={...LAYOUT.l};
 function useLayout(m){const L=LAYOUT[m],slots=Object.values(L.at);Object.assign(WORLD,L);WORLD.at={...L.at};
   COUNTRIES.forEach((c,i)=>WORLD.at[c.id]=slots[i]);
-  const ep=m==='p'?[[440,560],[1200,560],[440,1580],[1200,1580]]:[[600,480],[1640,480],[600,1210],[1640,1210]];EGGI.forEach((e,i)=>WORLD.at[e.id]=ep[i]);const gp=m==='p'?[[300,420],[820,420],[1340,420],[300,1100],[820,1100],[1340,1100],[820,1780]]:[[330,470],[880,470],[1420,470],[1960,470],[600,1200],[1150,1200],[1700,1200]];GAMES.forEach((g,i)=>WORLD.at[g.id]=gp[i]);PUZZLES.forEach((g,i)=>WORLD.at[g.id]=gp[i]);ZHL.forEach((g,i)=>WORLD.at[g.id]=gp[i]);WHYC.forEach((g,i)=>WORLD.at[g.id]=gp[i]);DAILY.forEach((g,i)=>WORLD.at[g.id]=(DAILY.length<=7?gp:slots)[i]);WORLD.at.castle=m==='p'?[L.w/2,L.h*.28]:[L.w*.28,L.h/2-60];WORLD.at.ship=m==='p'?[L.w/2,L.h*.68]:[L.w*.72,L.h/2-40];WORLD.at.myfarm=[L.w/2,L.h/2-60];WORLD.at.mc3d=[L.w/2,L.h/2-60];{const n=MIGJ.length,cols=m==='p'?(n<=2?1:2):Math.min(n,3),rows=Math.ceil(n/cols);MIGJ.forEach((g,i)=>WORLD.at[g.id]=n===1?[L.w/2,L.h/2-60]:[L.w*((i%cols)+.5)/cols,L.h*(Math.floor(i/cols)+.5)/rows-40])}}
+  const ep=m==='p'?[[440,560],[1200,560],[440,1580],[1200,1580]]:[[600,480],[1640,480],[600,1210],[1640,1210]];EGGI.forEach((e,i)=>WORLD.at[e.id]=ep[i]);const gp=m==='p'?[[300,420],[820,420],[1340,420],[300,1100],[820,1100],[1340,1100],[820,1780]]:[[330,470],[880,470],[1420,470],[1960,470],[600,1200],[1150,1200],[1700,1200]];GAMES.forEach((g,i)=>WORLD.at[g.id]=gp[i]);PUZZLES.forEach((g,i)=>WORLD.at[g.id]=gp[i]);ZHL.forEach((g,i)=>WORLD.at[g.id]=gp[i]);WHYC.forEach((g,i)=>WORLD.at[g.id]=(WHYC.length<=7?gp:slots)[i]);DAILY.forEach((g,i)=>WORLD.at[g.id]=(DAILY.length<=7?gp:slots)[i]);WORLD.at.castle=m==='p'?[L.w/2,L.h*.28]:[L.w*.28,L.h/2-60];WORLD.at.ship=m==='p'?[L.w/2,L.h*.68]:[L.w*.72,L.h/2-40];WORLD.at.myfarm=[L.w/2,L.h/2-60];WORLD.at.mc3d=[L.w/2,L.h/2-60];{const n=MIGJ.length,cols=m==='p'?(n<=2?1:2):Math.min(n,3),rows=Math.ceil(n/cols);MIGJ.forEach((g,i)=>WORLD.at[g.id]=n===1?[L.w/2,L.h/2-60]:[L.w*((i%cols)+.5)/cols,L.h*(Math.floor(i/cols)+.5)/rows-40])}}
 /* Special islands: they borrow animals from every other island */
 const SPECIAL={
  stampede:{id:'stampede',name:'Stampede Island',blurb:'Pick a herd and run together',max:Infinity,def:['farm:5','safari:3','safari:1','ice:5','stone:2','farm:0'],
@@ -2671,12 +2696,12 @@ const spr=(key,cls='')=>{const x=byKey(key);return `<svg class="${cls}" viewBox=
 function renderG(){
   const g=GAME[state.gId];gClear();
   $('gStage').style.background=`linear-gradient(${g.sky[0]},${g.sky[1]})`;
-  $('gName').innerHTML=`${g.name}<span>${g.hint}</span>`;$('gArea').innerHTML='';$('gArea').className='garea '+g.id+(PZ[g.id]?' pzarea':'')+(ZH[g.id]||WHY[g.id]||MIG[g.id]||g.id==='dBlocks'||g.id==='dSort'||g.id==='dFind'||g.id==='dAqua'||g.id==='dGnu'||g.id==='dMatch'?' flat':'');$('gArea').style.background=ZH[g.id]||WHY[g.id]||MIG[g.id]||g.id==='dBlocks'||g.id==='dSort'||g.id==='dFind'||g.id==='dAqua'||g.id==='dGnu'||g.id==='dMatch'?`linear-gradient(${g.sky[0]},${g.sky[1]})`:'';
+  $('gName').innerHTML=`${g.name}<span>${g.hint}</span>`;$('gArea').innerHTML='';$('gArea').className='garea '+g.id+(PZ[g.id]?' pzarea':'')+(ZH[g.id]||WHY[g.id]||MIG[g.id]||g.id==='dBlocks'||g.id==='dSort'||g.id==='dFind'||g.id==='dAqua'||g.id==='dGnu'||g.id==='dMatch'||g.id==='dFeel'?' flat':'');$('gArea').style.background=ZH[g.id]||WHY[g.id]||MIG[g.id]||g.id==='dBlocks'||g.id==='dSort'||g.id==='dFind'||g.id==='dAqua'||g.id==='dGnu'||g.id==='dMatch'||g.id==='dFeel'?`linear-gradient(${g.sky[0]},${g.sky[1]})`:'';
   if(PZ[g.id]){startPuzzle();return}
   if(ZH[g.id]){startZh();return}
   if(MIG[g.id]){startMig(g.id);return}
   if(WHY[g.id]){startWhy();return}
-  if(DF[g.id]){({dMonster:startMonster,dTrain:startTrain,dBlocks:startBlocks,dSort:startSort,dFind:startFind,dAqua:startAqua,dGnu:startGnu,dMatch:startMatch})[g.id]();return}
+  if(DF[g.id]){({dMonster:startMonster,dTrain:startTrain,dBlocks:startBlocks,dSort:startSort,dFind:startFind,dAqua:startAqua,dGnu:startGnu,dMatch:startMatch,dFeel:startFeel})[g.id]();return}
   ({gBubble:startBubbles,gPeek:startPeek,gShadow:startShadow,gPiano:startPiano,gMath:startMath,gABC:startABC,gRoll:startRoll})[g.id]();
 }
 /* Roll the Ball: push an animal ball along a track, level by level */
@@ -3079,9 +3104,14 @@ const WHYC=[
   {q:'Why do things fall down?',a:['The Earth pulls everything towards it. This pull is called gravity.','When you drop a ball, gravity pulls it down to the ground.','Gravity keeps our feet on the ground, too!'],sc:[['🍎',30,10,60,'fall'],['⚽',60,10,60,'fall'],['🌍',40,65,100,'spin']],quiz:{q:'If you drop a ball, it goes…',o:['⬇️','⬆️'],a:0,why:'Down! Gravity pulls it.'}},
   {q:'Why do boats float?',a:['A boat pushes the water out of the way.','The water pushes back up on the boat.','The boat is hollow and full of air, so the water can hold it up!'],bg:'linear-gradient(#a8dcff 0 55%,#4cc9f0 55%)',sc:[['⛵',35,30,110,'bob'],['🪨',75,70,50,'fall'],['🐟',20,75,40,'drift']],quiz:{q:'Which one will float?',o:['🦆','🪨'],a:0}},
   {q:'What does a magnet do?',a:['A magnet is a special stone or metal that can pull some things to it.','It pulls iron things, like paper clips and nails.','It does not pull wood, paper or plastic.'],sc:[['🧲',30,35,100,'wiggle'],['📎',62,30,40,'drift'],['📎',70,55,36,'drift'],['🪵',80,75,40,'']],quiz:{q:'Which one will the magnet pull?',o:['📎','🧸'],a:0}},
-  {q:'Push or pull?',a:['When you open a drawer, you pull it towards you.','When you kick a ball, you push it away.','Pushes and pulls make things move!'],sc:[['⚽',25,45,70,'drift'],['🦶',10,55,50,'wiggle'],['🚪',70,30,90,''],['🛒',50,70,50,'drift']],quiz:{q:'Kicking a ball is a…',o:['👉','👈'],a:0,why:'Push!'}}]}];
-const WPAL=[['#3a4fa8','#1b2a6b'],['#57cc99','#2a7a55'],['#ff8fab','#c75a78'],['#4cc9f0','#1f6f8b'],['#f4a261','#a0582a'],['#9b5de5','#5a2a9a'],['#ffd23f','#a87d00']];
-const WG=['#cdd7ff','#c7f0d8','#ffd1e8','#cfeeff','#ffe0c2','#e3d7ff','#fff0b3'];
+  {q:'Push or pull?',a:['When you open a drawer, you pull it towards you.','When you kick a ball, you push it away.','Pushes and pulls make things move!'],sc:[['⚽',25,45,70,'drift'],['🦶',10,55,50,'wiggle'],['🚪',70,30,90,''],['🛒',50,70,50,'drift']],quiz:{q:'Kicking a ball is a…',o:['👉','👈'],a:0,why:'Push!'}}]},
+ {id:'wWinter',name:'Winter',e:'⛄',bg:'linear-gradient(#cfe8ff,#ffffff)',qs:[
+  {q:'Why is it cold in winter?',a:['The Earth is a little bit tilted, like a leaning top.','In winter, our part of the Earth leans away from the sun, so the sunshine is weaker.','The days are short and the nights are long, so there is less time for the sun to warm us up. Brrr!'],bg:'linear-gradient(#bcd9f5,#f2f8ff)',sc:[['🌍',38,30,110,'spin'],['☀️',8,12,70,'pulse'],['❄️',75,10,34,'fall'],['❄️',88,20,28,'fall'],['🧣',75,68,56,'wiggle']],quiz:{q:'What do we wear when it is cold?',o:['🧣','🩳'],a:0,why:'A warm scarf!'}},
+  {q:'Why can I see my breath when it is cold?',a:['The air you breathe out is warm, and it has tiny bits of water in it that you cannot see.','When your warm breath meets the cold air, the water turns into lots of teeny tiny drops.','All the drops together make a little cloud. You made a cloud!'],bg:'linear-gradient(#a9c7e8,#eef5ff)',sc:[['🧒',22,35,110,''],['💨',52,36,70,'drift'],['☁️',72,26,60,'float'],['❄️',85,10,30,'fall']],quiz:{q:'Your breath on a cold day makes a little…',o:['☁️','🔥'],a:0,why:'A little cloud!'}},
+  {q:'Why do some trees lose their leaves?',a:['In autumn, many leaves turn yellow, orange and red, then float down to the ground.','In winter the tree rests, like a long sleep. Without leaves, it saves water and keeps safe from snow.','In spring, brand new green leaves grow again!'],bg:'linear-gradient(#ffe2b8,#fff8ec)',sc:[['🌳',35,30,130,''],['🍂',25,15,40,'fall'],['🍁',60,10,40,'fall'],['🍂',70,20,34,'fall'],['🌸',80,70,46,'bob']],quiz:{q:'When do new leaves grow?',o:['🌸','❄️'],a:0,why:'In spring!'}},
+  {q:'Why do some birds fly away in winter?',a:['In winter, ponds freeze, and bugs and seeds are hard to find.','So birds like geese fly far away to warm places where there is lots of food.','In spring, they fly all the way back home. What a big journey!'],bg:'linear-gradient(#a8dcff,#fff3d6)',sc:[['🦆',20,20,60,'drift'],['🦆',38,30,50,'drift'],['🦆',56,22,50,'drift'],['🧊',15,72,50,''],['☀️',80,60,70,'pulse']],quiz:{q:'Where do the geese fly in winter?',o:['☀️','🧊'],a:0,why:'Somewhere warm!'}}]}];
+const WPAL=[['#3a4fa8','#1b2a6b'],['#57cc99','#2a7a55'],['#ff8fab','#c75a78'],['#4cc9f0','#1f6f8b'],['#f4a261','#a0582a'],['#9b5de5','#5a2a9a'],['#ffd23f','#a87d00'],['#7ab8e8','#2f5f8f']];
+const WG=['#cdd7ff','#c7f0d8','#ffd1e8','#cfeeff','#ffe0c2','#e3d7ff','#fff0b3','#e6f3ff'];
 WHYC.forEach((c,i)=>{Object.assign(c,{ground:WG[i],edge:'#fffaf0',sky:['#fff2d6','#fffaf0'],pad:WPAL[i],hint:'Tap Tell me! to find out.'});
   MINI[c.id]=`<g font-family="Fredoka,sans-serif" text-anchor="middle"><text x="-55" y="0" font-size="110">${c.e}</text><text x="75" y="-6" font-size="100" font-weight="700" fill="#ffd23f" stroke="${O}" stroke-width="4" paint-order="stroke">?</text></g>`});
 const WHY=Object.fromEntries(WHYC.map(c=>[c.id,c]));Object.assign(GAME,WHY);
@@ -3095,6 +3125,7 @@ const DAILY=[
  {id:'dFind',name:'Find it!',ground:'#cde7ff',edge:'#f0f8ff',sky:['#d7efff','#f4fbff'],pad:['#4cc9f0','#1f6f8b'],hint:'Listen, then tap the right one!'},
  {id:'dSort',name:'Sort it!',ground:'#ffe0c2',edge:'#fff6ec',sky:['#ffe9c7','#fff8ec'],pad:['#ff8fab','#c75a78'],hint:'Tap the group it belongs to.'},
  {id:'dMatch',name:'Match Pairs',ground:'#c7f0d8',edge:'#f0fff6',sky:['#bff0d6','#f2fff8'],pad:['#57cc99','#2a7a55'],hint:'Flip two cards. Can you find the twins?'},
+ {id:'dFeel',name:'Feelings',ground:'#ffe6a8',edge:'#fff8e6',sky:['#ffeeb8','#fffaf0'],pad:['#f4a261','#a0582a'],hint:'How do they feel? Tap a face.'},
  {id:'dBlocks',name:'Block World',ground:'#86c45a',edge:'#c9e9a8',sky:['#8fd3ff','#dff5ff'],pad:['#6cc24a','#3f7a2a'],hint:'Pick a block or an animal, then tap the world.'}];
 const DF=Object.fromEntries(DAILY.map(g=>[g.id,g]));Object.assign(GAME,DF);
 MINI.dMonster=`<g transform="translate(-60 -130) scale(.62)">${''}<ellipse cx="100" cy="120" rx="80" ry="74" fill="#9b5de5" stroke="${O}" stroke-width="7"/><circle cx="100" cy="88" r="28" fill="#fff" stroke="${O}" stroke-width="6"/><circle cx="104" cy="92" r="12" fill="${O}"/><ellipse cx="100" cy="146" rx="34" ry="20" fill="#3a1450" stroke="${O}" stroke-width="6"/></g><g font-family="Fredoka,sans-serif" font-weight="700" font-size="64" text-anchor="middle" stroke="${O}" stroke-width="4" paint-order="stroke"><text x="130" y="-14" fill="#ffd23f">3</text></g><text x="-150" y="-10" font-size="50" text-anchor="middle">🍎</text>`;
@@ -3216,6 +3247,84 @@ function mmWin(nm){mm.done=true;addStar();
   gTimers.push(setTimeout(()=>{if(!mm||state.gId!=='dMatch')return;celebrate();
     $('gArea').querySelector('.mm').insertAdjacentHTML('beforeend',`<div class="mmdone"><span class="big">🏆</span><b>You found all the pairs!</b><button class="mmagain" data-d="mmagain">🔄 Play again</button></div>`);
     talk([{t:`${nm} and ${nm.toLowerCase()}! A match!`,lang:'en-US'},{t:'You found all the pairs! What a great memory!',lang:'en-US'}],()=>{if(state.gId==='dMatch')awardShow()})},700))}
+/* Feelings: name the feeling in a little story (one face per feeling), or tap how YOU feel today and get a kind tip.
+   No timer, no losing; a wrong face just wiggles. Calm breathing bubble for big feelings. */
+const FFE={
+ happy:{n:'Happy',zh:'开心',c:'#ffd23f',tip:'When we feel happy, we smile and laugh. Let us do a happy dance!'},
+ sad:{n:'Sad',zh:'难过',c:'#8fd0ff',tip:'When we feel sad, a big hug can help. It is okay to cry.'},
+ angry:{n:'Angry',zh:'生气',c:'#ff8a7a',tip:'When we feel angry, we can stop and take a big slow breath.'},
+ scared:{n:'Scared',zh:'害怕',c:'#cdb4ff',tip:'When we feel scared, we can hold a grown-up\u2019s hand. You are safe.'},
+ surprised:{n:'Surprised',zh:'惊讶',c:'#ffbf70',tip:'Surprised means something happened that we did not expect. Wow!'},
+ sleepy:{n:'Sleepy',zh:'困',c:'#b9e3c6',tip:'When we feel sleepy, it is time to rest. Night night!'}};
+const FFK=Object.keys(FFE);
+/* [feeling, picture, story ({n} = friend's name), other feelings that are also fine] */
+const FFS=[
+ ['happy','🎂','{n} got a big birthday cake!'],['happy','🛝','{n} is playing in the park with friends!'],['happy','🐶','{n} got a new puppy to play with!'],
+ ['sad','🍦','Oh no! {n} dropped the ice cream on the ground.'],['sad','🎈','Oh no! {n}\u2019s red balloon floated far away.'],['sad','👋','{n}\u2019s best friend had to go home.'],
+ ['angry','🧱','Someone knocked down {n}\u2019s tall block tower.'],['angry','🧸','Someone grabbed {n}\u2019s toy without asking.'],
+ ['scared','⛈️','Boom! A loud thunderstorm is outside.',['surprised']],['scared','🌑','It is very dark, and {n} hears a funny noise.'],
+ ['surprised','🎁','Pop! A toy jumped out of the box!',['happy','scared']],['surprised','🎉','Everyone jumped out and shouted Surprise!',['happy']],
+ ['sleepy','🛏️','{n} played all day, and now it is bedtime.'],['sleepy','🥱','{n} gives a big, big yawn.']];
+function ffFace(f){const c=FFE[f].c,o=O;let m='';
+  const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="5.5" fill="${o}"/>`,ln=(d,w=5)=>`<path d="${d}" fill="none" stroke="${o}" stroke-width="${w}" stroke-linecap="round"/>`,big=(x,y)=>`<circle cx="${x}" cy="${y}" r="9" fill="#fff" stroke="${o}" stroke-width="3.5"/><circle cx="${x}" cy="${y+1}" r="4" fill="${o}"/>`;
+  if(f==='happy')m=dot(-15,-10)+dot(15,-10)+ln('M-22 8Q0 32 22 8')+'<circle cx="-27" cy="8" r="6" fill="#ff8fab" opacity=".7"/><circle cx="27" cy="8" r="6" fill="#ff8fab" opacity=".7"/>';
+  else if(f==='sad')m=ln('M-25 -16L-9 -22',4)+ln('M25 -16L9 -22',4)+dot(-15,-7)+dot(15,-7)+ln('M-17 25Q0 10 17 25')+'<path d="M-17 2q-5 8 0 11q5-3 0-11z" fill="#4cc9f0" stroke="'+o+'" stroke-width="2"/>';
+  else if(f==='angry')m=ln('M-27 -24L-7 -13',5)+ln('M27 -24L7 -13',5)+dot(-15,-5)+dot(15,-5)+ln('M-16 24Q0 14 16 24');
+  else if(f==='scared')m=ln('M-25 -25Q-16 -32 -7 -26',4)+ln('M25 -25Q16 -32 7 -26',4)+big(-15,-10)+big(15,-10)+ln('M-17 20q4.25 -6 8.5 0t8.5 0t8.5 0t8.5 0',4);
+  else if(f==='surprised')m=ln('M-25 -27Q-16 -34 -7 -28',4)+ln('M25 -27Q16 -34 7 -28',4)+big(-15,-12)+big(15,-12)+`<ellipse cx="0" cy="18" rx="8" ry="11" fill="${o}"/>`;
+  else m=ln('M-23 -8Q-15 -1 -7 -8',4)+ln('M23 -8Q15 -1 7 -8',4)+ln('M-6 18Q0 22 6 18',4)+`<text x="26" y="-22" font-family="Fredoka,sans-serif" font-weight="700" font-size="20" fill="${o}">z</text><text x="36" y="-34" font-family="Fredoka,sans-serif" font-weight="700" font-size="14" fill="${o}">z</text>`;
+  return `<svg viewBox="-50 -50 100 100" aria-hidden="true"><circle r="42" fill="${c}" stroke="${o}" stroke-width="4"/>${m}</svg>`}
+let ff=null,ffMode='story';
+function startFeel(){
+  const q=FFK.map(f=>pick(FFS.filter(s=>s[0]===f))).sort(()=>Math.random()-.5),pals=[...FRIENDLY].sort(()=>Math.random()-.5);
+  ff={q,i:0,pals,busy:false,done:false,ans:false};
+  $('gArea').innerHTML=`<div class="ff"><div class="ffbar"><button class="fft" data-d="ffmode" data-m="story" aria-pressed="${ffMode==='story'}">📖 How do they feel?</button><button class="fft" data-d="ffmode" data-m="me" aria-pressed="${ffMode==='me'}">🪞 How do I feel?</button></div>
+   <div class="ffst" id="ffSt"></div>
+   <div class="fffaces">${FFK.map(f=>`<button class="ffb" data-d="ffface" data-f="${f}" aria-label="${FFE[f].n}">${ffFace(f)}<b>${FFE[f].n}</b><small>${FFE[f].zh}</small></button>`).join('')}</div></div>`;
+  if(ffMode==='story')ffStory();else ffMe();
+}
+const ffName=()=>byKey(ff.pals[ff.i%ff.pals.length]).a.n;
+function ffStory(){const [f,e,t]=ff.q[ff.i],n=ffName(),txt=t.replace('{n}',n);ff.busy=false;ff.ans=false;
+  $('ffSt').innerHTML=`<div class="ffdots">${ff.q.map((_,k)=>`<i class="${k<ff.i?'on':k===ff.i?'now':''}"></i>`).join('')}</div><button class="ffpal" data-d="ffpal" aria-label="${n}">${spr(ff.pals[ff.i%ff.pals.length])}</button><span class="ffsit">${e}</span><span class="ffbub" id="ffBub" hidden></span><div class="fftx">${txt}<small>How does ${n} feel?</small></div>`;
+  $('gArea').querySelectorAll('.ffb').forEach(b=>b.classList.remove('right','wig'));
+  const go=()=>{if(state.gId==='dFeel'&&ff&&ffMode==='story')talk([{t:txt,lang:'en-US'},{t:`How does ${n} feel? Tap a face.`,lang:'en-US'}])};
+  if(ff.i===0)gTimers.push(setTimeout(()=>{if(state.gId==='dFeel'&&ff&&ffMode==='story')talk([{t:'Let us talk about feelings!',lang:'en-US'},{t:txt,lang:'en-US'},{t:`How does ${n} feel? Tap a face.`,lang:'en-US'}])},500));else go()}
+function ffMe(){ff.busy=false;
+  $('ffSt').innerHTML=`<span class="ffsit">🪞</span><button class="ffpal" data-d="ffpal" aria-label="friend">${spr(ff.pals[0])}</button><div class="fftx" id="ffTx">How do you feel today?<small>Tap the face that feels like you. Every feeling is okay!</small></div>`;
+  $('gArea').querySelectorAll('.ffb').forEach(b=>b.classList.remove('right','wig'));
+  gTimers.push(setTimeout(()=>{if(state.gId==='dFeel'&&ff&&ffMode==='me')talk([{t:'How do you feel today?',lang:'en-US'},{t:'Tap the face that feels like you. Every feeling is okay!',lang:'en-US'}])},400))}
+function ffHop(el){if(!el)return;el.classList.remove('hop');void el.offsetWidth;el.classList.add('hop')}
+function feelTap(b){const d=b.dataset.d;if(!ff)return;
+  if(d==='ffmode'){ffMode=b.dataset.m;softPop();startFeel();return}
+  if(d==='ffagain'){softPop();startFeel();return}
+  if(d==='ffpal'){ffHop(b);const x=byKey(ff.pals[ffMode==='story'?ff.i%ff.pals.length:0]);if(audio()){ac.resume();try{call(x.a,ac.currentTime+.05,{gain:.45})}catch(e){}}return}
+  if(d==='ffbreathe'){ffBreathe();return}
+  if(d!=='ffface')return;const f=b.dataset.f,E=FFE[f];ffHop(b);softPop();
+  if(ffMode==='me'){$('gArea').querySelectorAll('.ffb').forEach(x=>x.classList.toggle('right',x===b));
+    const calm=['sad','angry','scared'].includes(f);
+    $('ffSt').innerHTML=`<span class="ffbub" style="width:clamp(72px,24cqh,170px);height:clamp(72px,24cqh,170px)">${ffFace(f)}</span><div class="fftx">You feel ${E.n.toLowerCase()}. 我很${E.zh}。<small>${E.tip}</small></div>${calm?'<button class="ffbr" data-d="ffbreathe">🫧 Breathe with me</button>':''}`;
+    const r=b.getBoundingClientRect(),G=$('gArea').getBoundingClientRect();sparkle(r.left-G.left+r.width/2,r.top-G.top);
+    talk([{t:`You feel ${E.n.toLowerCase()}.`,lang:'en-US'},{t:'我很'+E.zh+'。',lang:'zh-CN'},{t:E.tip,lang:'en-US'},...(calm?[{t:'Tap the bubble button, and we can breathe together.',lang:'en-US'}]:[])]);return}
+  if(ff.busy||ff.done)return;
+  const [a,,,alt]=ff.q[ff.i],n=ffName(),ok=f===a||(alt||[]).includes(f);
+  if(ok){ff.busy=true;b.classList.add('right');chime();addStar();
+    const bub=$('ffBub');if(bub){bub.hidden=false;bub.innerHTML=ffFace(f)}ffHop($('ffSt').querySelector('.ffpal'));
+    const r=b.getBoundingClientRect(),G=$('gArea').getBoundingClientRect();sparkle(r.left-G.left+r.width/2,r.top-G.top);
+    const also=f!==a?` Maybe ${FFE[a].n.toLowerCase()} too!`:'';
+    talk([{t:`Yes! ${n} feels ${E.n.toLowerCase()}.${also}`,lang:'en-US'},{t:E.zh,lang:'zh-CN'},{t:E.tip,lang:'en-US'}],()=>{if(!ff||state.gId!=='dFeel'||ffMode!=='story')return;
+      gTimers.push(setTimeout(()=>{if(!ff||state.gId!=='dFeel'||ffMode!=='story')return;ff.i++;if(ff.i>=ff.q.length)ffWin();else ffStory()},700))})}
+  else{b.classList.remove('wig');void b.offsetWidth;b.classList.add('wig');talk([{t:`Hmm, maybe not ${E.n.toLowerCase()}. Look at the picture and try again!`,lang:'en-US'}])}}
+function ffWin(){ff.done=true;celebrate();
+  $('gArea').querySelector('.ff').insertAdjacentHTML('beforeend',`<div class="ffdone"><span>🏆</span><b>You know all the feelings!</b><button class="fft" data-d="ffagain">🔄 Play again</button></div>`);
+  talk([{t:'You know all six feelings! Happy, sad, angry, scared, surprised and sleepy.',lang:'en-US'},{t:'Every feeling is okay!',lang:'en-US'}],()=>{if(state.gId==='dFeel')awardShow()})}
+function ffBreathe(){const st=$('ffSt');if(!st||ff.breath)return;ff.breath=true;
+  st.innerHTML=`<div class="ffball" id="ffBall">🌸</div><div class="fftx" id="ffBt">Let us breathe together.</div>`;
+  let k=0;const steps=[];for(let i=0;i<3;i++)steps.push(['in','Breathe in… smell the flower 🌸','🌸'],['out','Breathe out… blow out the candle 🕯️','🕯️']);
+  const run=()=>{if(!ff||state.gId!=='dFeel'||ffMode!=='me')return;const ball=$('ffBall'),tx=$('ffBt');if(!ball)return;
+    if(k>=steps.length){ff.breath=false;tx.innerHTML='Well done! You feel calmer now.<small>Tap a face any time.</small>';chime();talk([{t:'Well done! Big breaths help us feel calm.',lang:'en-US'}]);return}
+    const [w,t,e]=steps[k++];ball.classList.toggle('in',w==='in');ball.textContent=e;tx.textContent=t;sayKid(w==='in'?'Breathe in':'Breathe out');gTimers.push(setTimeout(run,3800))};
+  run()}
+MINI.dFeel=`<g transform="translate(-150 -125)">${['happy','sad','surprised'].map((f,i)=>`<g transform="translate(${50+i*100} ${i===1?70:55}) scale(${i===1?.95:.85})">${ffFace(f).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g>`).join('')}</g>`;
 /* Block World: a toddler mini block-building world with walking animals.
    Each island has its own blocks, ground, sky and animals; the Daily Fun tile uses the 'daily' theme. */
 const BWB={grass:'Grass',dirt:'Dirt',stone:'Stone',planks:'Planks',log:'Wood',leaves:'Leaves',sand:'Sand',water:'Water',glass:'Glass',brick:'Brick',gold:'Gold',diamond:'Diamond',pumpkin:'Pumpkin',tnt:'TNT',
@@ -3358,7 +3467,7 @@ function openBuild(){if(busy)return;stop();closeComp();bwTheme=state.isle;state.
 function backToIsle(){gClear();bw=null;state.view='isle';$('gView').hidden=true;const v=$('isleView');v.hidden=false;bwTheme='daily';renderStage();render();$('build').focus({preventScroll:true})}
 addEventListener('resize',()=>{if(bw&&state.view==='g'&&state.gId==='dBlocks')bwLayout()});
 
-function dTap(b){const d=b.dataset.d;if(d&&d.startsWith('aq')){aqTap(b);return}if(d&&d.startsWith('gm')){gmTap(b);return}if(d==='bw'){bwPick(b);return}if(d==='sort'){sortTap(b);return}if(d&&d.startsWith('mm')){matchTap(b);return}if(d==='find'||d==='findc'||d==='findsay'){findTap(b);return}
+function dTap(b){const d=b.dataset.d;if(d&&d.startsWith('aq')){aqTap(b);return}if(d&&d.startsWith('gm')){gmTap(b);return}if(d==='bw'){bwPick(b);return}if(d==='sort'){sortTap(b);return}if(d&&d.startsWith('mm')){matchTap(b);return}if(d&&d.startsWith('ff')){feelTap(b);return}if(d==='find'||d==='findc'||d==='findsay'){findTap(b);return}
   if(d==='mlv'){dMax=+b.dataset.m;startMonster()}else if(d==='food')monFeed(b);else if(d==='mon')monTap(b);
   else if(d==='opt')trainPick(b);else if(d==='car')trainCar(b);else if(d==='eng'){toot();b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop')}else if(d==='slot'&&dt&&!dt.done){softPop();sayKid('Who goes here?')}}
 let why=null;
