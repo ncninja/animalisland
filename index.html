@@ -728,6 +728,37 @@ h1{font:700 clamp(34px,5.4vw,54px)/1.05 Fredoka,system-ui,sans-serif;letter-spac
 .ffball.in{transform:scale(1.25)}
 .ffdone{position:absolute;inset:0;margin:auto;width:max-content;height:max-content;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:clamp(40px,14cqh,80px);line-height:1;background:#fff;border:5px solid var(--o);border-radius:28px;padding:14px 32px;box-shadow:0 8px 0 var(--o);z-index:5}
 .ffdone b{font:700 30px Fredoka,sans-serif;color:var(--o)}
+
+/* Sink or Float */
+.sf{position:absolute;inset:0;container-type:size}.sfin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;gap:10px;padding:clamp(70px,11vh,92px) 16px 14px}
+.sftop{display:flex;align-items:center;gap:14px;width:100%;max-width:960px;justify-content:center}
+.sfq{flex:1;text-align:center;font:700 clamp(20px,4.4cqh,32px) Fredoka,sans-serif;color:var(--o)}.sfq small{display:block;font:700 clamp(15px,2.6cqh,20px) Nunito,sans-serif;color:#2a5a7a}
+.sfpal{border:0;background:none;padding:0;cursor:pointer;width:clamp(64px,14cqh,120px);height:clamp(64px,14cqh,120px);flex:none;-webkit-tap-highlight-color:transparent}
+.sfpal.hop svg,.sfit.hop span{animation:ffhop .6s ease-out}
+.sftank{position:relative;flex:1;min-height:0;width:100%;max-width:960px;border:5px solid var(--o);border-radius:22px 22px 36px 36px;background:linear-gradient(#f4fbff,#e3f4ff);overflow:hidden;box-shadow:0 6px 0 var(--o)}
+.sfw{position:absolute;left:0;right:0;top:38%;bottom:0;background:linear-gradient(rgba(76,201,240,.55),rgba(31,111,139,.75));border-top:4px solid #1f6f8b}
+.sfw::before{content:'';position:absolute;left:-10%;right:-10%;top:-14px;height:16px;background:radial-gradient(circle at 12px 16px,rgba(76,201,240,.55) 11px,transparent 12px) 0 0/24px 16px repeat-x;animation:wdrift 3s linear infinite alternate}
+.sfsand{position:absolute;left:0;right:0;bottom:0;height:9%;background:#f1d79c;border-top:3px solid #c9a45c}
+.sfit{position:absolute;transform:translate(-50%,-50%);border:0;background:none;padding:0;cursor:pointer;width:clamp(64px,16cqh,130px);height:clamp(64px,16cqh,130px);display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;z-index:2}
+.sfit span{font-size:clamp(46px,12cqh,96px);line-height:1;display:block}
+.sfit.wait span{animation:wbob 2s ease-in-out infinite}
+.sfit.fl span{animation:sfbob 2.6s ease-in-out infinite}
+.sfit.sk span{transform:rotate(-8deg)}
+.sfit small{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);white-space:nowrap;font:700 15px Fredoka,sans-serif;color:var(--o);background:#fff;border:3px solid var(--o);border-radius:10px;padding:0 6px}
+@keyframes sfbob{50%{transform:translateY(-6px) rotate(4deg)}}
+.sfsp{position:absolute;transform:translate(-50%,-50%);font-size:54px;pointer-events:none;animation:sfsp .9s ease-out forwards;z-index:3}
+@keyframes sfsp{0%{opacity:0;transform:translate(-50%,-30%) scale(.4)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,-90%) scale(1.3)}}
+.sfbub{position:absolute;width:12px;height:12px;border:2px solid #fff;border-radius:50%;pointer-events:none;animation:sfrise 1.6s ease-in forwards;z-index:1}
+@keyframes sfrise{to{transform:translateY(-140px);opacity:0}}
+.sfbtns{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%;max-width:760px}
+.sfb{min-height:clamp(72px,13cqh,104px);border:5px solid var(--o);border-radius:24px;box-shadow:0 6px 0 var(--o);font:700 clamp(24px,4.6cqh,36px) Fredoka,sans-serif;color:var(--o);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;-webkit-tap-highlight-color:transparent}
+.sfb small{font:700 clamp(16px,3cqh,22px) Nunito,sans-serif;color:#2a4a5a}
+.sfb[data-a="f"]{background:#bfe9ff}.sfb[data-a="s"]{background:#ffe0b5}
+.sfb:active{transform:translateY(4px);box-shadow:0 2px 0 var(--o)}.sfb.wig{animation:wig .5s ease-in-out}.sfb.right{background:#c7f0d8}
+.sfb:disabled{opacity:.55;cursor:default}
+.sftank{container-type:size}.sfit{width:clamp(64px,30cqh,130px);height:clamp(64px,30cqh,130px)}.sfit span{font-size:clamp(40px,22cqh,96px)}
+.sfend{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:14px;font-size:clamp(40px,8cqh,64px);line-height:1}
+@container (max-height:480px){.sfin{display:grid;grid-template-columns:1fr minmax(150px,24%);grid-template-rows:auto 1fr;gap:8px 12px;align-items:stretch}.sftop{grid-column:1/-1;max-width:none}.sftank{max-width:none}.sfbtns{grid-template-columns:1fr;grid-template-rows:1fr 1fr;gap:12px}.sfb{flex-direction:column;gap:0;min-height:64px}.sfend{grid-column:auto;flex-direction:column}.sfpal{width:64px;height:64px}.sfq{font-size:20px}.sfq small{font-size:15px}}
 @keyframes ffhop{30%{transform:translateY(-18px) scale(1.06)}60%{transform:translateY(0) scale(.97)}}
 .mmsay{font:700 clamp(20px,2.6vw,28px) Fredoka,sans-serif;color:var(--o);background:#fff;border:4px solid var(--o);border-radius:18px;padding:4px 18px;min-height:46px;text-align:center}
 .mmsay.pop{animation:mmpop .4s ease-out}
@@ -1435,7 +1466,7 @@ const LAYOUT={
 const WORLD={...LAYOUT.l};
 function useLayout(m){const L=LAYOUT[m],slots=Object.values(L.at);Object.assign(WORLD,L);WORLD.at={...L.at};
   COUNTRIES.forEach((c,i)=>WORLD.at[c.id]=slots[i]);
-  const ep=m==='p'?[[440,560],[1200,560],[440,1580],[1200,1580]]:[[600,480],[1640,480],[600,1210],[1640,1210]];EGGI.forEach((e,i)=>WORLD.at[e.id]=ep[i]);const gp=m==='p'?[[300,420],[820,420],[1340,420],[300,1100],[820,1100],[1340,1100],[820,1780]]:[[330,470],[880,470],[1420,470],[1960,470],[600,1200],[1150,1200],[1700,1200]];GAMES.forEach((g,i)=>WORLD.at[g.id]=gp[i]);PUZZLES.forEach((g,i)=>WORLD.at[g.id]=gp[i]);ZHL.forEach((g,i)=>WORLD.at[g.id]=gp[i]);WHYC.forEach((g,i)=>WORLD.at[g.id]=(WHYC.length<=7?gp:slots)[i]);DAILY.forEach((g,i)=>WORLD.at[g.id]=(DAILY.length<=7?gp:slots)[i]);WORLD.at.castle=m==='p'?[L.w/2,L.h*.28]:[L.w*.28,L.h/2-60];WORLD.at.ship=m==='p'?[L.w/2,L.h*.68]:[L.w*.72,L.h/2-40];WORLD.at.myfarm=[L.w/2,L.h/2-60];WORLD.at.mc3d=[L.w/2,L.h/2-60];{const n=MIGJ.length,cols=m==='p'?(n<=2?1:2):Math.min(n,3),rows=Math.ceil(n/cols);MIGJ.forEach((g,i)=>WORLD.at[g.id]=n===1?[L.w/2,L.h/2-60]:[L.w*((i%cols)+.5)/cols,L.h*(Math.floor(i/cols)+.5)/rows-40])}}
+  const ep=m==='p'?[[440,560],[1200,560],[440,1580],[1200,1580]]:[[600,480],[1640,480],[600,1210],[1640,1210]];EGGI.forEach((e,i)=>WORLD.at[e.id]=ep[i]);const gp=m==='p'?[[300,420],[820,420],[1340,420],[300,1100],[820,1100],[1340,1100],[820,1780]]:[[330,470],[880,470],[1420,470],[1960,470],[600,1200],[1150,1200],[1700,1200]];GAMES.forEach((g,i)=>WORLD.at[g.id]=gp[i]);PUZZLES.forEach((g,i)=>WORLD.at[g.id]=gp[i]);ZHL.forEach((g,i)=>WORLD.at[g.id]=(ZHL.length<=7?gp:slots)[i]);WHYC.forEach((g,i)=>WORLD.at[g.id]=(WHYC.length<=7?gp:slots)[i]);DAILY.forEach((g,i)=>WORLD.at[g.id]=(DAILY.length<=7?gp:slots)[i]);WORLD.at.castle=m==='p'?[L.w/2,L.h*.28]:[L.w*.28,L.h/2-60];WORLD.at.ship=m==='p'?[L.w/2,L.h*.68]:[L.w*.72,L.h/2-40];WORLD.at.myfarm=[L.w/2,L.h/2-60];WORLD.at.mc3d=[L.w/2,L.h/2-60];{const n=MIGJ.length,cols=m==='p'?(n<=2?1:2):Math.min(n,3),rows=Math.ceil(n/cols);MIGJ.forEach((g,i)=>WORLD.at[g.id]=n===1?[L.w/2,L.h/2-60]:[L.w*((i%cols)+.5)/cols,L.h*(Math.floor(i/cols)+.5)/rows-40])}}
 /* Special islands: they borrow animals from every other island */
 const SPECIAL={
  stampede:{id:'stampede',name:'Stampede Island',blurb:'Pick a herd and run together',max:Infinity,def:['farm:5','safari:3','safari:1','ice:5','stone:2','farm:0'],
@@ -2709,12 +2740,12 @@ const spr=(key,cls='')=>{const x=byKey(key);return `<svg class="${cls}" viewBox=
 function renderG(){
   const g=GAME[state.gId];gClear();
   $('gStage').style.background=`linear-gradient(${g.sky[0]},${g.sky[1]})`;
-  $('gName').innerHTML=`${g.name}<span>${g.hint}</span>`;$('gArea').innerHTML='';$('gArea').className='garea '+g.id+(PZ[g.id]?' pzarea':'')+(ZH[g.id]||WHY[g.id]||MIG[g.id]||g.id==='dBlocks'||g.id==='dSort'||g.id==='dFind'||g.id==='dAqua'||g.id==='dGnu'||g.id==='dMatch'||g.id==='dFeel'?' flat':'');$('gArea').style.background=ZH[g.id]||WHY[g.id]||MIG[g.id]||g.id==='dBlocks'||g.id==='dSort'||g.id==='dFind'||g.id==='dAqua'||g.id==='dGnu'||g.id==='dMatch'||g.id==='dFeel'?`linear-gradient(${g.sky[0]},${g.sky[1]})`:'';
+  $('gName').innerHTML=`${g.name}<span>${g.hint}</span>`;$('gArea').innerHTML='';$('gArea').className='garea '+g.id+(PZ[g.id]?' pzarea':'')+(ZH[g.id]||WHY[g.id]||MIG[g.id]||g.id==='dBlocks'||g.id==='dSort'||g.id==='dFind'||g.id==='dAqua'||g.id==='dGnu'||g.id==='dMatch'||g.id==='dFeel'||g.id==='dSink'?' flat':'');$('gArea').style.background=ZH[g.id]||WHY[g.id]||MIG[g.id]||g.id==='dBlocks'||g.id==='dSort'||g.id==='dFind'||g.id==='dAqua'||g.id==='dGnu'||g.id==='dMatch'||g.id==='dFeel'||g.id==='dSink'?`linear-gradient(${g.sky[0]},${g.sky[1]})`:'';
   if(PZ[g.id]){startPuzzle();return}
   if(ZH[g.id]){startZh();return}
   if(MIG[g.id]){startMig(g.id);return}
   if(WHY[g.id]){startWhy();return}
-  if(DF[g.id]){({dMonster:startMonster,dTrain:startTrain,dBlocks:startBlocks,dSort:startSort,dFind:startFind,dAqua:startAqua,dGnu:startGnu,dMatch:startMatch,dFeel:startFeel})[g.id]();return}
+  if(DF[g.id]){({dMonster:startMonster,dTrain:startTrain,dBlocks:startBlocks,dSort:startSort,dFind:startFind,dAqua:startAqua,dGnu:startGnu,dMatch:startMatch,dFeel:startFeel,dSink:startSink})[g.id]();return}
   ({gBubble:startBubbles,gPeek:startPeek,gShadow:startShadow,gPiano:startPiano,gMath:startMath,gABC:startABC,gRoll:startRoll})[g.id]();
 }
 /* Roll the Ball: push an animal ball along a track, level by level */
@@ -3021,7 +3052,8 @@ const ZHL=[
    {ask:'你几岁了？',askEn:'How old are you?',zh:'我五岁了',py:'wǒ wǔ suì le',en:'I am five',p:'🎂',ok:['我5岁了','五岁','5岁','我六岁了','我6岁了','六岁']},
    {ask:'你喜欢什么？',askEn:'What do you like?',zh:'我喜欢小动物',py:'wǒ xǐ huan xiǎo dòng wù',en:'I like little animals',p:'🐶',ok:['我喜欢','动物']},
    {ask:'你饿了吗？',askEn:'Are you hungry?',zh:'我饿了',py:'wǒ è le',en:'I am hungry',p:'🍜',ok:['饿了','我饿']},
-   {ask:'谢谢你！',askEn:'Thank you!',zh:'不客气',py:'bú kè qi',en:'You are welcome',p:'🤝',ok:['不客']}]}];
+   {ask:'谢谢你！',askEn:'Thank you!',zh:'不客气',py:'bú kè qi',en:'You are welcome',p:'🤝',ok:['不客']}]},
+ {id:'zBody',name:'身体 My Body',e:'👀',items:[{zh:'眼睛',py:'yǎn jing',en:'Eyes',p:'👀',ok:['眼镜','眼']},{zh:'耳朵',py:'ěr duo',en:'Ears',p:'👂',ok:['耳']},{zh:'鼻子',py:'bí zi',en:'Nose',p:'👃',ok:['鼻','笔子']},{zh:'嘴巴',py:'zuǐ ba',en:'Mouth',p:'👄',ok:['嘴']},{zh:'手',py:'shǒu',en:'Hand',p:'✋',ok:['首','守','收','受','手手']},{zh:'脚',py:'jiǎo',en:'Foot',p:'🦶',ok:['角','叫','饺','觉','脚脚']}]}];
 const ZHPAL=[['#ffd6a5','#fff1e0','#e63946','#8a1c24'],['#c7f0d8','#f0fff6','#57cc99','#2a7a55'],['#ffd1e8','#fff5fa','#ff8fab','#c75a78'],['#cde7ff','#f0f8ff','#4cc9f0','#1f6f8b'],['#ffe6a8','#fff8e6','#f4a261','#a0582a'],['#e3d7ff','#f7f3ff','#9b5de5','#5a2a9a'],['#d4f5c9','#f4fff0','#6fbf4a','#3f7a2a']];
 ZHL.forEach((z,i)=>{const c=ZHPAL[i%ZHPAL.length];Object.assign(z,{ground:c[0],edge:c[1],sky:[c[0],c[1]],pad:[c[2],c[3]],hint:'Listen, then say it in Chinese!'});
   MINI[z.id]=`<g font-family="Fredoka,sans-serif" text-anchor="middle"><text x="-70" y="-14" font-size="64">${z.e}</text><text x="60" y="-20" font-size="58" font-weight="700" fill="${c[2]}" stroke="${O}" stroke-width="3" paint-order="stroke">${(z.items[0].zh).slice(0,2)}</text></g>`});
@@ -3139,6 +3171,7 @@ const DAILY=[
  {id:'dSort',name:'Sort it!',ground:'#ffe0c2',edge:'#fff6ec',sky:['#ffe9c7','#fff8ec'],pad:['#ff8fab','#c75a78'],hint:'Tap the group it belongs to.'},
  {id:'dMatch',name:'Match Pairs',ground:'#c7f0d8',edge:'#f0fff6',sky:['#bff0d6','#f2fff8'],pad:['#57cc99','#2a7a55'],hint:'Flip two cards. Can you find the twins?'},
  {id:'dFeel',name:'Feelings',ground:'#ffe6a8',edge:'#fff8e6',sky:['#ffeeb8','#fffaf0'],pad:['#f4a261','#a0582a'],hint:'How do they feel? Tap a face.'},
+ {id:'dSink',name:'Sink or Float',ground:'#bfe9ff',edge:'#eef9ff',sky:['#9fdcff','#eef9ff'],pad:['#1aa0d8','#0b4f78'],hint:'Will it sink or float? Guess, then watch!'},
  {id:'dBlocks',name:'Block World',ground:'#86c45a',edge:'#c9e9a8',sky:['#8fd3ff','#dff5ff'],pad:['#6cc24a','#3f7a2a'],hint:'Pick a block or an animal, then tap the world.'}];
 const DF=Object.fromEntries(DAILY.map(g=>[g.id,g]));Object.assign(GAME,DF);
 MINI.dMonster=`<g transform="translate(-60 -130) scale(.62)">${''}<ellipse cx="100" cy="120" rx="80" ry="74" fill="#9b5de5" stroke="${O}" stroke-width="7"/><circle cx="100" cy="88" r="28" fill="#fff" stroke="${O}" stroke-width="6"/><circle cx="104" cy="92" r="12" fill="${O}"/><ellipse cx="100" cy="146" rx="34" ry="20" fill="#3a1450" stroke="${O}" stroke-width="6"/></g><g font-family="Fredoka,sans-serif" font-weight="700" font-size="64" text-anchor="middle" stroke="${O}" stroke-width="4" paint-order="stroke"><text x="130" y="-14" fill="#ffd23f">3</text></g><text x="-150" y="-10" font-size="50" text-anchor="middle">🍎</text>`;
@@ -3338,6 +3371,65 @@ function ffBreathe(){const st=$('ffSt');if(!st||ff.breath)return;ff.breath=true;
     const [w,t,e]=steps[k++];ball.classList.toggle('in',w==='in');ball.textContent=e;tx.textContent=t;sayKid(w==='in'?'Breathe in':'Breathe out');gTimers.push(setTimeout(run,3800))};
   run()}
 MINI.dFeel=`<g transform="translate(-150 -125)">${['happy','sad','surprised'].map((f,i)=>`<g transform="translate(${50+i*100} ${i===1?70:55}) scale(${i===1?.95:.85})">${ffFace(f).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g>`).join('')}</g>`;
+/* Sink or Float: guess, then drop the thing in the water tank and watch */
+const SFI=[
+ ['🪨','rock',0,'Rocks are heavy for their size, so down they go.'],
+ ['🔑','key',0,'Keys are made of heavy metal.'],
+ ['🪙','coin',0,'A coin is small, but it is made of heavy metal.'],
+ ['🥄','spoon',0,'This metal spoon is heavy for its size.'],
+ ['⚓','anchor',0,'Anchors are made to sink. They hold a boat still.'],
+ ['🔩','nut and bolt',0,'Nuts and bolts are little bits of heavy metal.'],
+ ['🍃','leaf',1,'Leaves are light and thin, so they rest on top of the water.'],
+ ['🍎','apple',1,'Apples have lots of air inside them, so they bob on top!'],
+ ['🪵','log',1,'Wood is light for its size, so it floats.'],
+ ['🪶','feather',1,'Feathers are very, very light.'],
+ ['🏐','ball',1,'The ball is full of air. Air helps things float!'],
+ ['⛵','toy boat',1,'Boats are made to float. That is their job!'],
+ ['🧽','sponge',1,'A dry sponge is full of tiny air holes.'],
+ ['🧊','ice cube',1,'Ice is a little bit lighter than water, so ice floats.']];
+const SFX=[16,38,62,84];
+let sf=null;
+function startSink(){
+  const S=SFI.filter(x=>!x[2]).sort(()=>Math.random()-.5).slice(0,4),F=SFI.filter(x=>x[2]).sort(()=>Math.random()-.5).slice(0,4);
+  const q=[...S,...F].sort(()=>Math.random()-.5),pal=pick(FRIENDLY);
+  sf={q,i:0,pal,busy:false,done:false,nf:0,ns:0};
+  $('gArea').innerHTML=`<div class="sf"><div class="sfin"><div class="sftop"><div class="ffdots" style="position:static" id="sfDots"></div><div class="sfq" id="sfQ"></div><button class="sfpal" data-d="sfpal" aria-label="${byKey(pal).a.n}">${spr(pal)}</button></div>
+   <div class="sftank" id="sfT"><div class="sfw"></div><div class="sfsand"></div></div>
+   <div class="sfbtns" id="sfB"><button class="sfb" data-d="sfans" data-a="f">🛟 Float <small>浮</small></button><button class="sfb" data-d="sfans" data-a="s">⚓ Sink <small>沉</small></button></div></div></div>`;
+  sfNext(true)}
+function sfDots(){$('sfDots').innerHTML=sf.q.map((_,k)=>`<i class="${k<sf.i?'on':k===sf.i?'now':''}"></i>`).join('')}
+function sfNext(first){if(!sf||state.gId!=='dSink')return;const [e,n]=sf.q[sf.i];sf.busy=false;sfDots();
+  $('gArea').querySelectorAll('.sfb').forEach(b=>{b.disabled=false;b.classList.remove('right','wig')});
+  const it=document.createElement('button');it.className='sfit wait';it.dataset.d='sfit';it.dataset.i=sf.i;it.setAttribute('aria-label',n);it.style.left='50%';it.style.top='17%';it.innerHTML=`<span>${e}</span>`;$('sfT').appendChild(it);sf.cur=it;
+  $('sfQ').innerHTML=`Here is a ${n}. ${e}<small>Will it float or sink?</small>`;
+  const L=[{t:`Here is a ${n}.`,lang:'en-US'},{t:'Will it float, or will it sink? Tap Float or Sink.',lang:'en-US'}];
+  if(first)gTimers.push(setTimeout(()=>{if(sf&&state.gId==='dSink'&&!sf.busy)talk([{t:'Let us be scientists! We will put things in the water.',lang:'en-US'},...L])},500));else talk(L)}
+function sinkTap(b){const d=b.dataset.d;if(!sf)return;
+  if(d==='sfagain'){softPop();startSink();return}
+  if(d==='sfpal'){b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop');const x=byKey(sf.pal);if(audio()){ac.resume();try{call(x.a,ac.currentTime+.05,{gain:.45})}catch(e){}}return}
+  if(d==='sfit'){const k=+b.dataset.i,[e,n,fl]=sf.q[k];b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop');softPop();
+    if(b.classList.contains('wait')){try{speechSynthesis.cancel()}catch(x){}sayKid(`A ${n}. Float or sink?`)}else{try{speechSynthesis.cancel()}catch(x){}sayKid(`The ${n} ${fl?'floats':'sinks'}!`)}return}
+  if(d!=='sfans'||sf.busy||sf.done)return;
+  const [e,n,fl,why]=sf.q[sf.i],ok=(b.dataset.a==='f')===!!fl;
+  if(!ok){b.classList.remove('wig');void b.offsetWidth;b.classList.add('wig');softPop();talk([{t:`Hmm, let us think. Is a ${n} heavy or light? Try again!`,lang:'en-US'}]);return}
+  sf.busy=true;b.classList.add('right');$('gArea').querySelectorAll('.sfb').forEach(x=>x.disabled=true);softPop();
+  const it=sf.cur,slot=fl?sf.nf++:sf.ns++,x=SFX[slot%4],y=fl?37:83;it.classList.remove('wait');
+  it.animate([{left:'50%',top:'17%'},{left:`${50+(x-50)*.3}%`,top:'34%',offset:.35}],{duration:450,easing:'ease-in',fill:'forwards'}).onfinish=()=>{if(!sf||state.gId!=='dSink')return;
+    const T=$('sfT');const sp=document.createElement('span');sp.className='sfsp';sp.textContent='💦';sp.style.left=`${50+(x-50)*.3}%`;sp.style.top='36%';T.appendChild(sp);setTimeout(()=>sp.remove(),1000);
+    if(audio()){ac.resume();one({w:'sine',f:[900,220]},ac.currentTime+.01,.28,.3*kidSound,1)}
+    const kf=fl?[{left:`${50+(x-50)*.3}%`,top:'34%'},{left:`${x-(x-50)*.2}%`,top:'46%',offset:.4},{left:`${x}%`,top:'35%',offset:.75},{left:`${x}%`,top:y+'%'}]:[{left:`${50+(x-50)*.3}%`,top:'34%'},{left:`${x+3}%`,top:'55%',offset:.4},{left:`${x-3}%`,top:'72%',offset:.75},{left:`${x}%`,top:y+'%'}];
+    it.animate(kf,{duration:fl?1100:1700,easing:fl?'ease-out':'ease-in-out',fill:'forwards'}).onfinish=()=>{if(!sf||state.gId!=='dSink')return;
+      it.getAnimations().forEach(a=>a.cancel());it.style.left=x+'%';it.style.top=y+'%';it.classList.add(fl?'fl':'sk');it.insertAdjacentHTML('beforeend',`<small>${n}</small>`);
+      if(!fl)for(let k=0;k<5;k++){const bu=document.createElement('span');bu.className='sfbub';bu.style.left=`calc(${x}% + ${Math.round(Math.random()*30-15)}px)`;bu.style.top=`calc(${y-6}% - ${k*8}px)`;bu.style.animationDelay=(k*.15)+'s';T.appendChild(bu);setTimeout(()=>bu.remove(),2600)}
+      chime();addStar();const r=it.getBoundingClientRect(),G=$('gArea').getBoundingClientRect();sparkle(r.left-G.left+r.width/2,r.top-G.top);
+      $('sfQ').innerHTML=`Yes! The ${n} ${fl?'floats':'sinks'}! ${e}<small>${why}</small>`;
+      const pl=$('gArea').querySelector('.sfpal');if(pl){pl.classList.remove('hop');void pl.offsetWidth;pl.classList.add('hop')}
+      talk([{t:`Yes! The ${n} ${fl?'floats':'sinks'}!`,lang:'en-US'},{t:fl?'浮起来了！':'沉下去了！',lang:'zh-CN'},{t:why,lang:'en-US'}],()=>{if(!sf||state.gId!=='dSink')return;
+        gTimers.push(setTimeout(()=>{if(!sf||state.gId!=='dSink')return;sf.i++;if(sf.i>=sf.q.length)sfWin();else sfNext()},700))})}}}
+function sfWin(){sf.done=true;sfDots();celebrate();$('sfQ').innerHTML='You are a super scientist! 🔬<small>Tap the things in the water.</small>';
+  $('sfB').outerHTML=`<div class="sfend"><span>🔬</span><button class="fft" data-d="sfagain">🔄 Play again</button></div>`;
+  talk([{t:'You tested all eight things! You are a super scientist!',lang:'en-US'},{t:'Light things, and things with air inside, float. Heavy things sink.',lang:'en-US'}],()=>{if(state.gId==='dSink')awardShow()})}
+MINI.dSink=`<path d="M-150 -130h300v120a24 24 0 0 1-24 24h-252a24 24 0 0 1-24-24z" fill="#f4fbff" stroke="${O}" stroke-width="6"/><path d="M-147 -80h294v70a21 21 0 0 1-21 21h-252a21 21 0 0 1-21-21z" fill="#4cc9f0" opacity=".8"/><path d="M-147 -80h294" stroke="#1f6f8b" stroke-width="5"/><g font-size="50" text-anchor="middle" stroke="none"><text x="-90" y="-72">🍎</text><text x="0" y="-74">🦆</text><text x="85" y="-72">🍃</text><text x="-40" y="2">🪨</text><text x="60" y="2">🔑</text></g>`;
 /* Block World: a toddler mini block-building world with walking animals.
    Each island has its own blocks, ground, sky and animals; the Daily Fun tile uses the 'daily' theme. */
 const BWB={grass:'Grass',dirt:'Dirt',stone:'Stone',planks:'Planks',log:'Wood',leaves:'Leaves',sand:'Sand',water:'Water',glass:'Glass',brick:'Brick',gold:'Gold',diamond:'Diamond',pumpkin:'Pumpkin',tnt:'TNT',
@@ -3480,7 +3572,7 @@ function openBuild(){if(busy)return;stop();closeComp();bwTheme=state.isle;state.
 function backToIsle(){gClear();bw=null;state.view='isle';$('gView').hidden=true;const v=$('isleView');v.hidden=false;bwTheme='daily';renderStage();render();$('build').focus({preventScroll:true})}
 addEventListener('resize',()=>{if(bw&&state.view==='g'&&state.gId==='dBlocks')bwLayout()});
 
-function dTap(b){const d=b.dataset.d;if(d&&d.startsWith('aq')){aqTap(b);return}if(d&&d.startsWith('gm')){gmTap(b);return}if(d==='bw'){bwPick(b);return}if(d==='sort'){sortTap(b);return}if(d&&d.startsWith('mm')){matchTap(b);return}if(d&&d.startsWith('ff')){feelTap(b);return}if(d==='find'||d==='findc'||d==='findsay'){findTap(b);return}
+function dTap(b){const d=b.dataset.d;if(d&&d.startsWith('aq')){aqTap(b);return}if(d&&d.startsWith('gm')){gmTap(b);return}if(d==='bw'){bwPick(b);return}if(d==='sort'){sortTap(b);return}if(d&&d.startsWith('mm')){matchTap(b);return}if(d&&d.startsWith('ff')){feelTap(b);return}if(d&&d.startsWith('sf')){sinkTap(b);return}if(d==='find'||d==='findc'||d==='findsay'){findTap(b);return}
   if(d==='mlv'){dMax=+b.dataset.m;startMonster()}else if(d==='food')monFeed(b);else if(d==='mon')monTap(b);
   else if(d==='opt')trainPick(b);else if(d==='car')trainCar(b);else if(d==='eng'){toot();b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop')}else if(d==='slot'&&dt&&!dt.done){softPop();sayKid('Who goes here?')}}
 let why=null;
