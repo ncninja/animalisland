@@ -947,6 +947,53 @@ h1{font:700 clamp(34px,5.4vw,54px)/1.05 Fredoka,system-ui,sans-serif;letter-spac
 .gmview.paused .gmr *{animation-play-state:paused!important}
 @keyframes gmkick{from{transform:scale(.4);opacity:.9}to{transform:translate(-80px,-30px) scale(1.6);opacity:0}}
 .gmnarrow .gmcap{bottom:auto;top:74px;width:calc(100% - 24px)}
+#zooView{position:fixed;inset:0;z-index:60;background:#7cc14f;font-family:Fredoka,sans-serif;overscroll-behavior:contain}
+body.zooOpen{overflow:hidden}
+.zscroll{position:absolute;left:0;right:0;top:0;bottom:var(--zt,132px);overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.zworld{position:relative;background:radial-gradient(circle at 20% 30%,#8fd05e 0 30%,transparent 31%),radial-gradient(circle at 70% 80%,#86c955 0 25%,transparent 26%),#7cc14f}
+.zpath{position:absolute;left:0;right:0;background:#ecd596;border-top:4px dashed #d6b86a;border-bottom:4px dashed #d6b86a}
+.ztree{position:absolute;font-size:40px;pointer-events:none}
+.zgate{position:absolute;width:220px;height:200px;pointer-events:none}
+.zsign{position:absolute;left:0;right:0;top:0;background:#ffd23f;border:5px solid var(--o);border-radius:18px;text-align:center;font-weight:700;font-size:30px;color:var(--o);padding:4px;box-shadow:0 5px 0 var(--o)}
+.zpost{position:absolute;top:50px;width:22px;height:150px;background:#a0612b;border:4px solid var(--o);border-radius:6px}.zpost.l{left:20px}.zpost.r{right:20px}
+.zhut{position:absolute;font-size:64px;line-height:1;text-align:center;pointer-events:none}.zhut b{display:block;font-size:16px;background:#fff;border:3px solid var(--o);border-radius:10px;padding:0 6px;color:var(--o)}
+.zpen{position:absolute;background:var(--bg);border:6px solid #8b5a2b;border-radius:26px;box-shadow:inset 0 0 0 5px rgba(255,255,255,.35),0 6px 0 rgba(43,29,14,.35);overflow:hidden}
+.zpen::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(139,90,43,.55) 0 6px,transparent 6px 34px);height:16px;top:auto;bottom:0}
+.zdeco span{position:absolute;font-size:44px;opacity:.85;pointer-events:none}
+.zlab{position:absolute;left:10px;top:8px;background:#fff;border:4px solid var(--o);border-radius:14px;padding:2px 10px;font-weight:700;font-size:18px;color:var(--o);z-index:2;pointer-events:none}
+.zlab i{font-style:normal;background:#ffd23f;border-radius:10px;padding:0 6px;margin-left:4px}
+.zanimal{position:absolute;padding:0;border:0;background:none;cursor:pointer;transition:left 2.4s ease-in-out,top 2.4s ease-in-out;animation:zbob 1.6s ease-in-out infinite;z-index:1;-webkit-tap-highlight-color:transparent}
+.zanimal svg{width:100%;height:100%;pointer-events:none;transition:transform .3s;filter:drop-shadow(0 4px 2px rgba(0,0,0,.25))}
+@keyframes zbob{50%{translate:0 -4px}}
+.zanimal.new{animation:zin .7s cubic-bezier(.3,1.6,.5,1),zbob 1.6s ease-in-out .7s infinite}
+@keyframes zin{from{scale:0;rotate:-30deg}}
+.zanimal.hop{animation:zhop .55s ease-out,zbob 1.6s ease-in-out .55s infinite}
+@keyframes zhop{40%{translate:0 -38%;scale:1.12}}
+.zfood{position:absolute;top:-10%;font-size:30px;animation:zfall 1.4s ease-in forwards;pointer-events:none;z-index:3}
+@keyframes zfall{to{top:80%;opacity:.2}}
+.zkeeper{position:absolute;width:90px;height:144px;z-index:5;cursor:pointer}
+.zkeeper svg{width:100%;height:100%;overflow:visible;transition:transform .2s}
+.zkeeper.walk svg{animation:zkbob .4s ease-in-out infinite}
+@keyframes zkbob{50%{translate:0 -5px}}
+.zkeeper.walk .zkl{animation:zkleg .4s ease-in-out infinite;transform-origin:40px 104px}.zkeeper.walk .zkr{animation:zkleg .4s ease-in-out infinite reverse;transform-origin:60px 104px}
+@keyframes zkleg{0%,100%{transform:rotate(14deg)}50%{transform:rotate(-14deg)}}
+.zkeeper.wave .zka{animation:zkwave .6s ease-in-out 2;transform-origin:72px 68px}
+@keyframes zkwave{50%{transform:rotate(-50deg)}}
+.zsay{position:absolute;bottom:100%;left:50%;transform:translateX(-30%);width:max-content;max-width:260px;background:#fff;border:4px solid var(--o);border-radius:18px;padding:6px 12px;font-weight:600;font-size:18px;color:var(--o);box-shadow:0 4px 0 var(--o)}
+.zsay.pop{animation:fcpop .35s cubic-bezier(.3,1.6,.5,1)}
+.zback,.zmore{position:fixed;top:12px;z-index:62;min-height:52px;padding:0 16px;border:4px solid var(--o);border-radius:18px;background:#fff;box-shadow:0 4px 0 var(--o);font:700 20px Fredoka,sans-serif;color:var(--o);cursor:pointer}
+.zback{left:12px}.zmore{right:12px;background:#ffd23f}
+.ztitle{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:61;background:rgba(255,255,255,.92);border:4px solid var(--o);border-radius:18px;padding:4px 14px;font-weight:700;font-size:22px;color:var(--o);pointer-events:none;white-space:nowrap}
+.ztitle span{font-size:18px}
+.ztray{position:fixed;left:0;right:0;bottom:0;height:var(--zt,132px);background:#fff7e6;border-top:5px solid var(--o);z-index:61;display:flex;flex-direction:column}
+.zcats{display:flex;gap:6px;overflow-x:auto;padding:6px 8px 2px;flex:none;scrollbar-width:none}
+.zcat{flex:none;min-height:40px;padding:0 10px;border:3px solid var(--o);border-radius:14px;background:#fff;font:600 16px Fredoka,sans-serif;color:var(--o);cursor:pointer}
+.zcat.on{background:#ffd23f}
+.zpick{display:flex;gap:6px;overflow-x:auto;padding:4px 8px 6px;flex:1;align-items:center}
+.zthumb{position:relative;flex:none;width:70px;height:74px;padding:2px;border:3px solid var(--o);border-radius:14px;background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center}
+.zthumb svg{width:50px;height:50px;pointer-events:none}.zthumb span{font-size:10px;font-weight:600;color:var(--o);white-space:nowrap;overflow:hidden;max-width:64px;pointer-events:none}
+.zthumb.got{background:#dff5c8}.zthumb.got::after{content:'✓';position:absolute;right:2px;top:0;font-size:16px;font-weight:700;color:#2f8a2f}
+@media (max-width:700px){#zooView{--zt:150px}.ztitle{top:72px;font-size:18px}.zmore{font-size:16px}}
 /* slim tune writer: one thin strip under the island */
 .comp{grid-template-columns:minmax(0,1fr);padding:8px 10px;gap:6px;border-radius:18px}
 .comp-side{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px}
@@ -1525,7 +1572,7 @@ function renderMap(){
     ${n?`<g transform="translate(118 122)"><circle r="24" fill="#ffd23f" stroke="${O}" stroke-width="5"/><text y="9" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="24" fill="${O}">♪${n}</text></g>`:''}
    </g></g>`}).join('')}`;
 }
-function pageTiles(){return state.page===1?COUNTRIES.map(c=>({...c,label:`${c.flag} ${c.name}`})):state.page===2?EGGI.map(e=>({...e,sz:1.3})):state.page===3?GAMES.map(g=>({...g,sz:1})):state.page===4?[{...HWCAST,sz:1.6},{...HWSHIP,sz:1.6}]:state.page===5?[{...FARMTILE,sz:2}]:state.page===6?PUZZLES.map(z=>({...z,sz:1})):state.page===7?ZHL.map(z=>({...z,sz:1})):state.page===8?WHYC.map(z=>({...z,sz:1})):state.page===9?DAILY.map(z=>({...z,sz:1})):state.page===10?[{...MCTILE,sz:2}]:state.page===11?MIGJ.map(z=>({...z,sz:MIGJ.length>2?1.2:1.6})):[...ISLANDS,...Object.values(SPECIAL)]}
+function pageTiles(){return state.page===1?COUNTRIES.map(c=>({...c,label:`${c.flag} ${c.name}`})):state.page===2?EGGI.map(e=>({...e,sz:1.3})):state.page===3?GAMES.map(g=>({...g,sz:1})):state.page===4?[{...HWCAST,sz:1.6},{...HWSHIP,sz:1.6}]:state.page===5?[{...FARMTILE,sz:2}]:state.page===6?PUZZLES.map(z=>({...z,sz:1})):state.page===7?ZHL.map(z=>({...z,sz:1})):state.page===8?WHYC.map(z=>({...z,sz:1})):state.page===9?DAILY.map(z=>({...z,sz:1})):state.page===10?[{...MCTILE,sz:2}]:state.page===11?MIGJ.map(z=>({...z,sz:MIGJ.length>2?1.2:1.6})):[...ISLANDS,...Object.values(SPECIAL),ZOOT]}
 function renderMini(){
   $('miniSvg').innerHTML=`${[...ISLANDS,...Object.values(SPECIAL)].map(i=>{const [x,y]=WORLD.at[i.id];return `<ellipse cx="${x}" cy="${y+10}" rx="200" ry="95" fill="${i.ground}" stroke="${O}" stroke-width="22"/>`}).join('')}<rect id="miniCam" fill="none" stroke="#ffd23f" stroke-width="30" rx="40"/>`;
 }
@@ -4361,6 +4408,89 @@ function gmRunInit(){const A=$('gArea').getBoundingClientRect();gm.W=A.width;gm.
  for(let i=0;i<6;i++){gmSpawn();for(const r of gm.run)r.x+=gm.W*.16}
  gTimers.push(setInterval(gmSpawn,900));const me=gm;requestAnimationFrame(function loop(now){if(gm!==me)return;gmRunStep(now);requestAnimationFrame(loop)})}
 addEventListener('resize',()=>{if(gm&&state.gId==='dGnu'){const A=$('gArea').getBoundingClientRect();gm.W=A.width;gm.H=A.height;$('gArea').classList.toggle('gmnarrow',gm.W<900)}});
+
+/* ---------- ZOO ISLAND: a huge full-screen zoo with a zookeeper ---------- */
+const ZOOT={id:'zoo',name:'Zoo Island',ground:'#9ad16b',edge:'#f3e3a0',sz:1.15};
+MINI.zoo=`<g stroke="none"><rect x="-170" y="-40" width="340" height="90" rx="20" fill="#7cc14f"/><path d="M-170 30h340" stroke="#e9d18b" stroke-width="22"/></g>
+ <g stroke="${O}" stroke-width="5"><rect x="-70" y="-120" width="18" height="120" fill="#a0612b"/><rect x="52" y="-120" width="18" height="120" fill="#a0612b"/><rect x="-92" y="-150" width="184" height="50" rx="14" fill="#ffd23f"/></g>
+ <text x="0" y="-113" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="40" fill="${O}" stroke="none">ZOO</text>
+ <g stroke="${O}" stroke-width="4" fill="#fff">${[-180,-150,-120,120,150,180].map(x=>`<rect x="${x-6}" y="-30" width="12" height="44" rx="4"/>`).join('')}<path d="M-186 -18h80M106 -18h80" fill="none"/></g>
+ <use href="#sp-safari-0" x="-170" y="-90" width="70" height="70"/><use href="#sp-ice-5" x="100" y="-92" width="70" height="70"/><use href="#sp-farm-5" x="-35" y="-60" width="70" height="70"/>`;
+const ZHAB=[['farm','Farm','🐮','#a8d86b','🌾 🏡 🌻'],['safari','Safari','🦁','#e8c779','🌳 🪨 🌾'],['sea','Sea','🐳','#4fb8e8','🪸 🐚 🫧'],['wild','Woods','🦊','#6fb35a','🌲 🍄 🌲'],['cold','Snow','🐧','#e8f5ff','❄️ 🧊 ⛄'],['dino','Dinos','🦖','#9fbf5a','🌋 🌿 🥚'],
+ ['magic','Magic','🐉','#f2c8f0','🏰 🌈 ✨'],['spooky','Spooky','🎃','#8a73b8','🎃 🕸️ 🌙'],['holiday','Holidays','🎄','#f2fbff','🎄 🎁 ⭐'],['vehicle','Vehicles','🚗','#b9bec6','🚦 🏁 ⛽'],['space','Space','🚀','#262c55','🪐 ⭐ 🌙'],['robot','Robots','🤖','#c9d3dc','⚙️ 🔋 🔧']];
+const ZKEEP=`<svg viewBox="0 0 100 160" aria-hidden="true"><g stroke="#2b1d0e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+ <g class="zkl"><rect x="34" y="104" width="13" height="44" rx="6" fill="#7a5530"/><ellipse cx="38" cy="150" rx="11" ry="6" fill="#4a2f16"/></g><g class="zkr"><rect x="53" y="104" width="13" height="44" rx="6" fill="#7a5530"/><ellipse cx="62" cy="150" rx="11" ry="6" fill="#4a2f16"/></g>
+ <path d="M28 64q22-10 44 0l4 46H24z" fill="#5c9b3a"/><path d="M50 60v48" fill="none"/><rect x="58" y="74" width="12" height="9" rx="2" fill="#ffd23f"/>
+ <g class="zka"><path d="M72 68q14 16 10 34" fill="none" stroke="#5c9b3a" stroke-width="10"/><circle cx="82" cy="104" r="6" fill="#f3c9a0"/><path d="M74 104h18l-3 16H77z" fill="#9aa4ad"/></g>
+ <path d="M28 68q-12 16-8 32" fill="none" stroke="#5c9b3a" stroke-width="10"/><circle cx="20" cy="102" r="6" fill="#f3c9a0"/>
+ <circle cx="50" cy="40" r="20" fill="#f3c9a0"/><circle cx="43" cy="40" r="2.6" fill="#2b1d0e" stroke="none"/><circle cx="57" cy="40" r="2.6" fill="#2b1d0e" stroke="none"/><path d="M43 48q7 6 14 0" fill="none"/><circle cx="38" cy="47" r="3.5" fill="#ff9aa2" stroke="none"/><circle cx="62" cy="47" r="3.5" fill="#ff9aa2" stroke="none"/>
+ <path d="M30 50q-6 14 4 18M70 50q6 14-4 18" fill="none" stroke="#8a4b1c" stroke-width="7"/>
+ <ellipse cx="50" cy="26" rx="34" ry="7" fill="#d9b56a"/><path d="M32 26q0-20 18-20t18 20z" fill="#e6c57d"/><path d="M33 22h34" stroke="#7a5530" stroke-width="4"/></g></svg>`;
+let zoo=null;
+function zooLoad(){try{const a=JSON.parse(localStorage.getItem('ai-zoo-v1')||'[]');return a.filter(k=>ALL.some(x=>x.key===k))}catch(e){return[]}}
+function zooSave(){try{localStorage.setItem('ai-zoo-v1',JSON.stringify(zoo.have))}catch(e){}}
+function zooSay(t,speak=true){const b=$('zkSay');if(b){b.textContent=t;b.hidden=false;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');clearTimeout(zoo.sayT);zoo.sayT=setTimeout(()=>{if($('zkSay'))$('zkSay').hidden=true},4200)}if(speak)sayKid(t)}
+function openZoo(){if(busy)return;stop();closeComp();speechTok++;
+ let V=$('zooView');if(!V){V=document.createElement('div');V.id='zooView';document.body.appendChild(V);V.addEventListener('pointerdown',zooDown);addEventListener('resize',()=>{if(zoo&&!$('zooView').hidden)zooBuild(true)});addEventListener('keydown',e=>{if(e.key==='Escape'&&zoo&&!$('zooView').hidden)zooClose()})}
+ zoo={have:zooLoad(),cat:'all',pens:{},els:{},timers:[],kx:0,busyK:0};V.hidden=false;document.body.classList.add('zooOpen');zooBuild(false);
+ zoo.timers.push(setInterval(zooWander,650),setInterval(zooKeeperIdle,7000));
+ setTimeout(()=>zooSay(zoo.have.length?`Welcome back to the zoo! We have ${zoo.have.length} animals. Who else wants to move in?`:`Hi! I'm the zookeeper. Let's build the biggest zoo! Tap an animal at the bottom to bring it in.`),400)}
+function zooClose(){if(!zoo)return;zoo.timers.forEach(clearInterval);speechTok++;try{speechSynthesis.cancel()}catch(e){}$('zooView').hidden=true;document.body.classList.remove('zooOpen');zoo=null;try{$('map').focus({preventScroll:true})}catch(e){}}
+function zooGeom(){const vw=innerWidth,vh=innerHeight,trayH=vw<700?150:132,H=Math.max(360,vh-trayH),penW=Math.max(300,Math.min(520,H*.78)),gap=26,plaza=300,W=plaza+6*(penW+gap)+60,top=vw<700?124:52,penH=(H-top-96)/2,pathY=top+penH+14;return {vw,vh,H,W,penW,penH,gap,plaza,trayH,top,pathY}}
+function zooBuild(keepScroll){const V=$('zooView'),G=zooGeom();zoo.G=G;const sc=keepScroll&&$('zooScroll')?$('zooScroll').scrollLeft:0;
+ const pens=ZHAB.map((h,i)=>{const col=i%6,row=i/6|0,x=G.plaza+col*(G.penW+G.gap),y=row?G.pathY+64:G.top;return {c:h[0],n:h[1],e:h[2],bg:h[3],deco:h[4].split(' '),x,y,w:G.penW,h:G.penH}});
+ zoo.pens=Object.fromEntries(pens.map(p=>[p.c,p]));
+ const trees=[];for(let i=0;i<14;i++)trees.push(`<span class="ztree" style="left:${G.plaza+i*(G.W-G.plaza)/14+20}px;top:${G.pathY-8+(i%2?-6:8)}px">${i%3?'🌳':'🌷'}</span>`);
+ V.innerHTML=`<div class="zscroll" id="zooScroll"><div class="zworld" id="zooWorld" style="width:${G.W}px;height:${G.H}px">
+  <div class="zpath" style="top:${G.pathY}px;height:52px"></div><div class="zpath" style="left:40px;width:${G.plaza-60}px;top:40px;bottom:30px;height:auto"></div>${trees.join('')}
+  <div class="zgate" style="left:40px;top:${G.pathY-150}px"><div class="zsign">🦁 ZOO 🐘</div><div class="zpost l"></div><div class="zpost r"></div></div>
+  <div class="zhut" style="left:60px;top:${G.H-140}px">🏠<b>Keeper</b></div>
+  ${pens.map(p=>`<div class="zpen ${p.c==='space'?'dark':''}" id="zpen-${p.c}" data-c="${p.c}" style="left:${p.x}px;top:${p.y}px;width:${p.w}px;height:${p.h}px;--bg:${p.bg}">
+    <div class="zdeco">${p.deco.map((d,j)=>`<span style="left:${[8,70,40][j]}%;top:${[10,16,62][j]}%">${d}</span>`).join('')}</div>
+    <div class="zlab">${p.e} ${p.n} <i id="zcnt-${p.c}">0</i></div></div>`).join('')}
+  <div class="zkeeper" id="zKeeper">${ZKEEP}<div class="zsay" id="zkSay" hidden></div></div>
+ </div></div>
+ <button class="zback" data-z="back">◀ Map</button><div class="ztitle">Zoo Island <span id="zTot"></span></div><button class="zmore" data-z="more">✨ 10 new friends</button>
+ <div class="ztray"><div class="zcats">${CATS.map(c=>`<button class="zcat ${c[0]===zoo.cat?'on':''}" data-z="cat" data-c="${c[0]}">${c[1]} ${c[2]}</button>`).join('')}</div><div class="zpick" id="zPick"></div></div>`;
+ zoo.els={};zoo.have.forEach(k=>zooPlace(k,false));zooCounts();zooPick();
+ zoo.kx=G.plaza-120;zoo.ky=G.pathY-100;zooKeeperTo(zoo.kx,zoo.ky,0);$('zooScroll').scrollLeft=sc}
+function zooPick(){const P=$('zPick');if(!P)return;const ks=catKeys(zoo.cat);P.innerHTML=ks.map(k=>{const x=byKey(k);return `<button class="zthumb ${zoo.have.includes(k)?'got':''}" data-z="add" data-k="${k}" aria-label="${x.a.n}">${spr(k,'zt')}<span>${x.a.n}</span></button>`}).join('');P.scrollLeft=0}
+function zooCounts(){ZHAB.forEach(h=>{const e=$('zcnt-'+h[0]);if(e)e.textContent=zoo.have.filter(k=>catOf(k)===h[0]).length});const t=$('zTot');if(t)t.textContent=`🏆 ${zoo.have.length} / ${ALL.length}`}
+function zooSpot(p,s){return [8+Math.random()*(p.w-s-16),44+Math.random()*(p.h-s-52)]}
+function zooPlace(k,isNew){const c=catOf(k),p=zoo.pens[c];if(!p)return;const pen=$('zpen-'+c),s=Math.max(54,Math.min(112,p.w/4.6,p.h/2.6)),[x,y]=zooSpot(p,s),b=document.createElement('button');
+ b.className='zanimal'+(isNew?' new':'');b.dataset.z='pet';b.dataset.k=k;b.style.cssText=`width:${s}px;height:${s}px;left:${x}px;top:${y}px;animation-delay:${-Math.random()*2}s`;b.setAttribute('aria-label',byKey(k).a.n);b.innerHTML=spr(k,'za');pen.appendChild(b);zoo.els[k]=b;return b}
+function zooScrollTo(px,smooth=true){const S=$('zooScroll');S.scrollTo({left:Math.max(0,px-S.clientWidth/2),behavior:smooth?'smooth':'auto'})}
+function zooKeeperTo(x,y,ms=1800){const K=$('zKeeper');if(!K)return;const dir=x<zoo.kx?-1:1;zoo.kx=x;zoo.ky=y;K.style.transition=`left ${ms}ms linear,top ${ms}ms linear`;K.style.left=x+'px';K.style.top=y+'px';K.querySelector('svg').style.transform=`scaleX(${dir})`;
+ if(ms){K.classList.add('walk');clearTimeout(zoo.kT);zoo.kT=setTimeout(()=>{if($('zKeeper'))$('zKeeper').classList.remove('walk')},ms)}}
+function zooKeeperGo(c){const p=zoo.pens[c],G=zoo.G,x=p.x+p.w/2-45,y=G.pathY-104,d=Math.abs(x-zoo.kx);zooKeeperTo(x,y,Math.min(2600,300+d*2.2));return Math.min(2600,300+d*2.2)}
+function zooAdd(k){const x=byKey(k),c=catOf(k),p=zoo.pens[c];if(!p)return;
+ if(zoo.have.includes(k)){zooScrollTo(p.x+p.w/2);const e=zoo.els[k];if(e){e.classList.remove('hop');void e.offsetWidth;e.classList.add('hop')}kidCall(x.a,.5);zooSay(`${x.a.n} already lives here, in the ${p.n} area!`);return}
+ zoo.have.push(k);zooSave();zooScrollTo(p.x+p.w/2);zooKeeperGo(c);const e=zooPlace(k,true);kidCall(x.a,.55);chime();addStar&&0;
+ const b=document.querySelector(`.zthumb[data-k="${k}"]`);if(b)b.classList.add('got');zooCounts();
+ const n=zoo.have.length;if(n%5===0){cheer(`Your zoo has ${n} animals!`)}else zooSay(pick([`Welcome to the zoo, ${x.a.n}!`,`Here's your new home, ${x.a.n}!`,`The ${x.a.n} moves into the ${p.n} area!`,`Hooray! A ${x.a.n.toLowerCase()} for our zoo!`]));
+ if(n===ALL.length)setTimeout(()=>awardShow('The whole zoo is full! You are the best zookeeper!'),1500)}
+function zooWander(){if(!zoo)return;const ks=Object.keys(zoo.els);for(let i=0;i<Math.min(6,ks.length);i++){const k=pick(ks),e=zoo.els[k],p=zoo.pens[catOf(k)];if(!e||!p)continue;const s=e.offsetWidth,[x,y]=zooSpot(p,s),ox=parseFloat(e.style.left);e.style.left=x+'px';e.style.top=y+'px';e.firstChild.style.transform=`scaleX(${x<ox?-1:1})`}}
+function zooKeeperIdle(){if(!zoo||!zoo.have.length)return;const c=catOf(pick(zoo.have));const ms=zooKeeperGo(c);setTimeout(()=>{if(zoo&&Math.random()<.4)zooSay(pick(['Time to clean up!','Who is hungry?','Everybody is happy today!','Tap me for feeding time!']),false)},ms)}
+function zooFeed(){const near=ZHAB.map(h=>zoo.pens[h[0]]).sort((a,b)=>Math.abs(a.x+a.w/2-zoo.kx)-Math.abs(b.x+b.w/2-zoo.kx))[0];const pen=$('zpen-'+near.c);
+ const food={farm:'🌽',safari:'🥩',sea:'🐟',wild:'🍎',cold:'🐟',dino:'🥬',magic:'🍰',spooky:'🍬',holiday:'🍪',vehicle:'⛽',space:'🌟',robot:'🔋'}[near.c];
+ for(let i=0;i<8;i++){const f=document.createElement('span');f.className='zfood';f.textContent=food;f.style.left=(10+Math.random()*80)+'%';f.style.animationDelay=(i*.08)+'s';pen.appendChild(f);setTimeout(()=>f.remove(),1800)}
+ pen.querySelectorAll('.zanimal').forEach((e,i)=>setTimeout(()=>{e.classList.remove('hop');void e.offsetWidth;e.classList.add('hop')},300+i*60));
+ const one=zoo.have.filter(k=>catOf(k)===near.c);if(one.length)kidCall(byKey(pick(one)).a,.5);zooSay(one.length?`Feeding time in the ${near.n} area! Yum yum!`:`The ${near.n} area is empty. Let's bring some animals!`)}
+function zooDown(e){const b=e.target.closest('button,.zkeeper');if(!b||!zoo)return;softPop();
+ if(b.classList.contains('zkeeper')){const K=$('zKeeper');K.classList.remove('wave');void K.offsetWidth;K.classList.add('wave');zooFeed();return}
+ const z=b.dataset.z;
+ if(z==='back'){zooClose();return}
+ if(z==='cat'){zoo.cat=b.dataset.c;document.querySelectorAll('.zcat').forEach(x=>x.classList.toggle('on',x===b));zooPick();if(zoo.pens[zoo.cat]){zooScrollTo(zoo.pens[zoo.cat].x+zoo.pens[zoo.cat].w/2);zooKeeperGo(zoo.cat)}return}
+ if(z==='add'){zooAdd(b.dataset.k);return}
+ if(z==='pet'){const k=b.dataset.k,x=byKey(k);b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop');kidCall(x.a,.55);sayKid(x.a.n);return}
+ if(z==='more'){const left=ALL.map(x=>x.key).filter(k=>!zoo.have.includes(k)).sort(()=>Math.random()-.5).slice(0,10);if(!left.length){zooSay('Every animal already lives in our zoo!');return}
+  left.forEach((k,i)=>setTimeout(()=>{if(!zoo)return;zoo.have.push(k);zooSave();zooPlace(k,true);zooCounts();const t=document.querySelector(`.zthumb[data-k="${k}"]`);if(t)t.classList.add('got');if(i%3===0)kidCall(byKey(k).a,.4)},i*180));
+  setTimeout(()=>{if(zoo)cheer(`${left.length} new friends moved in!`)},left.length*180+300);return}}
+{const _ez=enterIsle;enterIsle=function(id){if(id==='zoo'){openZoo();return}return _ez.apply(this,arguments)}}
+
+{let _h=WORLD.h;Object.defineProperty(WORLD,'h',{get(){let p0=false;try{p0=state&&state.page===0}catch(e){}return _h+(p0?560:0)},set(v){_h=v},configurable:true,enumerable:true})}
+{const _ul=useLayout;useLayout=function(m){const r=_ul.apply(this,arguments);WORLD.at.zoo=m==='p'?[820,2410]:[1120,1900];return r}}
+WORLD.at.zoo=WORLD.w<2000?[820,2410]:[1120,1900];
 
 /* ---------- TUNE WRITER (music staff) ---------- */
 let ed=null; // {k, n:[16 staff positions or null], m:'call'|'tone', col}
