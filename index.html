@@ -825,6 +825,9 @@ h1{font:700 clamp(34px,5.4vw,54px)/1.05 Fredoka,system-ui,sans-serif;letter-spac
 .mgbf .mga .mgsp{animation:bfflap 1.2s ease-in-out infinite}
 .mgbf .mga.shut .mgsp{animation:none;transform:scaleX(.4)}
 .mgbf .mga .mgsp{transition:transform .5s}
+.mgcb .cbsnow{background:rgba(255,255,255,.85);border:4px solid #c9dcf0}
+.mgcb .mga.cblie .mgsp{animation:none;transform:rotate(14deg) scaleY(.7);transform-origin:50% 90%}
+.mgcb .mga.cbwob .mgsp{animation:wig .5s ease-in-out 3,breathe 2s ease-in-out 1.5s infinite}
 @keyframes bfflap{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.45) translateY(-6%)}}
 .bfgrow{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);width:clamp(150px,30vh,240px);aspect-ratio:1;border:5px solid var(--o);border-radius:50%;background:rgba(255,255,255,.7);box-shadow:0 6px 0 var(--o);cursor:pointer;padding:10px;animation:micp 1.6s ease-in-out infinite}
 .bfgrow svg{width:100%;height:100%}.bfgrow.pop{animation:zpop .5s ease-out}
@@ -2428,6 +2431,11 @@ EXTRA.animals.push({n:'Monarch butterfly',role:'call',s:{w:'sine',f:[1100,1500],
 {const h=`<path d="M57 36q-6-14-16-20" fill="none" stroke-width="3"/><circle cx="40" cy="15" r="4" fill="#2b2b2b"/><path d="M58 50C42 18 8 16 10 44c2 18 30 22 48 18z" fill="#f77f00" stroke="#1b1b1b" stroke-width="6"/><path d="M58 64c-22-2-40 16-30 34 10 12 28-2 30-22z" fill="#ffa62b" stroke="#1b1b1b" stroke-width="6"/><path d="M56 52L22 32M56 56L16 46M56 60L24 58M56 68L32 86M56 72L44 96" fill="none" stroke="#1b1b1b" stroke-width="3"/>${[[13,40],[12,49],[17,57],[27,26],[30,100],[24,93]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.6" fill="#fff" stroke="none"/>`).join('')}`;
 SPR.xtra.push(`${h}<g transform="matrix(-1 0 0 1 120 0)">${h}</g><ellipse cx="60" cy="68" rx="6" ry="24" fill="#2b2b2b"/><circle cx="60" cy="42" r="11" fill="#2b2b2b"/>${eye(55,41,3.4)}${eye(65,41,3.4)}<path d="M56 48q4 3 8 0" fill="none" stroke="#fff" stroke-width="2"/>`)}
 const MONARCH='xtra:'+(EXTRA.animals.length-1);
+EXTRA.animals.push({n:'Caribou',role:'call',s:{w:'sawtooth',f:[170,110],d:.35,r:2,g:.1,fl:['lowpass',520,3]}});
+SPR.xtra.push(`<path d="M32 88v22M44 90v20M74 90v20M86 88v22" stroke-width="7" stroke-linecap="round"/><path d="M27 110h9M39 110h9M69 110h9M81 110h9" stroke="#3a2a1e" stroke-width="5" stroke-linecap="round"/><path d="M26 70q-10 2-8 12l10-2z" fill="#f1ead8"/><ellipse cx="56" cy="76" rx="34" ry="19" fill="#8b6b4a"/><path d="M26 82q30 16 60 2-6 12-30 12-22 0-30-14z" fill="#e9dfc8"/>
+ <path d="M68 70q2-18 14-26l14 6q2 16-6 28-12 6-22-8z" fill="#f1ead8"/><path d="M84 46q8-10 20-4l10 18q2 9-7 9h-8l-13-14z" fill="#8b6b4a"/><ellipse cx="112" cy="66" rx="5" ry="4" fill="#3a2a1e"/><path d="M86 48l-12-4 6 9z" fill="#8b6b4a"/>
+ <g fill="none" stroke-linecap="round"><path d="M88 42q-10-18 0-36M89 24l-12-6M88 12l8-8M96 42q2-20 18-30M108 16l4-10M104 24l12 2" stroke="${O}" stroke-width="10"/><path d="M88 42q-10-18 0-36M89 24l-12-6M88 12l8-8M96 42q2-20 18-30M108 16l4-10M104 24l12 2" stroke="#d8b97a" stroke-width="5"/></g>${eye(98,52,3.5)}`);
+const CARIBOU='xtra:'+(EXTRA.animals.length-1);
 const ALL=[...ISLANDS,EXTRA,WX,DN,HW,BABY,PET,HOLI,COOL,ALIEN,VEH,SPACE,SAF2,DINO2,SEA2].flatMap(i=>i.animals.map((a,k)=>({key:i.id+':'+k,isl:i,k,a})));
 const AZ=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
 const first=x=>x.a.n[0].toUpperCase();
@@ -2451,6 +2459,7 @@ function renderSpecial(){
 /* Categories: used by the picker chips and the Sort it! game */
 const CATS=[['all','🌈','All'],['farm','🐮','Farm'],['sea','🐳','Sea'],['safari','🦁','Safari'],['wild','🦊','Woods'],['cold','🐧','Snow'],['dino','🦖','Dinos'],['magic','🐉','Magic'],['spooky','🎃','Spooky'],['holiday','🎄','Holidays'],['vehicle','🚗','Vehicles'],['space','🚀','Space'],['robot','🤖','Robots']];
 const CAT_NAME={sea:['Anglerfish','Shark','Jellyfish','Pufferfish','Eel','Narwhal','X-ray fish','Turtle','Axolotl'],safari:['Croc','Camel','Kangaroo','Vulture','Peacock'],wild:['Panda','Crane','Koala','Platypus','Iguana','Jaguar','Quail','Ninja panda'],magic:['Unicorn'],vehicle:['Monster truck'],space:['Astronaut','Rocket','UFO']};
+CAT_NAME.cold=['Caribou'];
 const CAT_POOL={farm:'farm',baby:'farm',pet:'farm',sea:'sea',sea2:'sea',wild:'wild',jungle:'wild',xtra:'wild',wx:'wild',ice:'cold',stone:'cold',safari:'safari',saf2:'safari',prehistoric:'dino',dn:'dino',dino2:'dino',fire:'magic',creepy:'spooky',hw:'spooky',holi:'holiday',veh:'vehicle',space:'space',alien:'space',cool:'robot'};
 function catOf(key){const x=byKey(key);for(const [c,ns] of Object.entries(CAT_NAME))if(ns.includes(x.a.n))return c;return CAT_POOL[x.isl.id]||'wild'}
 const catKeys=c=>ALL.map(x=>x.key).filter(k=>c==='all'||catOf(k)===c);
@@ -3915,6 +3924,8 @@ MIGJ.push({id:'jGeese',name:'Goose Journey',ground:'#f4a261',edge:'#ffd8a8',sky:
 MINI.jGeese=`<path d="M-150 -20q80-60 150-20t150-20" fill="none" stroke="#8a3b2a" stroke-width="8" stroke-dasharray="14 10"/>${[[-150,-20,'🍁'],[-40,-50,'💧'],[60,-40,'🌽'],[150,-40,'☀️']].map(([x,y,e])=>`<text x="${x}" y="${y+12}" font-size="34" text-anchor="middle" stroke="none">${e}</text>`).join('')}${[[20,-140,80],[-40,-116,60],[-40,-170,60],[-90,-96,50]].map(([x,y,w])=>`<use href="#sp-${GOOSE.replace(':','-')}" x="${x}" y="${y}" width="${w}" height="${w}"/>`).join('')}`;
 MIGJ.push({id:'jMonarch',name:'Butterfly Journey',ground:'#ffb35c',edge:'#ffe0b5',sky:['#ffe0b5','#fff6e8'],pad:['#f77f00','#b35400'],hint:'Fly with the monarch butterflies to Mexico!'});
 MINI.jMonarch=`<path d="M-150 -20q80-60 150-20t150-20" fill="none" stroke="#d9480f" stroke-width="8" stroke-dasharray="14 10"/>${[[-150,-20,'🥚'],[-40,-50,'🌸'],[60,-40,'🌲'],[150,-40,'🌱']].map(([x,y,e])=>`<text x="${x}" y="${y+12}" font-size="34" text-anchor="middle" stroke="none">${e}</text>`).join('')}${[[-20,-150,90],[-90,-110,60],[70,-120,60]].map(([x,y,w])=>`<use href="#sp-${MONARCH.replace(':','-')}" x="${x}" y="${y}" width="${w}" height="${w}"/>`).join('')}`;
+MIGJ.push({id:'jCaribou',name:'Caribou Journey',ground:'#9db4cc',edge:'#e3eef8',sky:['#d6e6f5','#f4f9ff'],pad:['#8b6b4a','#5a4430'],hint:'Walk with the caribou to the Arctic coast!'});
+MINI.jCaribou=`<path d="M-150 -20q80-60 150-20t150-20" fill="none" stroke="#6b4f35" stroke-width="8" stroke-dasharray="14 10"/>${[[-150,-20,'🌲'],[-40,-50,'⛰️'],[60,-40,'🌊'],[150,-40,'🍼']].map(([x,y,e])=>`<text x="${x}" y="${y+12}" font-size="34" text-anchor="middle" stroke="none">${e}</text>`).join('')}${[[-30,-150,90],[-110,-115,64],[60,-118,64]].map(([x,y,w])=>`<use href="#sp-${CARIBOU.replace(':','-')}" x="${x}" y="${y}" width="${w}" height="${w}"/>`).join('')}`;
 const MIG=Object.fromEntries(MIGJ.map(z=>[z.id,z]));Object.assign(GAME,MIG);
 const GNU='saf2:8',ZEB='safari:3';
 const MSTOP=[['🍼','Serengeti','Tanzania'],['💧','Grumeti River',''],['🌊','Mara River',''],['🌿','Masai Mara','Kenya']];
@@ -4133,6 +4144,66 @@ JRN.jMonarch={hero:MONARCH,line:'#d9480f',bg:bfBg,badge:'🏅 Butterfly Hero!',
   if(S.act==='cluster'&&v==='tree'&&!b.dataset.done){mg.cl++;tink(800+mg.cl*150);
     for(let j=0;j<7;j++){const k=document.createElement('div');k.className='bfmini';const yy=12+Math.random()*68,half=6+yy*.5;k.style.left=(50+(Math.random()*2-1)*half*.9)+'%';k.style.top=yy+'%';k.style.animationDelay=(j*.08)+'s';k.innerHTML=spr(J.hero);b.appendChild(k)}
     if(mg.cl<5)migSay([['Flutter, flutter!','More butterflies!','The tree is turning orange!','So many!'][mg.cl-1]]);else{b.dataset.done=1;migGood('Wow! A tree full of monarchs, all cozy and warm.',true)}return true}
+  return false}};
+/* Caribou Journey: caribou walk from the winter forest to the Arctic coast to have their calves (uses JRN build/tap hooks) */
+function cbBg(kind){
+  const snow=kind==='snow'||kind==='trail',sky=kind==='tundra'?['#9fdcff','#fff3d6']:kind==='autumn'?['#ffd8a8','#fff3e0']:snow?['#c9dcf0','#f4f9ff']:['#a8d8ff','#eef8ff'];
+  let s=`<defs><linearGradient id="mgsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs><rect width="1000" height="460" fill="url(#mgsky)"/><g stroke="${O}" stroke-width="5" stroke-linejoin="round">`;
+  s+=kind==='tundra'?`<circle cx="820" cy="120" r="40" fill="#ffd23f"/>`:snow?`<circle cx="860" cy="70" r="32" fill="#fff6c8"/>${P.cloud(150,34,.6)}`:`<circle cx="860" cy="74" r="38" fill="#ffe36b"/>${P.cloud(140,40,.6)}${P.cloud(520,26,.5)}`;
+  if(kind==='mountain'||kind==='trail'||kind==='river')s+=`<path d="M-20 250l180-170 140 110 170-150 190 170 150-120 200 160z" fill="#9db4cc"/><path d="M130 110l30-30 34 26-22-4-14 12zM480 70l20-30 36 32-24-6zM800 110l20-20 26 22z" fill="#fff"/>`;
+  if(kind==='tundra')s+=`<path d="M0 230q250-12 500 0t500 0v30H0z" fill="#4cc9f0"/><path d="M120 236q20-6 40 0M620 240q20-6 40 0" fill="none" stroke="#fff" stroke-width="4"/>`;
+  const ground=snow?'#f4f8fc':kind==='tundra'?'#8fd16b':kind==='autumn'?'#d9a55b':'#b9d27a';
+  s+=`<path d="M0 250q250-40 500-10t500-10V460H0z" fill="${ground}"/><g class="mgscroll">`;
+  const pine=(x,y,k=1)=>`<rect x="${x-5*k}" y="${y}" width="${10*k}" height="${20*k}" fill="#7a4a1f"/><path d="M${x} ${y-110*k}l-40 ${70*k}h18l-30 ${40*k}h104l-30-${40*k}h18z" fill="#2d6a4f"/>${snow?`<path d="M${x} ${y-110*k}l-14 ${24*k}h28zM${x-24*k} ${y-36*k}h20l-6 8zM${x+6*k} ${y-36*k}h20l-14 8z" fill="#fff" stroke-width="3"/>`:''}`;
+  if(kind==='snow')s+=[[60,300],[200,330],[800,320],[940,300],[1300,320],[1600,300]].map(([x,y])=>pine(x,y)).join('');
+  if(kind==='trail')s+=[[80,300,.7],[520,310,.6],[980,300,.7],[1400,310,.6],[1800,300,.7]].map(([x,y,k])=>pine(x,y,k)).join('')+[[260,330],[700,360],[1150,340],[1600,350]].map(([x,y])=>`<path d="M${x} ${y}q20-14 40 0" fill="none" stroke="#c9dcf0" stroke-width="4"/>`).join('');
+  if(kind==='mountain')s+=[[300,330],[760,350],[1200,330],[1650,345]].map(([x,y])=>`<path d="M${x} ${y}q30-34 60 0z" fill="#9a9a9a"/>`).join('');
+  if(kind==='river')s+=`<path d="M420 236q-20 130 10 230h170q-40-110-10-230z" fill="#4cc9f0"/><path d="M450 290q16-6 32 0M470 360q16-6 32 0M455 420q16-6 32 0M520 320q16-6 32 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`;
+  if(kind==='tundra'||kind==='autumn')s+=[...Array(12).keys()].map(i=>{const x=40+i*84,y=300+(i%3)*50,c=kind==='autumn'?['#e76f51','#f4a261','#ffd23f'][i%3]:['#ff8fab','#ffd23f','#ffffff','#c77dff'][i%4];return `<path d="M${x} ${y}v-20" stroke="#3a8a2e" stroke-width="4"/><circle cx="${x}" cy="${y-24}" r="8" fill="${c}" stroke-width="3"/>`}).join('');
+  return s+`</g></g>`}
+JRN.jCaribou={hero:CARIBOU,line:'#6b4f35',bg:cbBg,badge:'🏅 Caribou Hero!',
+ stops:[['🌲','Winter Forest'],['⛰️','Mountains'],['🌊','River'],['🍼','Arctic Coast']],
+ steps:[
+  {stop:0,bg:'snow',say:['This is a snowy forest in the far north. It is winter.','These are caribou. Caribou are a kind of deer. In some places, people call them reindeer!','Their food is hiding under the snow. Tap the snow to dig and find yummy lichen.'],act:'dig'},
+  {stop:0,bg:'trail',say:['Spring is coming! The caribou start a long, long walk north.','Caribou have big, wide feet, like snowshoes, so they do not sink in the snow.','Tap the Walk button to walk.'],act:'walk'},
+  {stop:1,bg:'mountain',say:['Listen! When caribou walk, their feet make a clicking sound. Click, click, click!','Scientists think the clicking helps the herd stay together.','Tap each caribou to hear it click.'],act:'click'},
+  {stop:1,bg:'trail',say:['Mommy caribou and daddy caribou both have antlers. That is special! Other deer mommies do not.','Let\'s keep walking. Tap the Walk button.'],act:'walk'},
+  {stop:2,bg:'river',say:['Oh! A big river. That is okay. Caribou are great swimmers!','Their fur is full of tiny air tubes. It helps them float, like a life jacket.','Tap each caribou to help it swim across.'],act:'cross'},
+  {stop:3,bg:'tundra',say:['Hooray! We made it to the Arctic coast, by the sea!','This is where the mommy caribou have their babies. A baby caribou is called a calf.','Tap the mommies to meet their calves.'],act:'calves'},
+  {stop:3,bg:'tundra',say:['A caribou calf can stand up and walk when it is only about one hour old. Wow!','Tap each calf to help it take its first wobbly steps.'],act:'wobble'},
+  {stop:3,bg:'tundra',say:['In summer, the Arctic sun shines almost all day and all night.','Lots of green plants and flowers grow. Yummy!','Tap the plants to feed the hungry caribou.'],act:'graze'},
+  {stop:3,bg:'autumn',say:['When autumn comes, the caribou and their big calves walk all the way back to the forest.','Some caribou walk more than a thousand kilometers in one year. That is one of the longest walks of any land animal!','They do it every single year. You are a caribou journey hero!'],act:'end'}],
+ build(S,put,W){const st=$('gArea').querySelector('.mgstage');if(st)st.classList.add('mgcb');
+  if(S.act==='dig'){mg.dg=[[12,80],[36,84],[62,80],[86,84]];return [[6,56],[30,62],[56,56],[80,62]].map(([x,y])=>put(W,x,y,1)).join('')+mg.dg.map(([x,y],i)=>`<button class="mgkrill cbsnow" data-mg="d${i}" style="left:${x}%;top:${y}%" aria-label="Snow">❄️</button>`).join('')}
+  if(S.act==='walk'){$('mgBar').innerHTML=`<button class="zb mic ready" data-mg="walk">🐾 Walk!</button><div class="mgprog"><i id="mgProg"></i></div>`;return [...Array(8).keys()].map(i=>put(W,6+(i%4)*22+(i>3?10:0),48+(i>3?22:0)+(i%2)*4,i===6?.75:.95)).join('')}
+  if(S.act==='click')return [[4,52],[22,68],[42,52],[62,68],[80,52]].map(([x,y],i)=>put(W,x,y,1.05,'ck'+i)).join('');
+  if(S.act==='cross')return [[2,46],[16,56],[4,70],[20,80],[8,88],[24,64]].map(([x,y],i)=>put(W,x,y,.85,'cr'+i)).join('');
+  if(S.act==='calves')return [[6,58],[38,68],[68,56]].map(([x,y],i)=>put(W,x,y,1.15,'mom'+i)).join('');
+  if(S.act==='wobble')return [[4,54],[36,64],[66,52]].map(([x,y])=>put(W,x,y,1.15)).join('')+[[18,72],[50,80],[80,70]].map(([x,y],i)=>put(W,x,y,.6,'cf'+i).replace('class="mga"','class="mga cblie"')).join('');
+  if(S.act==='graze'){mg.pl=[[14,84],[40,88],[66,84],[90,88]];return [[4,48],[30,54],[56,48],[80,54]].map(([x,y],i)=>put(W,x,y,1,'gz'+i)).join('')+mg.pl.map(([x,y],i)=>`<button class="mgkrill" data-mg="p${i}" style="left:${x}%;top:${y}%" aria-label="Plant">${['🌿','🌸','🌱','🌼'][i]}</button>`).join('')}
+  if(S.act==='end'){$('mgBar').innerHTML=`<div class="mgbadge">${this.badge}</div><button class="zb" data-mg="again">🔁 Go again</button>`;return [[4,50,1],[18,70,.6],[32,52,1],[46,72,.6],[60,50,1],[74,70,.6],[86,52,1]].map(([x,y,s])=>put(W,x,y,s)).join('')}
+  return null},
+ tap(S,v,b,herd){const J=this,done=()=>{b.dataset.done=1;mg.count++},snd=(o,t=0,d=.1,g=.35)=>{if(audio()){ac.resume();one(o,ac.currentTime+.02+t,d,g,1)}},
+   bub=(txt,el)=>{const h=document.createElement('div');h.className='mghonk';h.textContent=txt;h.style.left=`calc(${el.style.left} + 5%)`;h.style.top=`calc(${el.style.top} - 16%)`;herd.appendChild(h);setTimeout(()=>h.remove(),1400)},
+   hop=el=>{if(!el)return;el.classList.remove('jump');void el.offsetWidth;el.classList.add('jump')};
+  if(S.act==='dig'&&v.startsWith('d')&&!b.dataset.done){done();const i=+v.slice(1);b.textContent='🌿';b.classList.add('cbdug');snd({n:1,d:.12,fl:['lowpass',700,1]},0,.12,.4);snd({n:1,d:.12,fl:['lowpass',700,1]},.16,.12,.4);
+    const c=herd.querySelectorAll('.mga')[i];if(c){c.style.top=(mg.dg[i][1]-14)+'%'}gTimers.push(setTimeout(()=>{hop(c);b.classList.add('gone')},900));
+    if(mg.count<4)migSay([['Dig, dig! Lichen!','Crunch, munch!','Yummy lichen!'][mg.count-1]]);else migGood('Everybody found lichen under the snow. Great digging!',true);return true}
+  if(S.act==='walk'&&v==='walk'){mg.count++;$('mgProg').style.width=Math.min(100,mg.count*20)+'%';herd.classList.remove('step');void herd.offsetWidth;herd.classList.add('step');
+    const sc=document.querySelector('.mgscroll');if(sc)sc.setAttribute('transform',`translate(${-mg.count*110} 0)`);for(let i=0;i<4;i++)snd({n:1,d:.05,fl:['highpass',1800,1]},i*.12,.05,.3);
+    if(mg.count===1)migSay(['Walk, walk, walk! Click, click, click!']);if(mg.count>=5){b.disabled=true;migGood(mg.step<2?'Look! Big mountains!':'Look! A big river!',true)}return true}
+  if(S.act==='click'&&v.startsWith('ck')&&!b.dataset.done){done();bub('Click! Click!',b);hop(b);for(let i=0;i<4;i++)snd({n:1,d:.025,fl:['highpass',2600,1]},i*.18,.03,.5);
+    if(mg.count<5)migSay([['Click, click!','Clickety click!','Click, click, click!','Click!'][mg.count-1]]);else gTimers.push(setTimeout(()=>{if(mg&&J.steps[mg.step]===S)migGood('Click, click! The whole herd is together.',true)},700));return true}
+  if(S.act==='cross'&&v.startsWith('cr')&&!b.dataset.done){done();b.style.left=(62+(mg.count%3)*11)+'%';const sp=document.createElement('div');sp.className='mgspout';sp.textContent='💦';sp.style.left='50%';sp.style.top=`calc(${b.style.top} - 10%)`;herd.appendChild(sp);setTimeout(()=>sp.remove(),1400);
+    snd({n:1,d:.5,fl:['lowpass',800,1]},.3,.5,.4);
+    if(mg.count<6)migSay([['Swim, swim! One!','Two!','Three! Splash!','Four!','Five!'][mg.count-1]]);else migGood('Six! Everybody swam across the river. Shake off the water!',true);return true}
+  if(S.act==='calves'&&v.startsWith('mom')&&!b.dataset.done){done();const k=document.createElement('div');k.className='mga baby';k.style.cssText=`left:calc(${b.style.left} + 13%);top:calc(${b.style.top} + 8%);--s:.55`;k.innerHTML=spr(J.hero,'mgsp');herd.appendChild(k);
+    if(mg.count<3)migSay([`${['One','Two'][mg.count-1]} calf! Hello, baby caribou!`]);else migGood('Three calves! Baby caribou drink milk from their mommy.',true);return true}
+  if(S.act==='wobble'&&v.startsWith('cf')&&!b.dataset.done){done();b.classList.remove('cblie');b.classList.add('cbwob');b.style.left=`calc(${b.style.left} + 6%)`;snd({w:'sine',f:[500,800]},0,.25,.25);
+    if(mg.count<3)migSay([['Up you get! Wobble, wobble!','Good job, little one!'][mg.count-1]]);else migGood('All three calves are walking. Soon they will run with their mommies!',true);return true}
+  if(S.act==='graze'&&v.startsWith('p')&&!b.dataset.done){done();const i=+v.slice(1),[x,y]=mg.pl[i],w=herd.querySelector(`[data-mg="gz${i}"]`);b.style.animation='none';
+    if(w){w.style.left=(x-8)+'%';w.style.top=(y-16)+'%'}gTimers.push(setTimeout(()=>{b.classList.add('gone');snd({w:'sine',f:[300,140]},0,.2,.35)},900));
+    if(mg.count<4)migSay([['Munch, munch!','Yum, flowers!','Crunchy green leaves!'][mg.count-1]]);else migGood('Everybody is full and happy. The calves grow big and strong!',true);return true}
   return false}};
 function jrStep(J){
   const S=J.steps[mg.step],A=$('gArea');mg.busy=true;mg.count=0;
