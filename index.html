@@ -729,6 +729,37 @@ h1{font:700 clamp(34px,5.4vw,54px)/1.05 Fredoka,system-ui,sans-serif;letter-spac
 .ffdone{position:absolute;inset:0;margin:auto;width:max-content;height:max-content;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:clamp(40px,14cqh,80px);line-height:1;background:#fff;border:5px solid var(--o);border-radius:28px;padding:14px 32px;box-shadow:0 8px 0 var(--o);z-index:5}
 .ffdone b{font:700 30px Fredoka,sans-serif;color:var(--o)}
 
+/* Mix Colours */
+.cm{position:absolute;inset:0;container-type:size}.cmin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;gap:10px;padding:clamp(70px,11vh,92px) 16px 16px}
+.cmtop{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:960px;flex-wrap:wrap}
+.cmq{text-align:center;font:700 clamp(20px,4.2cqh,32px) Fredoka,sans-serif;color:var(--o)}.cmq small{display:block;font:700 clamp(16px,2.6cqh,21px) Nunito,sans-serif;color:#5a3a6a}
+.cmpal{border:0;background:none;padding:0;cursor:pointer;width:clamp(64px,12cqh,100px);height:clamp(64px,12cqh,100px);flex:none;-webkit-tap-highlight-color:transparent}
+.cmmid{flex:1;min-height:0;width:100%;max-width:960px;display:flex;align-items:center;justify-content:center;gap:clamp(12px,5cqw,60px)}
+.cmfr,.cmbowl{border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;width:min(42cqw,44cqh,360px);aspect-ratio:1;max-height:100%;flex:none}
+.cmfr svg{width:100%;height:100%;overflow:visible}.cmf{fill:var(--c,#f3f0f5);transition:fill 1.3s ease-in-out}
+.cmfr.hop,.cmpal.hop svg,.cmpot.hop,.cmbowl.hop{animation:ffhop .6s ease-out}
+.cmbowl{position:relative;border-radius:50%;border:5px solid var(--o);background:#e9dcc6;box-shadow:0 8px 0 var(--o)}
+.cmwell{position:absolute;inset:8%;border-radius:50%;border:5px solid var(--o);background:#fffdf8;overflow:hidden}
+.cmb{position:absolute;top:28%;width:38%;height:44%;border-radius:50%;border:5px dashed #cbb8d6;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font:700 clamp(24px,6cqh,44px) Fredoka,sans-serif;color:#a994b8;transition:all .5s ease-in-out}
+.cmb.a{left:8%}.cmb.b{right:8%}.cmb.full{border:0;border-radius:46% 54% 52% 48%;background:var(--c);box-shadow:inset 0 0 0 4px rgba(58,20,80,.25);color:transparent;animation:cmdrop .5s ease-out}
+.cmwell.go .cmb.a{left:31%}.cmwell.go .cmb.b{right:31%}
+.cmsw{position:absolute;inset:-4%;border-radius:50%;opacity:0;background:conic-gradient(var(--a),var(--b),var(--a),var(--b),var(--a))}
+.cmwell.go .cmsw{opacity:1;transition:opacity .4s .4s;animation:cmspin 1.9s ease-in-out}
+.cmsol{position:absolute;inset:-4%;opacity:0;background:var(--m);transition:opacity .7s;display:flex;align-items:center;justify-content:center;text-align:center;font:700 clamp(20px,5cqh,38px)/1.15 Fredoka,sans-serif;color:var(--o)}
+.cmsol span{background:rgba(255,255,255,.9);border-radius:18px;padding:4px 14px}.cmsol small{display:block;font-size:.8em}
+.cmwell.mx .cmsol{opacity:1}
+@keyframes cmspin{from{transform:rotate(0)}to{transform:rotate(900deg)}}@keyframes cmdrop{from{transform:translateY(-60%) scale(.4)}70%{transform:scale(1.12)}}
+.cmpots{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,2cqw,20px);width:100%;max-width:820px}
+.cmpot{min-height:clamp(84px,17cqh,132px);border:5px solid var(--o);border-radius:22px;background:linear-gradient(#cdc6d4 0 20%,var(--o) 20% 23%,var(--c) 23%);box-shadow:0 6px 0 var(--o);cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding:0 4px 8px;-webkit-tap-highlight-color:transparent}
+.cmpot b{background:#fff;border:3px solid var(--o);border-radius:12px;padding:1px 10px;font:700 clamp(17px,3cqh,24px) Fredoka,sans-serif;color:var(--o)}
+.cmpot:active{transform:translateY(4px);box-shadow:0 2px 0 var(--o)}.cmpot.hint{animation:cmglow 1.2s ease-in-out infinite}
+@keyframes cmglow{50%{transform:translateY(-8px);box-shadow:0 14px 0 var(--o),0 0 0 8px #ffd23f}}
+.cmfound{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;flex:none}
+.cmchip{width:clamp(64px,12cqh,96px);height:clamp(64px,12cqh,96px);border-radius:50%;border:4px dashed #b79fc8;background:#fff;font:700 28px Fredoka,sans-serif;color:#a994b8;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
+.cmchip.on{border:4px solid var(--o);background:var(--c);color:var(--o);box-shadow:0 4px 0 var(--o)}
+.cmshow{gap:2cqw}.cmshow .cmfr{width:min(16.5cqw,40cqh,170px)}
+@container (max-height:480px){.cmin{display:grid;grid-template-columns:1fr minmax(170px,30%);grid-template-rows:auto auto 1fr;gap:4px 12px}.cmtop,.cmq{grid-column:1/-1}.cmpots{grid-template-columns:1fr 1fr;height:100%}.cmpot{min-height:64px}.cmfr,.cmbowl{width:min(28cqw,46cqh)}.cmpal{display:none}.cmshow,.cmshow~.sfend{grid-column:1/-1;max-width:none}.cmin:has(.cmshow){grid-template-rows:auto auto 1fr auto}.cmshow .cmfr{width:min(16.5cqw,40cqh,170px)}.cmfound{grid-template-columns:repeat(3,1fr)}.cmchip{width:64px;height:64px}}
+
 /* Sink or Float */
 .sf{position:absolute;inset:0;container-type:size}.sfin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;gap:10px;padding:clamp(70px,11vh,92px) 16px 14px}
 .sftop{display:flex;align-items:center;gap:14px;width:100%;max-width:960px;justify-content:center}
@@ -2796,12 +2827,12 @@ const spr=(key,cls='')=>{const x=byKey(key);return `<svg class="${cls}" viewBox=
 function renderG(){
   const g=GAME[state.gId];gClear();
   $('gStage').style.background=`linear-gradient(${g.sky[0]},${g.sky[1]})`;
-  $('gName').innerHTML=`${g.name}<span>${g.hint}</span>`;$('gArea').innerHTML='';$('gArea').className='garea '+g.id+(PZ[g.id]?' pzarea':'')+(ZH[g.id]||WHY[g.id]||MIG[g.id]||g.id==='dBlocks'||g.id==='dSort'||g.id==='dFind'||g.id==='dAqua'||g.id==='dGnu'||g.id==='dMatch'||g.id==='dFeel'||g.id==='dSink'?' flat':'');$('gArea').style.background=ZH[g.id]||WHY[g.id]||MIG[g.id]||g.id==='dBlocks'||g.id==='dSort'||g.id==='dFind'||g.id==='dAqua'||g.id==='dGnu'||g.id==='dMatch'||g.id==='dFeel'||g.id==='dSink'?`linear-gradient(${g.sky[0]},${g.sky[1]})`:'';
+  $('gName').innerHTML=`${g.name}<span>${g.hint}</span>`;$('gArea').innerHTML='';$('gArea').className='garea '+g.id+(PZ[g.id]?' pzarea':'')+(ZH[g.id]||WHY[g.id]||MIG[g.id]||g.id==='dBlocks'||g.id==='dSort'||g.id==='dFind'||g.id==='dAqua'||g.id==='dGnu'||g.id==='dMatch'||g.id==='dFeel'||g.id==='dSink'||g.id==='dMix'?' flat':'');$('gArea').style.background=ZH[g.id]||WHY[g.id]||MIG[g.id]||g.id==='dBlocks'||g.id==='dSort'||g.id==='dFind'||g.id==='dAqua'||g.id==='dGnu'||g.id==='dMatch'||g.id==='dFeel'||g.id==='dSink'||g.id==='dMix'?`linear-gradient(${g.sky[0]},${g.sky[1]})`:'';
   if(PZ[g.id]){startPuzzle();return}
   if(ZH[g.id]){startZh();return}
   if(MIG[g.id]){startMig(g.id);return}
   if(WHY[g.id]){startWhy();return}
-  if(DF[g.id]){({dMonster:startMonster,dTrain:startTrain,dBlocks:startBlocks,dSort:startSort,dFind:startFind,dAqua:startAqua,dGnu:startGnu,dMatch:startMatch,dFeel:startFeel,dSink:startSink})[g.id]();return}
+  if(DF[g.id]){({dMonster:startMonster,dTrain:startTrain,dBlocks:startBlocks,dSort:startSort,dFind:startFind,dAqua:startAqua,dGnu:startGnu,dMatch:startMatch,dFeel:startFeel,dSink:startSink,dMix:startMix})[g.id]();return}
   ({gBubble:startBubbles,gPeek:startPeek,gShadow:startShadow,gPiano:startPiano,gMath:startMath,gABC:startABC,gRoll:startRoll})[g.id]();
 }
 /* Roll the Ball: push an animal ball along a track, level by level */
@@ -3109,7 +3140,8 @@ const ZHL=[
    {ask:'你喜欢什么？',askEn:'What do you like?',zh:'我喜欢小动物',py:'wǒ xǐ huan xiǎo dòng wù',en:'I like little animals',p:'🐶',ok:['我喜欢','动物']},
    {ask:'你饿了吗？',askEn:'Are you hungry?',zh:'我饿了',py:'wǒ è le',en:'I am hungry',p:'🍜',ok:['饿了','我饿']},
    {ask:'谢谢你！',askEn:'Thank you!',zh:'不客气',py:'bú kè qi',en:'You are welcome',p:'🤝',ok:['不客']}]},
- {id:'zBody',name:'身体 My Body',e:'👀',items:[{zh:'眼睛',py:'yǎn jing',en:'Eyes',p:'👀',ok:['眼镜','眼']},{zh:'耳朵',py:'ěr duo',en:'Ears',p:'👂',ok:['耳']},{zh:'鼻子',py:'bí zi',en:'Nose',p:'👃',ok:['鼻','笔子']},{zh:'嘴巴',py:'zuǐ ba',en:'Mouth',p:'👄',ok:['嘴']},{zh:'手',py:'shǒu',en:'Hand',p:'✋',ok:['首','守','收','受','手手']},{zh:'脚',py:'jiǎo',en:'Foot',p:'🦶',ok:['角','叫','饺','觉','脚脚']}]}];
+ {id:'zBody',name:'身体 My Body',e:'👀',items:[{zh:'眼睛',py:'yǎn jing',en:'Eyes',p:'👀',ok:['眼镜','眼']},{zh:'耳朵',py:'ěr duo',en:'Ears',p:'👂',ok:['耳']},{zh:'鼻子',py:'bí zi',en:'Nose',p:'👃',ok:['鼻','笔子']},{zh:'嘴巴',py:'zuǐ ba',en:'Mouth',p:'👄',ok:['嘴']},{zh:'手',py:'shǒu',en:'Hand',p:'✋',ok:['首','守','收','受','手手']},{zh:'脚',py:'jiǎo',en:'Foot',p:'🦶',ok:['角','叫','饺','觉','脚脚']}]},
+ {id:'zWea',name:'天气 Weather',e:'🌈',items:[{zh:'太阳',py:'tài yáng',en:'Sun',p:'☀️',ok:['太阳公公','抬阳']},{zh:'云',py:'yún',en:'Cloud',p:'☁️',ok:['晕','运','匀','孕','白云','云朵']},{zh:'下雨',py:'xià yǔ',en:'It is raining',p:'🌧️',ok:['夏雨','下语','下鱼','雨']},{zh:'下雪',py:'xià xuě',en:'It is snowing',p:'🌨️',ok:['夏雪','下学','雪']},{zh:'刮风',py:'guā fēng',en:'It is windy',p:'🌬️',ok:['瓜风','挂风','风']},{zh:'彩虹',py:'cǎi hóng',en:'Rainbow',p:'🌈',ok:['彩红','采红','财红']}]}];
 const ZHPAL=[['#ffd6a5','#fff1e0','#e63946','#8a1c24'],['#c7f0d8','#f0fff6','#57cc99','#2a7a55'],['#ffd1e8','#fff5fa','#ff8fab','#c75a78'],['#cde7ff','#f0f8ff','#4cc9f0','#1f6f8b'],['#ffe6a8','#fff8e6','#f4a261','#a0582a'],['#e3d7ff','#f7f3ff','#9b5de5','#5a2a9a'],['#d4f5c9','#f4fff0','#6fbf4a','#3f7a2a']];
 ZHL.forEach((z,i)=>{const c=ZHPAL[i%ZHPAL.length];Object.assign(z,{ground:c[0],edge:c[1],sky:[c[0],c[1]],pad:[c[2],c[3]],hint:'Listen, then say it in Chinese!'});
   MINI[z.id]=`<g font-family="Fredoka,sans-serif" text-anchor="middle"><text x="-70" y="-14" font-size="64">${z.e}</text><text x="60" y="-20" font-size="58" font-weight="700" fill="${c[2]}" stroke="${O}" stroke-width="3" paint-order="stroke">${(z.items[0].zh).slice(0,2)}</text></g>`});
@@ -3228,6 +3260,7 @@ const DAILY=[
  {id:'dMatch',name:'Match Pairs',ground:'#c7f0d8',edge:'#f0fff6',sky:['#bff0d6','#f2fff8'],pad:['#57cc99','#2a7a55'],hint:'Flip two cards. Can you find the twins?'},
  {id:'dFeel',name:'Feelings',ground:'#ffe6a8',edge:'#fff8e6',sky:['#ffeeb8','#fffaf0'],pad:['#f4a261','#a0582a'],hint:'How do they feel? Tap a face.'},
  {id:'dSink',name:'Sink or Float',ground:'#bfe9ff',edge:'#eef9ff',sky:['#9fdcff','#eef9ff'],pad:['#1aa0d8','#0b4f78'],hint:'Will it sink or float? Guess, then watch!'},
+ {id:'dMix',name:'Mix Colours',ground:'#e3d7ff',edge:'#f7f3ff',sky:['#eadfff','#fff7fb'],pad:['#a566dd','#5a2a9a'],hint:'Tap two paints. What colour will you make?'},
  {id:'dBlocks',name:'Block World',ground:'#86c45a',edge:'#c9e9a8',sky:['#8fd3ff','#dff5ff'],pad:['#6cc24a','#3f7a2a'],hint:'Pick a block or an animal, then tap the world.'}];
 const DF=Object.fromEntries(DAILY.map(g=>[g.id,g]));Object.assign(GAME,DF);
 MINI.dMonster=`<g transform="translate(-60 -130) scale(.62)">${''}<ellipse cx="100" cy="120" rx="80" ry="74" fill="#9b5de5" stroke="${O}" stroke-width="7"/><circle cx="100" cy="88" r="28" fill="#fff" stroke="${O}" stroke-width="6"/><circle cx="104" cy="92" r="12" fill="${O}"/><ellipse cx="100" cy="146" rx="34" ry="20" fill="#3a1450" stroke="${O}" stroke-width="6"/></g><g font-family="Fredoka,sans-serif" font-weight="700" font-size="64" text-anchor="middle" stroke="${O}" stroke-width="4" paint-order="stroke"><text x="130" y="-14" fill="#ffd23f">3</text></g><text x="-150" y="-10" font-size="50" text-anchor="middle">🍎</text>`;
@@ -3486,6 +3519,78 @@ function sfWin(){sf.done=true;sfDots();celebrate();$('sfQ').innerHTML='You are a
   $('sfB').outerHTML=`<div class="sfend"><span>🔬</span><button class="fft" data-d="sfagain">🔄 Play again</button></div>`;
   talk([{t:'You tested all eight things! You are a super scientist!',lang:'en-US'},{t:'Light things, and things with air inside, float. Heavy things sink.',lang:'en-US'}],()=>{if(state.gId==='dSink')awardShow()})}
 MINI.dSink=`<path d="M-150 -130h300v120a24 24 0 0 1-24 24h-252a24 24 0 0 1-24-24z" fill="#f4fbff" stroke="${O}" stroke-width="6"/><path d="M-147 -80h294v70a21 21 0 0 1-21 21h-252a21 21 0 0 1-21-21z" fill="#4cc9f0" opacity=".8"/><path d="M-147 -80h294" stroke="#1f6f8b" stroke-width="5"/><g font-size="50" text-anchor="middle" stroke="none"><text x="-90" y="-72">🍎</text><text x="0" y="-74">🦆</text><text x="85" y="-72">🍃</text><text x="-40" y="2">🪨</text><text x="60" y="2">🔑</text></g>`;
+/* Mix Colours: tap two paints, watch them swirl into a new colour, and paint a friend with it */
+const CMP={r:['Red','红色','#e63946'],y:['Yellow','黄色','#ffd23f'],b:['Blue','蓝色','#2f7fe0'],w:['White','白色','#ffffff']};
+const CMX={ry:['orange','橙色','#f98b1d'],by:['green','绿色','#4fb34a'],br:['purple','紫色','#a566dd'],rw:['pink','粉色','#ff9fbc'],bw:['light blue','浅蓝色','#9ccdf7'],wy:['light yellow','浅黄色','#fff0a8']};
+const cmEye=(x,y,r=11)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${O}" stroke-width="4"/><circle cx="${x+1}" cy="${y+1}" r="${r*.5}" fill="${O}" stroke="none"/>`;
+/* friends waiting for paint: [mix, name, what it says when painted, drawing with class cmf on the parts to paint] */
+const CMF=[
+ ['ry','pumpkin','Look, a happy orange pumpkin!',`<path d="M98 48q-4-24 16-32l10 9q-12 8-10 24z" fill="#6aa84f"/><ellipse class="cmf" cx="52" cy="112" rx="40" ry="58"/><ellipse class="cmf" cx="148" cy="112" rx="40" ry="58"/><ellipse class="cmf" cx="100" cy="112" rx="48" ry="66"/>${cmEye(78,98,12)}${cmEye(122,98,12)}<path d="M66 128q34 38 68 0q-34 12-68 0z" fill="#5a2a1a"/>`],
+ ['by','frog','Look, a jumpy green frog!',`<ellipse class="cmf" cx="46" cy="166" rx="34" ry="15"/><ellipse class="cmf" cx="154" cy="166" rx="34" ry="15"/><ellipse class="cmf" cx="100" cy="136" rx="58" ry="44"/><circle class="cmf" cx="62" cy="50" r="25"/><circle class="cmf" cx="138" cy="50" r="25"/><ellipse class="cmf" cx="100" cy="88" rx="70" ry="44"/>${cmEye(62,48,15)}${cmEye(138,48,15)}<path d="M58 98q42 32 84 0" fill="none"/><ellipse cx="100" cy="150" rx="32" ry="22" fill="#fff" fill-opacity=".55" stroke="none"/>`],
+ ['br','monster','Look, a silly purple monster!',`<path d="M52 56L38 16l38 22zM148 56l14-40-38 22z" fill="#ffe9b0"/><path class="cmf" d="M100 28c50 0 72 38 72 82 0 24-2 46-4 66l-22-14-22 16-24-16-24 16-22-16-22 14c-2-20-4-42-4-66 0-44 22-82 72-82z"/>${cmEye(74,84,19)}${cmEye(126,84,19)}<path d="M62 118q38 40 76 0z" fill="#5a1a3a"/><path d="M80 119l7 13 8-12M106 120l8 12 7-13" fill="#fff" stroke-width="3"/>`],
+ ['rw','pig','Look, a sweet pink pig!',`<path class="cmf" d="M36 74L30 26l46 20zM164 74l6-48-46 20z"/><circle class="cmf" cx="100" cy="106" r="74"/>${cmEye(70,88)}${cmEye(130,88)}<ellipse class="cmf" cx="100" cy="122" rx="32" ry="23"/><ellipse cx="89" cy="122" rx="5" ry="8" fill="${O}" stroke="none"/><ellipse cx="111" cy="122" rx="5" ry="8" fill="${O}" stroke="none"/><path d="M80 154q20 14 40 0" fill="none"/>`],
+ ['bw','whale','Look, a splashy light blue whale!',`<path d="M82 50q-2-26-22-26M82 50q2-26 22-26" fill="none" stroke="#4cc9f0" stroke-width="7"/><path class="cmf" d="M150 112q26-8 20-40 12 12 24 4 0 46-30 62z"/><path class="cmf" d="M12 116c0-42 32-62 72-62 48 0 70 32 92 54-6 40-44 62-88 62-44 0-76-18-76-54z"/><path d="M18 134c12 24 38 34 68 34 28 0 50-8 66-22-44 10-94 8-134-12z" fill="#fff" fill-opacity=".65" stroke="none"/>${cmEye(52,104)}<path d="M26 126q18 14 38 2" fill="none"/>`]];
+const cmSvg=(f,c)=>`<svg viewBox="0 0 200 200" ${c?`style="--c:${c}"`:''} stroke="${O}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">${CMF[f][3]}</svg>`;
+let cm=null,cmMode='paint';
+const cmLive=m=>cm===m&&state.gId==='dMix'&&state.view==='g';
+const cmHop=b=>{b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop')};
+const cmLater=(m,f,t)=>gTimers.push(setTimeout(()=>{if(cmLive(m))f()},t));
+function startMix(){gClear();const pal=pick(FRIENDLY);cm={i:0,q:CMF.map((_,k)=>k).sort(()=>Math.random()-.5),sel:[],busy:false,miss:0,done:false,pal,got:{}};
+  $('gArea').innerHTML=`<div class="cm"><div class="cmin"><div class="cmtop"><button class="fft" data-d="cmmode" data-v="paint" aria-pressed="${cmMode==='paint'}">🎃 Paint a friend</button><button class="fft" data-d="cmmode" data-v="free" aria-pressed="${cmMode==='free'}">🌀 Free mix</button>${cmMode==='paint'?'<div class="ffdots" style="position:static" id="cmDots"></div>':''}<button class="cmpal" data-d="cmpal" aria-label="${byKey(pal).a.n}">${spr(pal)}</button></div>
+   <div class="cmq" id="cmQ"></div><div class="cmmid" id="cmM"></div>
+   <div class="cmpots" id="cmP">${Object.entries(CMP).map(([k,[n,,c]])=>`<button class="cmpot" data-d="cmpot" data-k="${k}" style="--c:${c}" aria-label="${n} paint"><b>${n}</b></button>`).join('')}</div></div></div>`;
+  if(cmMode==='paint')cmRound();else cmFree()}
+const cmBowlHtml='<button class="cmbowl" data-d="cmbowl" aria-label="Mixing bowl"><span class="cmwell" id="cmW"></span></button>';
+function cmWash(){cm.sel=[];cm.busy=false;cm.shown=false;const w=$('cmW');w.className='cmwell';w.innerHTML='<span class="cmb a">?</span><span class="cmb b">?</span>'}
+function cmAsk(){const [x,n]=CMF[cm.q[cm.i]];return `The ${n} wants to be ${CMX[x][0]}!`}
+function cmRound(){const m=cm,f=cm.q[cm.i],[x]=CMF[f];cm.miss=0;
+  $('cmDots').innerHTML=cm.q.map((_,k)=>`<i class="${k<cm.i?'on':k===cm.i?'now':''}"></i>`).join('');
+  $('cmM').innerHTML=`<button class="cmfr" data-d="cmfr" data-f="${f}" aria-label="${CMF[f][1]}">${cmSvg(f)}</button>${cmBowlHtml}`;cmWash();cmHints(false);
+  $('cmQ').innerHTML=`${cmAsk()} <span aria-hidden="true" style="display:inline-block;width:.9em;height:.9em;border-radius:50%;border:4px solid var(--o);vertical-align:-.12em;background:${CMX[x][2]}"></span><small>Tap two paints to mix.</small>`;
+  const L=[{t:cmAsk(),lang:'en-US'},{t:'Which two paints shall we mix?',lang:'en-US'}];
+  if(!cm.i)cmLater(m,()=>{if(!m.sel.length&&!m.busy)talk([{t:'Let us mix some paint!',lang:'en-US'},...L])},500);else talk(L)}
+function cmFree(){const m=cm;$('cmM').innerHTML=`${cmBowlHtml}<div class="cmfound" id="cmC"></div>`;cmChips();cmWash();
+  $('cmQ').innerHTML='Mix any two paints! 🌀<small>Can you find all six new colours?</small>';
+  cmLater(m,()=>{if(!m.sel.length)talk([{t:'Mix any two paints. What new colour will you make?',lang:'en-US'}])},500)}
+function cmChips(){$('cmC').innerHTML=Object.entries(CMX).map(([k,[n,,c]])=>`<button class="cmchip${cm.got[k]?' on':''}" data-d="cmchip" data-k="${k}" style="--c:${c}" aria-label="${cm.got[k]?n:'A colour to find'}">${cm.got[k]?'⭐':'?'}</button>`).join('')}
+function cmHints(on){const x=cmMode==='paint'&&CMF[cm.q[cm.i]][0];$('gArea').querySelectorAll('.cmpot').forEach(b=>b.classList.toggle('hint',!!on&&x.includes(b.dataset.k)))}
+function mixTap(b){const d=b.dataset.d,m=cm;if(!m)return;
+  if(d==='cmmode'){softPop();cmMode=b.dataset.v;startMix();return}
+  if(d==='cmagain'){softPop();startMix();return}
+  if(d==='cmpal'){cmHop(b);kidCall(byKey(m.pal).a,.45);return}
+  if(d==='cmfr'){cmHop(b);softPop();const f=CMF[+b.dataset.f];if(m.done)talk([{t:`${f[1]}! ${CMX[f[0]][0]}!`,lang:'en-US'},{t:CMX[f[0]][1],lang:'zh-CN'}]);else if(!m.busy)talk([{t:cmAsk(),lang:'en-US'}]);return}
+  if(d==='cmbowl'){cmHop(b);softPop();if(!m.busy)sayKid(m.sel.length?'Add one more paint!':'Tap two paints!');return}
+  if(d==='cmchip'){cmHop(b);softPop();if(m.busy)return;const c=CMX[b.dataset.k];if(m.got[b.dataset.k])talk([{t:`${c[0]}!`,lang:'en-US'},{t:c[1],lang:'zh-CN'}]);else sayKid('This colour is still hiding. Keep mixing!');return}
+  if(d!=='cmpot'||m.busy||m.done)return;
+  const k=b.dataset.k,p=CMP[k];cmHop(b);softPop();if(m.shown)cmWash();
+  if(m.sel[0]===k){talk([{t:`${p[0]} and ${p[0].toLowerCase()} is still ${p[0].toLowerCase()}. Try a different paint!`,lang:'en-US'}]);return}
+  const w=$('cmW'),bl=w.querySelector(m.sel.length?'.cmb.b':'.cmb.a');bl.style.setProperty('--c',p[2]);bl.classList.add('full');m.sel.push(k);
+  if(m.sel.length<2){talk([{t:`${p[0]}!`,lang:'en-US'},{t:p[1],lang:'zh-CN'},{t:'Now add one more paint.',lang:'en-US'}]);return}
+  m.busy=true;cmHints(false);const key=[...m.sel].sort().join(''),x=CMX[key],[A,B]=m.sel.map(s=>CMP[s]);
+  w.style.setProperty('--a',A[2]);w.style.setProperty('--b',B[2]);w.style.setProperty('--m',x[2]);
+  w.insertAdjacentHTML('beforeend',`<span class="cmsw"></span><span class="cmsol"><span>${x[0]}<small>${x[1]}</small></span></span>`);
+  talk([{t:`${p[0]}! Mix, mix, mix!`,lang:'en-US'}]);
+  cmLater(m,()=>w.classList.add('go'),500);
+  cmLater(m,()=>{w.classList.add('mx');cmMade(m,key,x,A,B)},2300)}
+function cmMade(m,key,x,A,B){const say=[{t:`${A[0]} and ${B[0].toLowerCase()} make ${x[0]}!`,lang:'en-US'},{t:x[1]+'！',lang:'zh-CN'}],q=$('cmQ');
+  /* move on when the talking ends, or after a while if the talking was interrupted */
+  const then=(f,t=11000)=>{let n=false;const g=()=>{if(n||!cmLive(m))return;n=true;f()};cmLater(m,g,t);return()=>cmLater(m,g,900)};
+  if(cmMode==='free'){m.busy=false;m.shown=true;const nw=!m.got[key];m.got[key]=1;chime();if(nw)addStar();cmChips();
+    q.innerHTML=`${A[0]} + ${B[0]} = ${x[0]}!<small>${Object.keys(m.got).length} of 6 colours found. Tap a paint to mix again.</small>`;
+    if(nw&&Object.keys(m.got).length===6){celebrate();q.innerHTML='You found all six colours! 🌈<small>Keep mixing, or tap a colour to hear its name.</small>';talk([...say,{t:'Wow! You found all six new colours!',lang:'en-US'}],()=>{if(cmLive(m))awardShow()})}else talk(say);return}
+  const f=CMF[m.q[m.i]];
+  if(key!==f[0]){m.miss++;softPop();q.innerHTML=`You made ${x[0]}! Pretty!<small>The ${f[1]} wants ${CMX[f[0]][0]}. Let us try again.</small>`;
+    const go=then(()=>{cmWash();cmHints(m.miss>1)});talk([...say,{t:`Pretty! But the ${f[1]} wants ${CMX[f[0]][0]}. Let us try again!`,lang:'en-US'},...(m.miss>1?[{t:'Look, two paints are glowing.',lang:'en-US'}]:[])],go);return}
+  const fr=$('cmM').querySelector('.cmfr');fr.firstElementChild.style.setProperty('--c',x[2]);cmHop(fr);chime();addStar();
+  const r=fr.getBoundingClientRect(),G=$('gArea').getBoundingClientRect();sparkle(r.left-G.left+r.width/2,r.top-G.top+10);sparkle(r.left-G.left+r.width*.2,r.top-G.top+r.height*.4);
+  q.innerHTML=`${A[0]} + ${B[0]} = ${x[0]}!<small>${f[2]}</small>`;
+  const go=then(()=>{m.i++;if(m.i>=m.q.length)cmWin(m);else cmRound()});talk([...say,{t:f[2],lang:'en-US'}],go)}
+function cmWin(m){m.done=true;m.busy=false;$('cmDots').innerHTML=m.q.map(()=>'<i class="on"></i>').join('');celebrate();
+  $('cmQ').innerHTML='You are a colour artist! 🎨<small>Tap your friends to hear their colours.</small>';
+  $('cmM').className='cmmid cmshow';$('cmM').innerHTML=m.q.map(f=>`<button class="cmfr" data-d="cmfr" data-f="${f}" aria-label="${CMF[f][1]}">${cmSvg(f,CMX[CMF[f][0]][2])}</button>`).join('');
+  $('cmP').outerHTML='<div class="sfend"><button class="fft" data-d="cmagain">🔄 Play again</button></div>';
+  talk([{t:'You painted all five friends! You are a colour artist!',lang:'en-US'}],()=>{if(cmLive(m))awardShow()})}
+MINI.dMix=`<circle cx="-95" cy="-75" r="42" fill="#e63946"/><circle cx="95" cy="-75" r="42" fill="#ffd23f"/><circle cx="0" cy="-45" r="56" fill="#f98b1d"/><g font-family="Fredoka,sans-serif" font-weight="700" font-size="52" text-anchor="middle" fill="#fff" stroke="${O}" stroke-width="4" paint-order="stroke"><text x="0" y="-28">🎨</text></g>`;
 /* Block World: a toddler mini block-building world with walking animals.
    Each island has its own blocks, ground, sky and animals; the Daily Fun tile uses the 'daily' theme. */
 const BWB={grass:'Grass',dirt:'Dirt',stone:'Stone',planks:'Planks',log:'Wood',leaves:'Leaves',sand:'Sand',water:'Water',glass:'Glass',brick:'Brick',gold:'Gold',diamond:'Diamond',pumpkin:'Pumpkin',tnt:'TNT',
@@ -3628,7 +3733,7 @@ function openBuild(){if(busy)return;stop();closeComp();bwTheme=state.isle;state.
 function backToIsle(){gClear();bw=null;state.view='isle';$('gView').hidden=true;const v=$('isleView');v.hidden=false;bwTheme='daily';renderStage();render();$('build').focus({preventScroll:true})}
 addEventListener('resize',()=>{if(bw&&state.view==='g'&&state.gId==='dBlocks')bwLayout()});
 
-function dTap(b){const d=b.dataset.d;if(d&&d.startsWith('aq')){aqTap(b);return}if(d&&d.startsWith('gm')){gmTap(b);return}if(d==='bw'){bwPick(b);return}if(d==='sort'){sortTap(b);return}if(d&&d.startsWith('mm')){matchTap(b);return}if(d&&d.startsWith('ff')){feelTap(b);return}if(d&&d.startsWith('sf')){sinkTap(b);return}if(d==='find'||d==='findc'||d==='findsay'){findTap(b);return}
+function dTap(b){const d=b.dataset.d;if(d&&d.startsWith('aq')){aqTap(b);return}if(d&&d.startsWith('gm')){gmTap(b);return}if(d==='bw'){bwPick(b);return}if(d==='sort'){sortTap(b);return}if(d&&d.startsWith('mm')){matchTap(b);return}if(d&&d.startsWith('ff')){feelTap(b);return}if(d&&d.startsWith('sf')){sinkTap(b);return}if(d&&d.startsWith('cm')){mixTap(b);return}if(d==='find'||d==='findc'||d==='findsay'){findTap(b);return}
   if(d==='mlv'){dMax=+b.dataset.m;startMonster()}else if(d==='food')monFeed(b);else if(d==='mon')monTap(b);
   else if(d==='opt')trainPick(b);else if(d==='car')trainCar(b);else if(d==='eng'){toot();b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop')}else if(d==='slot'&&dt&&!dt.done){softPop();sayKid('Who goes here?')}}
 let why=null;
