@@ -834,6 +834,34 @@ h1{font:700 clamp(34px,5.4vw,54px)/1.05 Fredoka,system-ui,sans-serif;letter-spac
 .cmshow{gap:2cqw}.cmshow .cmfr{width:min(16.5cqw,40cqh,170px)}
 @container (max-height:480px){.cmin{display:grid;grid-template-columns:1fr minmax(170px,30%);grid-template-rows:auto auto 1fr;gap:4px 12px}.cmtop,.cmq{grid-column:1/-1}.cmpots{grid-template-columns:1fr 1fr;height:100%}.cmpot{min-height:64px}.cmfr,.cmbowl{width:min(28cqw,46cqh)}.cmpal{display:none}.cmshow,.cmshow~.sfend{grid-column:1/-1;max-width:none}.cmin:has(.cmshow){grid-template-rows:auto auto 1fr auto}.cmshow .cmfr{width:min(16.5cqw,40cqh,170px)}.cmfound{grid-template-columns:repeat(3,1fr)}.cmchip{width:64px;height:64px}}
 
+/* Dot to Dot */
+.dd{position:absolute;inset:0;container-type:size}.ddin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;gap:8px;padding:clamp(70px,11vh,92px) 16px 14px}
+.ddtop{display:flex;align-items:center;gap:12px;width:100%;max-width:1000px;justify-content:center}
+.ddq{min-width:0}
+.ddwrap{flex:1;min-height:0;width:100%;container-type:size;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.ddbd{position:relative;width:min(100cqw,100cqh);height:min(100cqw,100cqh);background:#fff;border:5px solid var(--o);border-radius:28px;box-shadow:0 6px 0 var(--o);container-type:size}
+.ddsvg{position:absolute;inset:4%;width:92%;height:92%;overflow:visible}
+.ddpic{opacity:0;transition:opacity .8s}.ddbd.done .ddpic{opacity:1}
+.ddsvg.wig2{animation:ddwig .7s ease-in-out}
+@keyframes ddwig{25%{transform:rotate(-4deg) scale(1.04)}60%{transform:rotate(4deg) scale(1.06)}}
+.ddln{stroke:#3a4fa8;stroke-width:1.8;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:dddraw .35s ease-out forwards}
+.ddln.last{stroke:#57cc99;animation-duration:.6s}
+.ddbd.done .ddln{opacity:0;transition:opacity .8s}
+@keyframes dddraw{to{stroke-dashoffset:0}}
+.dddot{border-radius:50%;position:absolute;width:max(64px,12%);height:max(64px,12%);transform:translate(-50%,-50%);border:0;background:none;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;z-index:2;}
+.dddot span{width:62%;height:62%;border-radius:50%;background:#fff;border:4px solid var(--o);display:flex;align-items:center;justify-content:center;font:700 clamp(15px,4.2cqh,26px) Fredoka,sans-serif;color:var(--o);box-shadow:0 3px 0 var(--o)}
+.dddot.on span{background:#57cc99;color:#fff}
+.dddot.hint span{background:#ffd23f;animation:ddglow 1.2s ease-in-out infinite}
+@keyframes ddglow{50%{transform:scale(1.18);box-shadow:0 0 0 8px rgba(255,210,63,.5)}}
+.dddot.hop span{animation:ffhop .5s ease-out}.dddot.wig span{animation:wig .5s ease-in-out}
+.ddbd.done .dddot{opacity:0;pointer-events:none;transition:opacity .6s}
+.ddshow{display:none;position:absolute;inset:0;border:0;background:none;cursor:pointer;z-index:3;-webkit-tap-highlight-color:transparent}.ddbd.done .ddshow{display:block}
+.ddnext{flex:none;background:#ffd23f;animation:ffhop .6s ease-out}
+.ddall{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:12px;flex:1;min-height:0}
+.ddmini{width:min(30cqw,36cqh,220px);height:min(30cqw,36cqh,220px);min-width:64px;min-height:64px;border:4px solid var(--o);border-radius:22px;background:#fff;box-shadow:0 5px 0 var(--o);padding:8px;cursor:pointer}.ddmini svg{width:100%;height:100%}.ddmini.hop{animation:ffhop .6s ease-out}
+#gStage:has(.garea.dDots) #gName span{display:none}
+@container (min-aspect-ratio:7/5){.ddin{display:grid;grid-template-columns:minmax(230px,1fr) auto 96px;grid-template-rows:minmax(0,1fr);padding:12px 16px;gap:14px}.ddtop{flex-direction:column;justify-content:flex-start;padding-top:72px;gap:12px;min-width:0}.ddwrap{width:min(100cqh - 24px,100cqw - 386px);height:100%}.ddin.ddwin{display:flex;padding:clamp(70px,11vh,92px) 16px 14px}.ddin.ddwin .ddtop{flex-direction:row;padding-top:0}.ddin.ddwin .ddwrap{width:100%;height:auto;flex:1}}
+@container (max-height:520px){.ddtop .sfpal{display:none}}
 /* Sink or Float */
 .sf{position:absolute;inset:0;container-type:size}.sfin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;gap:10px;padding:clamp(70px,11vh,92px) 16px 14px}
 .sftop{display:flex;align-items:center;gap:14px;width:100%;max-width:960px;justify-content:center}
@@ -3045,12 +3073,12 @@ const spr=(key,cls='')=>{const x=byKey(key);return `<svg class="${cls}" viewBox=
 function renderG(){
   const g=GAME[state.gId];gClear();
   $('gStage').style.background=`linear-gradient(${g.sky[0]},${g.sky[1]})`;
-  $('gName').innerHTML=`${g.name}<span>${g.hint}</span>`;$('gArea').innerHTML='';$('gArea').className='garea '+g.id+(PZ[g.id]?' pzarea':'')+(ZH[g.id]||WHY[g.id]||MIG[g.id]||g.id==='dBlocks'||g.id==='dSort'||g.id==='dFind'||g.id==='dAqua'||g.id==='dGnu'||g.id==='dMatch'||g.id==='dFeel'||g.id==='dSink'||g.id==='dMix'?' flat':'');$('gArea').style.background=ZH[g.id]||WHY[g.id]||MIG[g.id]||g.id==='dBlocks'||g.id==='dSort'||g.id==='dFind'||g.id==='dAqua'||g.id==='dGnu'||g.id==='dMatch'||g.id==='dFeel'||g.id==='dSink'||g.id==='dMix'?`linear-gradient(${g.sky[0]},${g.sky[1]})`:'';
+  $('gName').innerHTML=`${g.name}<span>${g.hint}</span>`;$('gArea').innerHTML='';$('gArea').className='garea '+g.id+(PZ[g.id]?' pzarea':'')+(ZH[g.id]||WHY[g.id]||MIG[g.id]||g.id==='dBlocks'||g.id==='dSort'||g.id==='dFind'||g.id==='dAqua'||g.id==='dGnu'||g.id==='dMatch'||g.id==='dFeel'||g.id==='dSink'||g.id==='dMix'||g.id==='dDots'?' flat':'');$('gArea').style.background=ZH[g.id]||WHY[g.id]||MIG[g.id]||g.id==='dBlocks'||g.id==='dSort'||g.id==='dFind'||g.id==='dAqua'||g.id==='dGnu'||g.id==='dMatch'||g.id==='dFeel'||g.id==='dSink'||g.id==='dMix'||g.id==='dDots'?`linear-gradient(${g.sky[0]},${g.sky[1]})`:'';
   if(PZ[g.id]){startPuzzle();return}
   if(ZH[g.id]){startZh();return}
   if(MIG[g.id]){startMig(g.id);return}
   if(WHY[g.id]){startWhy();return}
-  if(DF[g.id]){({dMonster:startMonster,dTrain:startTrain,dBlocks:startBlocks,dSort:startSort,dFind:startFind,dAqua:startAqua,dGnu:startGnu,dMatch:startMatch,dFeel:startFeel,dSink:startSink,dMix:startMix})[g.id]();return}
+  if(DF[g.id]){({dMonster:startMonster,dTrain:startTrain,dBlocks:startBlocks,dSort:startSort,dFind:startFind,dAqua:startAqua,dGnu:startGnu,dMatch:startMatch,dFeel:startFeel,dSink:startSink,dMix:startMix,dDots:startDots})[g.id]();return}
   ({gBubble:startBubbles,gPeek:startPeek,gShadow:startShadow,gPiano:startPiano,gMath:startMath,gABC:startABC,gRoll:startRoll})[g.id]();
 }
 /* Roll the Ball: push an animal ball along a track, level by level */
@@ -3460,9 +3488,14 @@ const WHYC=[
   {q:'Why is it cold in winter?',a:['The Earth is a little bit tilted, like a leaning top.','In winter, our part of the Earth leans away from the sun, so the sunshine is weaker.','The days are short and the nights are long, so there is less time for the sun to warm us up. Brrr!'],bg:'linear-gradient(#bcd9f5,#f2f8ff)',sc:[['🌍',38,30,110,'spin'],['☀️',8,12,70,'pulse'],['❄️',75,10,34,'fall'],['❄️',88,20,28,'fall'],['🧣',75,68,56,'wiggle']],quiz:{q:'What do we wear when it is cold?',o:['🧣','🩳'],a:0,why:'A warm scarf!'}},
   {q:'Why can I see my breath when it is cold?',a:['The air you breathe out is warm, and it has tiny bits of water in it that you cannot see.','When your warm breath meets the cold air, the water turns into lots of teeny tiny drops.','All the drops together make a little cloud. You made a cloud!'],bg:'linear-gradient(#a9c7e8,#eef5ff)',sc:[['🧒',22,35,110,''],['💨',52,36,70,'drift'],['☁️',72,26,60,'float'],['❄️',85,10,30,'fall']],quiz:{q:'Your breath on a cold day makes a little…',o:['☁️','🔥'],a:0,why:'A little cloud!'}},
   {q:'Why do some trees lose their leaves?',a:['In autumn, many leaves turn yellow, orange and red, then float down to the ground.','In winter the tree rests, like a long sleep. Without leaves, it saves water and keeps safe from snow.','In spring, brand new green leaves grow again!'],bg:'linear-gradient(#ffe2b8,#fff8ec)',sc:[['🌳',35,30,130,''],['🍂',25,15,40,'fall'],['🍁',60,10,40,'fall'],['🍂',70,20,34,'fall'],['🌸',80,70,46,'bob']],quiz:{q:'When do new leaves grow?',o:['🌸','❄️'],a:0,why:'In spring!'}},
-  {q:'Why do some birds fly away in winter?',a:['In winter, ponds freeze, and bugs and seeds are hard to find.','So birds like geese fly far away to warm places where there is lots of food.','In spring, they fly all the way back home. What a big journey!'],bg:'linear-gradient(#a8dcff,#fff3d6)',sc:[['🦆',20,20,60,'drift'],['🦆',38,30,50,'drift'],['🦆',56,22,50,'drift'],['🧊',15,72,50,''],['☀️',80,60,70,'pulse']],quiz:{q:'Where do the geese fly in winter?',o:['☀️','🧊'],a:0,why:'Somewhere warm!'}}]}];
-const WPAL=[['#3a4fa8','#1b2a6b'],['#57cc99','#2a7a55'],['#ff8fab','#c75a78'],['#4cc9f0','#1f6f8b'],['#f4a261','#a0582a'],['#9b5de5','#5a2a9a'],['#ffd23f','#a87d00'],['#7ab8e8','#2f5f8f']];
-const WG=['#cdd7ff','#c7f0d8','#ffd1e8','#cfeeff','#ffe0c2','#e3d7ff','#fff0b3','#e6f3ff'];
+  {q:'Why do some birds fly away in winter?',a:['In winter, ponds freeze, and bugs and seeds are hard to find.','So birds like geese fly far away to warm places where there is lots of food.','In spring, they fly all the way back home. What a big journey!'],bg:'linear-gradient(#a8dcff,#fff3d6)',sc:[['🦆',20,20,60,'drift'],['🦆',38,30,50,'drift'],['🦆',56,22,50,'drift'],['🧊',15,72,50,''],['☀️',80,60,70,'pulse']],quiz:{q:'Where do the geese fly in winter?',o:['☀️','🧊'],a:0,why:'Somewhere warm!'}}]},
+ {id:'wHoli',name:'Holidays',e:'🎄',bg:'linear-gradient(#c7f0d8,#fff5f5)',qs:[
+  {q:'Why do reindeer have antlers?',a:['Reindeer are special deer. The girls and the boys both grow antlers!','In the snowy winter, antlers help a reindeer keep its food spot safe.','Every year the old antlers fall off, and new ones grow back again.'],bg:'linear-gradient(#cfe8ff,#ffffff)',sc:[['🦌',35,32,120,'bob'],['❄️',12,10,34,'fall'],['❄️',80,14,30,'fall'],['🌿',72,68,54,'wiggle']],quiz:{q:'Reindeer dig in the snow with their feet to find…',o:['🌿','🍦'],a:0,why:'Plants to eat!'}},
+  {q:'Why do Christmas trees stay green in winter?',a:['Most Christmas trees are pine trees or fir trees. They are called evergreens.','Their leaves are thin needles with a waxy coat, like a little raincoat.','The waxy coat keeps water inside, so the needles stay green all winter long!'],bg:'linear-gradient(#bfe6c8,#f4fff6)',sc:[['🎄',35,28,130,''],['⭐',44,6,46,'pulse'],['❄️',10,14,32,'fall'],['❄️',84,18,28,'fall'],['🌲',78,52,70,'']],quiz:{q:'A pine tree has leaves like…',o:['🪡','🍁'],a:0,why:'Thin needles!'}},
+  {q:'Why do we put up lights in winter?',a:['In winter the nights are long, and it gets dark very early.','So lots of families light candles and twinkly lights for their winter holidays.','The lights make the long dark nights bright, warm and happy!'],bg:'linear-gradient(#1b2a6b,#3a4fa8)',sc:[['🌙',75,8,70,'float'],['🕯️',20,45,80,'pulse'],['💡',45,30,60,'pulse'],['✨',60,55,44,'pulse'],['🏠',70,60,80,'']],quiz:{q:'In winter, the nights are…',o:['🌙','☀️'],a:0,why:'Long and dark, so we light lights!'}},
+  {q:'Why do we give presents?',a:['A present is a way to say: I love you, and I thought of you.','Giving a present feels good, and getting one feels good too!','A present can be a hug, a drawing or a kind word. It does not have to come from a shop.'],bg:'linear-gradient(#ffd9dc,#fff7f7)',sc:[['🎁',30,35,110,'wiggle'],['💝',65,20,60,'bob'],['🤗',70,58,70,''],['🎀',12,12,40,'float']],quiz:{q:'Which can be a present for someone you love?',o:['🤗','😠'],a:0,why:'A big hug!'}}]}];
+const WPAL=[['#3a4fa8','#1b2a6b'],['#57cc99','#2a7a55'],['#ff8fab','#c75a78'],['#4cc9f0','#1f6f8b'],['#f4a261','#a0582a'],['#9b5de5','#5a2a9a'],['#ffd23f','#a87d00'],['#7ab8e8','#2f5f8f'],['#e63946','#8a1c24']];
+const WG=['#cdd7ff','#c7f0d8','#ffd1e8','#cfeeff','#ffe0c2','#e3d7ff','#fff0b3','#e6f3ff','#ffd9dc'];
 WHYC.forEach((c,i)=>{Object.assign(c,{ground:WG[i],edge:'#fffaf0',sky:['#fff2d6','#fffaf0'],pad:WPAL[i],hint:'Tap Tell me! to find out.'});
   MINI[c.id]=`<g font-family="Fredoka,sans-serif" text-anchor="middle"><text x="-55" y="0" font-size="110">${c.e}</text><text x="75" y="-6" font-size="100" font-weight="700" fill="#ffd23f" stroke="${O}" stroke-width="4" paint-order="stroke">?</text></g>`});
 const WHY=Object.fromEntries(WHYC.map(c=>[c.id,c]));Object.assign(GAME,WHY);
@@ -3479,6 +3512,7 @@ const DAILY=[
  {id:'dFeel',name:'Feelings',ground:'#ffe6a8',edge:'#fff8e6',sky:['#ffeeb8','#fffaf0'],pad:['#f4a261','#a0582a'],hint:'How do they feel? Tap a face.'},
  {id:'dSink',name:'Sink or Float',ground:'#bfe9ff',edge:'#eef9ff',sky:['#9fdcff','#eef9ff'],pad:['#1aa0d8','#0b4f78'],hint:'Will it sink or float? Guess, then watch!'},
  {id:'dMix',name:'Mix Colours',ground:'#e3d7ff',edge:'#f7f3ff',sky:['#eadfff','#fff7fb'],pad:['#a566dd','#5a2a9a'],hint:'Tap two paints. What colour will you make?'},
+ {id:'dDots',name:'Dot to Dot',ground:'#d7efff',edge:'#f4fbff',sky:['#cfe8ff','#f7fbff'],pad:['#3a4fa8','#1b2a6b'],hint:'Tap the numbers in order. What picture will it be?'},
  {id:'dBlocks',name:'Block World',ground:'#86c45a',edge:'#c9e9a8',sky:['#8fd3ff','#dff5ff'],pad:['#6cc24a','#3f7a2a'],hint:'Pick a block or an animal, then tap the world.'}];
 const DF=Object.fromEntries(DAILY.map(g=>[g.id,g]));Object.assign(GAME,DF);
 MINI.dMonster=`<g transform="translate(-60 -130) scale(.62)">${''}<ellipse cx="100" cy="120" rx="80" ry="74" fill="#9b5de5" stroke="${O}" stroke-width="7"/><circle cx="100" cy="88" r="28" fill="#fff" stroke="${O}" stroke-width="6"/><circle cx="104" cy="92" r="12" fill="${O}"/><ellipse cx="100" cy="146" rx="34" ry="20" fill="#3a1450" stroke="${O}" stroke-width="6"/></g><g font-family="Fredoka,sans-serif" font-weight="700" font-size="64" text-anchor="middle" stroke="${O}" stroke-width="4" paint-order="stroke"><text x="130" y="-14" fill="#ffd23f">3</text></g><text x="-150" y="-10" font-size="50" text-anchor="middle">🍎</text>`;
@@ -3809,6 +3843,70 @@ function cmWin(m){m.done=true;m.busy=false;$('cmDots').innerHTML=m.q.map(()=>'<i
   $('cmP').outerHTML='<div class="sfend"><button class="fft" data-d="cmagain">🔄 Play again</button></div>';
   talk([{t:'You painted all five friends! You are a colour artist!',lang:'en-US'}],()=>{if(cmLive(m))awardShow()})}
 MINI.dMix=`<circle cx="-95" cy="-75" r="42" fill="#e63946"/><circle cx="95" cy="-75" r="42" fill="#ffd23f"/><circle cx="0" cy="-45" r="56" fill="#f98b1d"/><g font-family="Fredoka,sans-serif" font-weight="700" font-size="52" text-anchor="middle" fill="#fff" stroke="${O}" stroke-width="4" paint-order="stroke"><text x="0" y="-28">🎨</text></g>`;
+/* Dot to Dot: tap the numbers in order, the lines join up and a picture pops out */
+const DDZH=['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五'];
+const DDP=[
+ {n:'fish',zh:'鱼',py:'yú',e:'🐟',c:'#f98b1d',say:'A happy fish! Blub, blub!',p:[[10,50],[30,30],[54,26],[72,40],[90,24],[90,76],[72,60],[54,74],[30,70]],
+  d:`<path d="M46 50q8-12 16 0q-8 10-16 0z" fill="#ffd23f"/><circle cx="27" cy="44" r="4.5" fill="#fff"/><circle cx="28" cy="44" r="2.2" fill="${O}" stroke="none"/><path d="M15 57q6 5 13 1" fill="none"/>`},
+ {n:'star',zh:'星星',py:'xīngxing',e:'⭐',c:'#ffd23f',say:'A twinkly star! Twinkle, twinkle!',p:[0,1,2,3,4,5,6,7,8,9].map(i=>{const a=-Math.PI/2+i*Math.PI/5,r=i%2?20:44;return[Math.round(50+r*Math.cos(a)),Math.round(54+r*Math.sin(a))]}),
+  d:`<circle cx="43" cy="51" r="2.6" fill="${O}" stroke="none"/><circle cx="57" cy="51" r="2.6" fill="${O}" stroke="none"/><path d="M44 59q6 5 12 0" fill="none"/><circle cx="38" cy="58" r="2.6" fill="#ff8fab" stroke="none"/><circle cx="62" cy="58" r="2.6" fill="#ff8fab" stroke="none"/>`},
+ {n:'friendly ghost',zh:'小幽灵',py:'xiǎo yōulíng',e:'👻',c:'#ffffff',say:'A friendly little ghost! Boo! Happy Halloween!',p:[[50,10],[76,20],[84,46],[84,88],[67,76],[50,88],[33,76],[16,88],[16,46],[24,20]],
+  d:`<ellipse cx="39" cy="42" rx="4.5" ry="6.5" fill="${O}" stroke="none"/><ellipse cx="61" cy="42" rx="4.5" ry="6.5" fill="${O}" stroke="none"/><ellipse cx="50" cy="58" rx="4.5" ry="5.5" fill="${O}" stroke="none"/><circle cx="31" cy="53" r="3" fill="#ff8fab" stroke="none"/><circle cx="69" cy="53" r="3" fill="#ff8fab" stroke="none"/>`},
+ {n:'butterfly',zh:'蝴蝶',py:'húdié',e:'🦋',c:'#f98b1d',say:'A beautiful butterfly! Flutter, flutter!',p:[[50,32],[68,10],[92,18],[90,44],[66,52],[84,74],[68,92],[50,72],[32,92],[16,74],[34,52],[10,44],[8,18],[32,10]],
+  d:`<circle cx="80" cy="26" r="4" fill="#fff"/><circle cx="20" cy="26" r="4" fill="#fff"/><circle cx="72" cy="78" r="3.5" fill="#fff"/><circle cx="28" cy="78" r="3.5" fill="#fff"/><path d="M48 30q-6-12-12-16M52 30q6-12 12-16" fill="none"/><circle cx="36" cy="14" r="2.4" fill="${O}"/><circle cx="64" cy="14" r="2.4" fill="${O}"/><ellipse cx="50" cy="54" rx="5" ry="24" fill="#3a2a1a"/>`},
+ {n:'cat',zh:'猫',py:'māo',e:'🐱',c:'#ffb35c',say:'A cute cat! Meow!',p:[[22,8],[40,28],[60,28],[78,8],[84,40],[78,70],[50,88],[22,70],[16,40]],
+  d:`<path d="M25 18l9 12-9 4zM75 18l-9 12 9 4z" fill="#ff8fab"/><ellipse cx="38" cy="48" rx="4.5" ry="6" fill="${O}" stroke="none"/><ellipse cx="62" cy="48" rx="4.5" ry="6" fill="${O}" stroke="none"/><path d="M46 59h8l-4 5z" fill="#ff8fab"/><path d="M50 64q-4 6-9 3M50 64q4 6 9 3M30 60h-14M30 65l-13 4M70 60h14M70 65l13 4" fill="none"/>`},
+ {n:'whale',zh:'鲸鱼',py:'jīngyú',e:'🐳',c:'#4cc9f0',say:'A big blue whale! Splash! Whoosh goes the spout!',p:[[6,56],[20,36],[42,28],[64,34],[78,48],[86,28],[96,42],[86,60],[70,70],[44,76],[20,72]],
+  d:`<path d="M12 62q30 16 58 4q-14 10-30 10t-28-14z" fill="#e6f7ff"/><circle cx="24" cy="48" r="3" fill="${O}" stroke="none"/><path d="M12 58q6 4 12 2" fill="none"/><path d="M34 22q-2-10-8-14M34 22q2-10 8-14M34 22v-14" fill="none" stroke="#1aa0d8" stroke-width="2.4"/>`},
+ {n:'pumpkin',zh:'南瓜',py:'nánguā',e:'🎃',c:'#f98b1d',say:'A smiley pumpkin! Happy Halloween!',p:[[44,8],[58,8],[58,24],[80,24],[94,48],[86,78],[62,90],[38,90],[14,78],[6,48],[20,24],[42,24]],
+  d:`<path d="M44 8h14v16H42z" fill="#6aa84f"/><path d="M50 26q-10 30 0 62M50 26q10 30 0 62M28 30q-14 26 0 54M72 30q14 26 0 54" fill="none" stroke="#c9620f" stroke-width="1.6"/><path d="M30 50l7-9 7 9zM56 50l7-9 7 9z" fill="${O}" stroke="none"/><path d="M28 62q22 20 44 0q-22 8-44 0z" fill="${O}" stroke="none"/>`}];
+let dd=null,ddLang='en';
+const ddLive=m=>dd===m&&state.gId==='dDots'&&state.view==='g';
+const ddLater=(m,f,t)=>gTimers.push(setTimeout(()=>{if(ddLive(m))f()},t));
+const ddHop=(b,c='hop')=>{b.classList.remove(c);void b.offsetWidth;b.classList.add(c)};
+const ddNum=n=>ddLang==='zh'?{t:DDZH[n],lang:'zh-CN',pause:120}:{t:NUMW[n],lang:'en-US',pause:120};
+function startDots(){gClear();const pal=pick(FRIENDLY);dd={q:DDP.map((_,k)=>k).sort(()=>Math.random()-.5).slice(0,5),i:0,pal,done:false};
+  $('gArea').innerHTML=`<div class="dd"><div class="ddin"><div class="ddtop"><div class="ffdots" style="position:static" id="ddDots"></div><div class="sfq ddq" id="ddQ"></div><button class="fft" data-d="ddlang" aria-label="Count in English or Chinese">${ddLang==='zh'?'🀄 一二三':'🔢 1 2 3'}</button><button class="sfpal" data-d="ddpal" aria-label="${byKey(pal).a.n}">${spr(pal)}</button></div>
+   <div class="ddwrap"><div class="ddbd" id="ddB"></div></div></div></div>`;
+  ddRound(true)}
+function ddRound(first){const m=dd,P=DDP[m.q[m.i]];m.at=0;m.miss=0;m.busy=false;
+  $('ddDots').innerHTML=m.q.map((_,k)=>`<i class="${k<m.i?'on':k===m.i?'now':''}"></i>`).join('');
+  const pts=P.p.map(a=>a.join(',')).join(' ');
+  $('ddB').className='ddbd';$('ddB').innerHTML=`<svg class="ddsvg" viewBox="0 0 100 100" aria-hidden="true"><g class="ddpic" stroke="${O}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><polygon points="${pts}" fill="${P.c}"/>${P.d}</g><g id="ddL"></g></svg>`+
+   P.p.map(([x,y],k)=>`<button class="dddot${k?'':' hint'}" data-d="dddot" data-k="${k}" style="left:${x}%;top:${y}%" aria-label="Dot ${k+1}"><span>${k+1}</span></button>`).join('')+
+   `<button class="ddshow" data-d="ddpic" aria-label="${P.n}"></button>`;
+  $('ddQ').innerHTML=`Join the dots! Start at 1.<small>What picture will it make?</small>`;
+  const L=[{t:'Tap the dots in order. Start at number one!',lang:'en-US'}];
+  if(first)ddLater(m,()=>{if(!m.at)talk([{t:'Let us join the dots!',lang:'en-US'},...L])},500);else talk([{t:'A new picture! What will it be?',lang:'en-US'},...L])}
+function ddLine(a,b,cls=''){const P=DDP[dd.q[dd.i]],[x1,y1]=P.p[a],[x2,y2]=P.p[b];
+  $('ddL').insertAdjacentHTML('beforeend',`<line class="ddln ${cls}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" pathLength="1"/>`)}
+function dotsTap(b){const d=b.dataset.d,m=dd;if(!m)return;
+  if(d==='ddagain'){softPop();startDots();return}
+  if(d==='ddlang'){softPop();ddLang=ddLang==='zh'?'en':'zh';b.textContent=ddLang==='zh'?'🀄 一二三':'🔢 1 2 3';talk(ddLang==='zh'?[{t:'Now we count in Chinese!',lang:'en-US'},{t:'一，二，三！',lang:'zh-CN'}]:[{t:'Now we count in English! One, two, three!',lang:'en-US'}]);return}
+  if(d==='ddpal'){ddHop(b);kidCall(byKey(m.pal).a,.45);return}
+  if(d==='ddnext'){softPop();b.remove();m.i++;if(m.i>=m.q.length)ddWin(m);else ddRound();return}
+  if(d==='ddmini'){const P=DDP[+b.dataset.q];ddHop(b);softPop();talk([{t:`${P.n}!`,lang:'en-US'},{t:P.zh,lang:'zh-CN'}]);return}
+  if(d==='ddpic'){const P=DDP[m.q[m.i]];ddHop($('ddB').querySelector('.ddsvg'),'wig2');softPop();talk([{t:P.say,lang:'en-US'},{t:P.zh,lang:'zh-CN'}]);return}
+  if(d!=='dddot'||m.busy)return;
+  const k=+b.dataset.k,P=DDP[m.q[m.i]],N=P.p.length;
+  if(k<m.at){ddHop(b);softPop();talk([ddNum(k+1)]);return}
+  if(k!==m.at){m.miss++;ddHop(b,'wig');const nx=$('ddB').querySelector(`.dddot[data-k="${m.at}"]`);nx.classList.add('hint');
+    talk([{t:`That is number ${k+1}. Let us find number ${m.at+1}!`,lang:'en-US'},...(ddLang==='zh'?[{t:DDZH[m.at+1],lang:'zh-CN'}]:[]),...(m.miss>1?[{t:'Look, it is glowing.',lang:'en-US'}]:[])]);return}
+  b.classList.remove('hint');b.classList.add('on');ddHop(b);softPop();if(k)ddLine(k-1,k);m.at++;
+  const G=$('gArea').getBoundingClientRect(),r=b.getBoundingClientRect();sparkle(r.left-G.left+r.width/2,r.top-G.top);
+  if(m.at<N){if(m.miss>1)$('ddB').querySelector(`.dddot[data-k="${m.at}"]`).classList.add('hint');talk([ddNum(k+1)]);return}
+  m.busy=true;ddLine(N-1,0,'last');talk([ddNum(k+1),{t:'And back to one!',lang:'en-US'}]);
+  ddLater(m,()=>{$('ddB').classList.add('done');chime();addStar();
+    const fr=$('ddB').getBoundingClientRect();for(let i=0;i<4;i++)sparkle(fr.left-G.left+fr.width*(.2+.2*i),fr.top-G.top+fr.height*.3);
+    $('ddQ').innerHTML=`It is a ${P.n}! ${P.e}<small>${P.zh} ${P.py}</small>`;
+    const nb=document.createElement('button');nb.className='fft ddnext';nb.dataset.d='ddnext';nb.textContent=m.i+1>=m.q.length?'🎉 Finish':'➡️ Next picture';
+    const i0=m.i,add=()=>{if(ddLive(m)&&m.i===i0&&!nb.isConnected)$('gArea').querySelector('.ddtop').appendChild(nb)};
+    talk([{t:`It is a ${P.n}!`,lang:'en-US'},{t:P.zh,lang:'zh-CN'},{t:P.say,lang:'en-US'}],add);ddLater(m,add,9000)},900)}
+function ddWin(m){m.done=true;celebrate();$('gArea').querySelector('.ddin').classList.add('ddwin');$('ddDots').innerHTML=m.q.map(()=>'<i class="on"></i>').join('');
+  $('ddQ').innerHTML='You joined all the dots! 🌟<small>Tap a picture to hear its name.</small>';
+  $('gArea').querySelector('.ddwrap').innerHTML=`<div class="ddall">${m.q.map(q=>{const P=DDP[q];return `<button class="ddmini" data-d="ddmini" data-q="${q}" aria-label="${P.n}"><svg viewBox="0 0 100 100"><g stroke="${O}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><polygon points="${P.p.map(a=>a.join(',')).join(' ')}" fill="${P.c}"/>${P.d}</g></svg></button>`}).join('')}</div><div class="sfend"><button class="fft" data-d="ddagain">🔄 Play again</button></div>`;
+  talk([{t:'You joined all the dots and made five pictures! Great counting!',lang:'en-US'}],()=>{if(ddLive(m))awardShow()})}
+MINI.dDots=(()=>{const P=DDP[1].p.map(([x,y])=>[(x-50)*3.1,(y-54)*2.9-30]);return `<polygon points="${P.map(a=>a.join(',')).join(' ')}" fill="#ffd23f" opacity=".35"/><polyline points="${P.slice(0,7).map(a=>a.join(',')).join(' ')}" fill="none" stroke="#3a4fa8" stroke-width="9" stroke-linejoin="round"/>${P.map(([x,y],k)=>`<circle cx="${x}" cy="${y}" r="24" fill="${k<7?'#57cc99':'#fff'}" stroke="${O}" stroke-width="5"/><text x="${x}" y="${y+10}" font-family="Fredoka,sans-serif" font-weight="700" font-size="30" text-anchor="middle" fill="${O}">${k+1}</text>`).join('')}`})();
 /* Block World: a toddler mini block-building world with walking animals.
    Each island has its own blocks, ground, sky and animals; the Daily Fun tile uses the 'daily' theme. */
 const BWB={grass:'Grass',dirt:'Dirt',stone:'Stone',planks:'Planks',log:'Wood',leaves:'Leaves',sand:'Sand',water:'Water',glass:'Glass',brick:'Brick',gold:'Gold',diamond:'Diamond',pumpkin:'Pumpkin',tnt:'TNT',
@@ -3951,7 +4049,7 @@ function openBuild(){if(busy)return;stop();closeComp();bwTheme=state.isle;state.
 function backToIsle(){gClear();bw=null;state.view='isle';$('gView').hidden=true;const v=$('isleView');v.hidden=false;bwTheme='daily';renderStage();render();$('build').focus({preventScroll:true})}
 addEventListener('resize',()=>{if(bw&&state.view==='g'&&state.gId==='dBlocks')bwLayout()});
 
-function dTap(b){const d=b.dataset.d;if(d&&d.startsWith('aq')){aqTap(b);return}if(d&&d.startsWith('gm')){gmTap(b);return}if(d==='bw'){bwPick(b);return}if(d==='sort'){sortTap(b);return}if(d&&d.startsWith('mm')){matchTap(b);return}if(d&&d.startsWith('ff')){feelTap(b);return}if(d&&d.startsWith('sf')){sinkTap(b);return}if(d&&d.startsWith('cm')){mixTap(b);return}if(d==='find'||d==='findc'||d==='findsay'){findTap(b);return}
+function dTap(b){const d=b.dataset.d;if(d&&d.startsWith('aq')){aqTap(b);return}if(d&&d.startsWith('gm')){gmTap(b);return}if(d==='bw'){bwPick(b);return}if(d==='sort'){sortTap(b);return}if(d&&d.startsWith('mm')){matchTap(b);return}if(d&&d.startsWith('ff')){feelTap(b);return}if(d&&d.startsWith('sf')){sinkTap(b);return}if(d&&d.startsWith('cm')){mixTap(b);return}if(d&&d.startsWith('dd')){dotsTap(b);return}if(d==='find'||d==='findc'||d==='findsay'){findTap(b);return}
   if(d==='mlv'){dMax=+b.dataset.m;startMonster()}else if(d==='food')monFeed(b);else if(d==='mon')monTap(b);
   else if(d==='opt')trainPick(b);else if(d==='car')trainCar(b);else if(d==='eng'){toot();b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop')}else if(d==='slot'&&dt&&!dt.done){softPop();sayKid('Who goes here?')}}
 let why=null;
