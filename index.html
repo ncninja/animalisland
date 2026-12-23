@@ -766,6 +766,19 @@ h1{font:700 clamp(34px,5.4vw,54px)/1.05 Fredoka,system-ui,sans-serif;letter-spac
 .seslot.on .seeg{animation:sewob .5s ease-in-out}
 @media (max-width:700px){.sesay{top:120px;font-size:20px}.sesay small{font-size:17px}}
 #seView .zback,#seView .zmore{min-height:64px}.semode b{font-size:34px;line-height:1}.semode{background:#ffd23f;border-color:#2b1d0e;box-shadow:inset 4px 4px 0 #ffe98a,inset -4px -4px 0 #c99a00}.semode span{color:#2b1d0e;text-shadow:none}
+/* Spawn Egg Island: Animal Stampede on a plain colour screen */
+#sstView{position:fixed;inset:0;z-index:70;font-family:Fredoka,sans-serif;overscroll-behavior:contain;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.sstscreen{position:absolute;inset:0;z-index:0;overflow:hidden;background:var(--c,#9b30f2);transition:background .4s;cursor:pointer}
+.sstr{position:absolute;left:0;bottom:var(--b);width:calc(min(64vh,78vw)*var(--k));aspect-ratio:1;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:sstrun var(--t) linear forwards;will-change:transform}
+@keyframes sstrun{from{transform:translateX(-105%)}to{transform:translateX(calc(100vw + 5%))}}
+.sstr .sesp{position:relative;display:block;width:100%;height:100%;overflow:visible;z-index:1;transform-origin:50% 100%;animation:sstbob var(--bt,.42s) ease-in-out infinite}
+@keyframes sstbob{0%,100%{translate:0 0;rotate:-2deg}50%{translate:0 -5%;rotate:2deg}}
+.sstr.hop .sesp{animation:sehop .6s ease-out}
+.sstr .seshadow{background:rgba(0,0,0,.22)}
+.sstcol{position:fixed;left:12px;bottom:12px;z-index:62;min-height:64px;padding:0 18px 0 12px;display:flex;align-items:center;gap:10px;border:4px solid var(--o);border-radius:18px;background:#fff;box-shadow:0 4px 0 var(--o);font:700 20px Fredoka,sans-serif;color:var(--o);cursor:pointer}
+.sstcol i{width:34px;height:34px;border-radius:50%;border:4px solid var(--o);background:var(--n)}
+#sstView .zback,#sstView .zmore{min-height:64px}#sstView .sesay{width:max-content}
+.seslot.sestamp{background:#9b30f2;border-color:#2b1d0e;box-shadow:inset 4px 4px 0 #c07bff,inset -4px -4px 0 #6a17b3}.seslot.sestamp span{color:#fff;text-shadow:0 2px 0 #2b1d0e}
 
 /* ABC Block Island */
 #abView{position:fixed;inset:0;z-index:60;background:linear-gradient(#8fd3ff,#e8f7ff 52%,#ffe9a8 52%,#ffd97a);display:flex;flex-direction:column;padding:84px 12px 0;font-family:Fredoka,sans-serif;overscroll-behavior:contain;user-select:none;-webkit-user-select:none;overflow:hidden}
@@ -4984,8 +4997,8 @@ function openSpawn(){if(busy)return;stop();closeComp();speechTok++;
  se.timers.push(setInterval(seWander,1100));
  seLater(()=>{seSay('Welcome to Spawn Egg Island! 🥚','Tap an egg to hatch a blocky friend!');talk([{t:'Welcome to Spawn Egg Island!',lang:'en-US'},{t:'Tap an egg at the bottom to hatch a blocky friend.',lang:'en-US'}])},400)}
 const seItems=()=>se.mode==='abc'?SEABC:SPAWN.animals;
-function seBar(){const B=$('seBar');B.innerHTML=`<button class="seslot semode" data-s="mode" aria-label="${se.mode==='abc'?'Animal eggs':'ABC eggs'}"><b>${se.mode==='abc'?'🐾':'🔤'}</b><span>${se.mode==='abc'?'Animals':'ABC'}</span></button>`+seItems().map((a,i)=>`<button class="seslot${i===se.sel?' on':''}" data-s="egg" data-i="${i}" aria-label="${a.n} egg">${seEgg(a.egg[0],a.egg[1])}<span>${se.mode==='abc'?a.L+' · '+a.w:a.n.replace('Block ','')}</span></button>`).join('');B.scrollLeft=0}
-function seClose(){if(!se)return;se.timers.forEach(t=>{clearTimeout(t);clearInterval(t)});speechTok++;try{speechSynthesis.cancel()}catch(e){}$('seView').hidden=true;document.body.classList.remove('zooOpen');se=null;try{$('map').focus({preventScroll:true})}catch(e){}}
+function seBar(){const B=$('seBar');B.innerHTML=`<button class="seslot semode" data-s="mode" aria-label="${se.mode==='abc'?'Animal eggs':'ABC eggs'}"><b>${se.mode==='abc'?'🐾':'🔤'}</b><span>${se.mode==='abc'?'Animals':'ABC'}</span></button><button class="seslot semode sestamp" data-s="stampede" aria-label="Animal stampede"><b>🏃</b><span>Stampede</span></button>`+seItems().map((a,i)=>`<button class="seslot${i===se.sel?' on':''}" data-s="egg" data-i="${i}" aria-label="${a.n} egg">${seEgg(a.egg[0],a.egg[1])}<span>${se.mode==='abc'?a.L+' · '+a.w:a.n.replace('Block ','')}</span></button>`).join('');B.scrollLeft=0}
+function seClose(){if(!se)return;try{sstClose()}catch(e){}se.timers.forEach(t=>{clearTimeout(t);clearInterval(t)});speechTok++;try{speechSynthesis.cancel()}catch(e){}$('seView').hidden=true;document.body.classList.remove('zooOpen');se=null;try{$('map').focus({preventScroll:true})}catch(e){}}
 function seSpot(){return [8+Math.random()*84,52+Math.random()*44]}
 function sePlace(el,x,y){const d=.72+(y-46)/50*.5;el.style.left=x+'%';el.style.top=y+'%';el.style.setProperty('--d',d.toFixed(3));el.style.zIndex=Math.round(y*10)}
 function seCrackSound(){if(!kidSound||!audio())return;ac.resume();const t=ac.currentTime;for(let i=0;i<4;i++)one({n:1,d:.05,fl:['bandpass',1800+i*400,2]},t+.02+i*.05,.05,.4*kidSound,1);one({w:'sine',f:[300,900]},t+.2,.18,.3*kidSound,1)}
@@ -5007,12 +5020,49 @@ function seDown(e){if(!se)return;const b=e.target.closest('button');
   x=Math.max(6,Math.min(94,x));y=Math.max(52,Math.min(97,y));seHatch(se.sel,x,y);return}
  const s=b.dataset.s;
  if(s==='back'){softPop();seClose();return}
+ if(s==='stampede'){softPop();sstOpen();return}
  if(s==='egg'){const i=+b.dataset.i;se.sel=i;document.querySelectorAll('.seslot').forEach(x=>x.classList.toggle('on',x===b));seHatch(i,...seSpot());return}
  if(s==='mode'){softPop();se.mode=se.mode==='abc'?'ani':'abc';se.sel=0;seBar();talk([{t:se.mode==='abc'?'ABC eggs! Each one hatches a letter friend.':'Animal eggs!',lang:'en-US'}]);return}
  if(s==='rand'){const i=Math.floor(Math.random()*seItems().length);se.sel=i;document.querySelectorAll('.seslot').forEach((x,j)=>x.classList.toggle('on',j===i));const sl=document.querySelector(`.seslot[data-i="${i}"]`);if(sl)sl.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});seHatch(i,...seSpot());return}
  if(s==='pet'&&b.dataset.k.startsWith('abc:')){const a=SEABC[+b.dataset.k.slice(4)];b.classList.remove('hop','new');void b.offsetWidth;b.classList.add('hop');softPop();seSay(`${a.L} is for ${a.w}!`);talk([{t:`${a.L}! ${a.L} is for ${a.w}!`,lang:'en-US'}]);return}
  if(s==='pet'){const a=byKey(b.dataset.k).a;b.classList.remove('hop','new');void b.offsetWidth;b.classList.add('hop');kidCall(a,.55);seSay(`Hi, ${a.n}!`,a.zh);talk([{t:`Hi, ${a.n}!`,lang:'en-US'},{t:a.zh,lang:'zh-CN'}]);return}}
 {const _es=enterIsle;enterIsle=function(id){if(id==='spawn'){openSpawn();return}return _es.apply(this,arguments)}}
+
+/* ---------- SPAWN EGG ISLAND: ANIMAL STAMPEDE. The blocky friends run across a plain colour screen; tap one to say hi ---------- */
+const SSTC=[['Purple','紫色','#9b30f2'],['Green','绿色','#22b455'],['Blue','蓝色','#2f7bf6'],['Pink','粉色','#ff5fa8'],['Orange','橙色','#ff8a1f']];
+let sst=null;
+function sstLater(f,t){const id=setTimeout(()=>{if(sst)f()},t);sst.timers.push(id);return id}
+function sstSay(t,zh){const b=$('sstSay');if(!b)return;b.innerHTML=t+(zh?`<small>${zh}</small>`:'');b.hidden=false;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');clearTimeout(sst.sayT);sst.sayT=setTimeout(()=>{if($('sstSay'))$('sstSay').hidden=true},3500)}
+function sstOpen(){if(sst||!se)return;speechTok++;
+ let V=$('sstView');if(!V){V=document.createElement('div');V.id='sstView';document.body.appendChild(V);V.addEventListener('pointerdown',sstDown);addEventListener('keydown',e=>{if(e.key==='Escape'&&sst){e.stopImmediatePropagation();sstClose()}},true)}
+ sst={timers:[],order:[],fast:false,ci:0,n:0,hi:0,last:null};V.hidden=false;
+ V.innerHTML=`<div class="sstscreen" id="sstScreen" style="--c:${SSTC[0][2]}"></div>
+  <button class="zback" data-t="back">◀ Eggs</button><div class="ztitle">🏃 Animal Stampede</div><button class="zmore" data-t="speed">🐇 Faster</button>
+  <button class="sstcol" data-t="col" aria-label="Change the screen colour"><i style="--n:${SSTC[1][2]}"></i>Colour</button>
+  <div class="sesay" id="sstSay" hidden></div>`;
+ for(let k=0;k<3;k++)sstLater(sstSpawn,k*450);
+ const loop=()=>{sstSpawn();sstLater(loop,sst.fast?800:1400)};sstLater(loop,1500);
+ sst.timers.push(setInterval(()=>{if(!sst||!kidSound||!audio())return;ac.resume();thump(ac.currentTime+.02,.16*kidSound)},330));
+ sst.timers.push(setInterval(()=>{if(!sst||sst.last==null||Date.now()-sst.quiet<5000)return;const a=SPAWN.animals[sst.last];sstSay(`Here comes ${a.n}!`,a.zh);talk([{t:`Here comes ${a.n}!`,lang:'en-US'},{t:a.zh,lang:'zh-CN'}])},9000));
+ sstLater(()=>{sstSay('Animal stampede! 🏃','Tap a friend to say hi!');talk([{t:'Animal stampede! Here they come!',lang:'en-US'},{t:'动物大奔跑！',lang:'zh-CN'},{t:'Tap a friend to say hi!',lang:'en-US'}])},300)}
+function sstClose(){if(!sst)return;sst.timers.forEach(t=>{clearTimeout(t);clearInterval(t)});clearTimeout(sst.sayT);speechTok++;try{speechSynthesis.cancel()}catch(e){}const V=$('sstView');V.hidden=true;V.innerHTML='';sst=null}
+function sstSpawn(){if(!sst)return;const S=$('sstScreen');if(!S||S.childElementCount>9)return;
+ if(!sst.order.length)sst.order=SPAWN.animals.map((_,i)=>i).sort(()=>Math.random()-.5);
+ const i=sst.order.pop(),a=SPAWN.animals[i],big=Math.random()<.6,k=big?.8+Math.random()*.3:.42+Math.random()*.2;
+ const b=document.createElement('button');b.className='sstr';b.dataset.t='pet';b.dataset.i=i;b.setAttribute('aria-label',a.n);
+ b.style.setProperty('--k',k.toFixed(2));b.style.setProperty('--b',(big?-3+Math.random()*8:24+Math.random()*16).toFixed(1)+'%');
+ b.style.setProperty('--t',((sst.fast?3.2:5.6)*(.85+Math.random()*.35)/Math.pow(k,.35)).toFixed(2)+'s');b.style.setProperty('--bt',(sst.fast?.3:.42)+'s');
+ b.style.zIndex=Math.round(k*100);b.innerHTML=spr('spawn:'+i,'sesp')+'<i class="seshadow"></i>';
+ b.addEventListener('animationend',e=>{if(e.animationName==='sstrun')b.remove()});S.appendChild(b);sst.n++;sst.last=i}
+function sstDown(e){if(!sst)return;e.stopPropagation();const b=e.target.closest('button');
+ if(!b){softPop();sstSpawn();return}
+ const t=b.dataset.t;
+ if(t==='back'){softPop();sstClose();return}
+ if(t==='speed'){softPop();sst.fast=!sst.fast;b.textContent=sst.fast?'🐢 Slower':'🐇 Faster';sst.quiet=Date.now();sstSay(sst.fast?'Faster! 🐇':'Slower 🐢',sst.fast?'快一点！':'慢一点');talk([{t:sst.fast?'Faster!':'Slower.',lang:'en-US'},{t:sst.fast?'快一点！':'慢一点。',lang:'zh-CN'}]);return}
+ if(t==='col'){softPop();sst.ci=(sst.ci+1)%SSTC.length;const c=SSTC[sst.ci];$('sstScreen').style.setProperty('--c',c[2]);b.firstElementChild.style.setProperty('--n',SSTC[(sst.ci+1)%SSTC.length][2]);sst.quiet=Date.now();sstSay(`${c[0]} screen!`,c[1]);talk([{t:`${c[0]}!`,lang:'en-US'},{t:c[1],lang:'zh-CN'}]);return}
+ if(t==='pet'){const a=SPAWN.animals[+b.dataset.i];b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop');kidCall(a,.55);sst.hi++;sst.quiet=Date.now();sstSay(`Hi, ${a.n}!`,a.zh);
+  if(sst.hi%10===0){talk([{t:`Hi, ${a.n}!`,lang:'en-US'},{t:`Wow! You said hi to ${sst.hi} friends!`,lang:'en-US'}]);try{awardShow(`${sst.hi} friends!`)}catch(e){}}
+  else talk([{t:`Hi, ${a.n}!`,lang:'en-US'},{t:a.zh,lang:'zh-CN'}])}}
 
 /* ---------- ABC BLOCK ISLAND: 26 bouncing wooden letter blocks; play, ABC parade, make a word ---------- */
 const ABT={id:'abcisle',name:'ABC Block Island',ground:'#ffd97a',edge:'#fff3c4',sz:1};
