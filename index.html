@@ -977,6 +977,52 @@ h1{font:700 clamp(34px,5.4vw,54px)/1.05 Fredoka,system-ui,sans-serif;letter-spac
 .mga.ttrun{transition:left 1.2s ease-in-out,top 1.2s ease-in-out}.mga.ttrun .mgsp{animation:wig .3s ease-in-out 4}
 .mga.ttsw .mgsp{animation:ttbob 2s ease-in-out infinite}
 @keyframes ttbob{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-8px) rotate(5deg)}}
+.ms,.lb{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;padding:clamp(70px,11vh,92px) 16px 12px}
+.ms{background:#f4f7fb}
+.mstop{display:flex;gap:10px;align-items:center;flex:none}
+.mssearch{flex:1;display:flex;align-items:center;gap:10px;height:60px;border:4px solid var(--o);border-radius:30px;background:#fff;padding:0 18px;font-size:24px;box-shadow:0 4px 0 var(--o)}
+.mssearch input{flex:1;min-width:0;border:0;outline:0;background:none;font:600 20px Fredoka,sans-serif;color:var(--o)}
+.msround{flex:none;width:64px;height:64px;border:4px solid var(--o);border-radius:50%;background:#fff;font-size:28px;cursor:pointer;box-shadow:0 4px 0 var(--o)}
+.mstabs{flex:none;display:flex;gap:4px;overflow-x:auto;touch-action:pan-x;scrollbar-width:none;border-bottom:3px solid #dfe5ee}
+.mstabs::-webkit-scrollbar{display:none}
+.mstab{flex:none;height:60px;padding:0 16px;border:0;border-bottom:5px solid transparent;background:none;font:700 19px Fredoka,sans-serif;color:#5b6573;cursor:pointer;margin-bottom:-3px}
+.mstab.on{color:#2f6fd6;border-bottom-color:#2f6fd6}
+.msgrid{flex:1;min-height:0;overflow-y:auto;touch-action:pan-y;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;align-content:start;grid-auto-rows:max-content;padding:6px 4px 14px}
+.mscard{min-height:max-content;background:#fff;border:4px solid var(--o);border-radius:22px;box-shadow:0 5px 0 var(--o);overflow:hidden;display:flex;flex-direction:column;animation:zpop .35s ease-out backwards}
+.msart{position:relative;display:block;width:100%;aspect-ratio:16/10;border:0;border-bottom:4px solid var(--o);padding:0;cursor:pointer;background:#e9eef5}
+.msart svg{display:block;width:100%;height:100%}
+.msbadge{position:absolute;top:10px;padding:4px 12px;border-radius:14px;background:rgba(22,30,48,.82);color:#fff;font:700 17px Fredoka,sans-serif;pointer-events:none}
+.msbadge.l{left:10px}.msbadge.r{right:10px}
+.msempty{position:absolute;inset:14px;border:5px dashed #b8c2cf;border-radius:16px}
+.msfoot{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.msname{flex:1;font:700 19px/1.15 Fredoka,sans-serif;color:var(--o);text-align:left}
+.msbtn{position:relative;overflow:hidden;flex:none;min-width:128px;height:64px;padding:0 16px;border:0;border-radius:32px;background:#2f6fd6;color:#fff;font:700 20px Fredoka,sans-serif;cursor:pointer;box-shadow:0 4px 0 #1b4a96}
+.msbtn span{position:relative}
+.msbtn i{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.35)}
+.msbtn.load i{width:100%;transition:width 1.6s linear}
+.msbtn.play{background:#3bb273;box-shadow:0 4px 0 #23784a}
+.msbtn.soon{background:#d5dbe3;color:#6b7582;box-shadow:0 4px 0 #a3acb7}
+.msbtn.wig,.msart.wig{animation:wig .4s ease-in-out}
+.msnone{grid-column:1/-1;text-align:center;font:700 22px Fredoka,sans-serif;color:#5b6573;padding:30px}
+@media (orientation:portrait){#gStage.msq{aspect-ratio:1/1}.msgrid{grid-template-columns:repeat(2,1fr)}}
+.lb{background:linear-gradient(#8fd3ff,#dff5ff 58%,#7cc85a 58%,#5aa83a)}
+.lbbar{flex:none;display:flex;gap:10px;align-items:center}
+.lbback{height:64px;padding:0 20px;border:4px solid var(--o);border-radius:32px;background:#fff;font:700 20px Fredoka,sans-serif;color:var(--o);cursor:pointer;box-shadow:0 4px 0 var(--o)}
+.lbcount{flex:1;text-align:center;font:700 22px Fredoka,sans-serif;color:var(--o)}
+.lbmore{height:64px;padding:0 20px;border:4px solid var(--o);border-radius:32px;background:var(--sun);font:700 20px Fredoka,sans-serif;color:var(--o);cursor:pointer;box-shadow:0 4px 0 var(--o)}
+.lbmore.glow{animation:micp 1.2s ease-in-out infinite}
+.lbsay{flex:none;align-self:center;max-width:90%;min-height:1.2em;background:#fff;border:4px solid var(--o);border-radius:18px;padding:6px 16px;font:700 20px Fredoka,sans-serif;color:var(--o);box-shadow:0 4px 0 var(--o);text-align:center}
+.lbsay:empty{visibility:hidden}
+.lbfield{flex:1;min-height:0;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;justify-items:center;gap:8px;padding-bottom:4%}
+@media (orientation:portrait){.lbfield{grid-template-columns:repeat(3,1fr);align-content:end}}
+.lbslot{position:relative;width:min(100%,150px);min-width:80px;aspect-ratio:1;border:0;background:none;padding:0;cursor:pointer}
+.lbslot svg{width:100%;height:100%;overflow:visible}
+.lbslot.block svg{animation:lbbob 2.2s ease-in-out infinite}
+.lbslot.shake svg{animation:wig .15s ease-in-out 4}
+.lbslot.friend svg{animation:zpop .5s ease-out}
+.lbslot.hop svg{animation:hop .5s ease-out}
+.lbslot b{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);white-space:nowrap;background:#fff;border:3px solid var(--o);border-radius:12px;padding:0 8px;font:700 15px Fredoka,sans-serif;color:var(--o)}
+@keyframes lbbob{50%{transform:translateY(-6%)}}
 .slegg{width:54px;height:54px;margin:-27px 0 0 -27px;background:radial-gradient(circle at 35% 30%,#fff3d6,#ffa94d 45%,#f76707)}
 .mgsl .slpeb{background:rgba(214,200,176,.92);border:4px solid #8a7a62}
 .mgsl .slsniff{width:92px;height:92px;font-size:46px;background:#fff;border:4px solid var(--o);box-shadow:0 4px 0 var(--o)}
@@ -3177,14 +3223,14 @@ function addStar(){gStars++;$('gStars').textContent='⭐ '+gStars}
 function celebrate(){chime();for(let i=0;i<14;i++){const s=document.createElement('span');s.className='confetti';s.textContent=pick(['🎉','⭐','🎈','💛','🌈']);s.style.left=(5+Math.random()*90)+'%';s.style.animationDelay=(Math.random()*.4)+'s';$('gArea').appendChild(s);setTimeout(()=>s.remove(),2600)}}
 const spr=(key,cls='')=>{const x=byKey(key);return `<svg class="${cls}" viewBox="0 0 120 120" aria-hidden="true"><use href="#sp-${x.isl.id}-${x.k}"/></svg>`};
 function renderG(){
-  const g=GAME[state.gId];gClear();
+  const g=GAME[state.gId];gClear();$('gStage').classList.toggle('msq',g.id==='dShop');
   $('gStage').style.background=`linear-gradient(${g.sky[0]},${g.sky[1]})`;
-  $('gName').innerHTML=`${g.name}<span>${g.hint}</span>`;$('gArea').innerHTML='';$('gArea').className='garea '+g.id+(PZ[g.id]?' pzarea':'')+(ZH[g.id]||WHY[g.id]||MIG[g.id]||g.id==='dBlocks'||g.id==='dSort'||g.id==='dFind'||g.id==='dAqua'||g.id==='dGnu'||g.id==='dMatch'||g.id==='dFeel'||g.id==='dSink'||g.id==='dMix'||g.id==='dDots'?' flat':'');$('gArea').style.background=ZH[g.id]||WHY[g.id]||MIG[g.id]||g.id==='dBlocks'||g.id==='dSort'||g.id==='dFind'||g.id==='dAqua'||g.id==='dGnu'||g.id==='dMatch'||g.id==='dFeel'||g.id==='dSink'||g.id==='dMix'||g.id==='dDots'?`linear-gradient(${g.sky[0]},${g.sky[1]})`:'';
+  $('gName').innerHTML=`${g.name}<span>${g.hint}</span>`;$('gArea').innerHTML='';$('gArea').className='garea '+g.id+(PZ[g.id]?' pzarea':'')+(ZH[g.id]||WHY[g.id]||MIG[g.id]||g.id==='dBlocks'||g.id==='dSort'||g.id==='dFind'||g.id==='dAqua'||g.id==='dGnu'||g.id==='dMatch'||g.id==='dFeel'||g.id==='dSink'||g.id==='dMix'||g.id==='dDots'||g.id==='dShop'?' flat':'');$('gArea').style.background=ZH[g.id]||WHY[g.id]||MIG[g.id]||g.id==='dBlocks'||g.id==='dSort'||g.id==='dFind'||g.id==='dAqua'||g.id==='dGnu'||g.id==='dMatch'||g.id==='dFeel'||g.id==='dSink'||g.id==='dMix'||g.id==='dDots'||g.id==='dShop'?`linear-gradient(${g.sky[0]},${g.sky[1]})`:'';
   if(PZ[g.id]){startPuzzle();return}
   if(ZH[g.id]){startZh();return}
   if(MIG[g.id]){startMig(g.id);return}
   if(WHY[g.id]){startWhy();return}
-  if(DF[g.id]){({dMonster:startMonster,dTrain:startTrain,dBlocks:startBlocks,dSort:startSort,dFind:startFind,dAqua:startAqua,dGnu:startGnu,dMatch:startMatch,dFeel:startFeel,dSink:startSink,dMix:startMix,dDots:startDots})[g.id]();return}
+  if(DF[g.id]){({dMonster:startMonster,dTrain:startTrain,dBlocks:startBlocks,dSort:startSort,dFind:startFind,dAqua:startAqua,dGnu:startGnu,dMatch:startMatch,dFeel:startFeel,dSink:startSink,dMix:startMix,dDots:startDots,dShop:startShop})[g.id]();return}
   ({gBubble:startBubbles,gPeek:startPeek,gShadow:startShadow,gPiano:startPiano,gMath:startMath,gABC:startABC,gRoll:startRoll})[g.id]();
 }
 /* Roll the Ball: push an animal ball along a track, level by level */
@@ -3619,6 +3665,7 @@ const DAILY=[
  {id:'dSink',name:'Sink or Float',ground:'#bfe9ff',edge:'#eef9ff',sky:['#9fdcff','#eef9ff'],pad:['#1aa0d8','#0b4f78'],hint:'Will it sink or float? Guess, then watch!'},
  {id:'dMix',name:'Mix Colours',ground:'#e3d7ff',edge:'#f7f3ff',sky:['#eadfff','#fff7fb'],pad:['#a566dd','#5a2a9a'],hint:'Tap two paints. What colour will you make?'},
  {id:'dDots',name:'Dot to Dot',ground:'#d7efff',edge:'#f4fbff',sky:['#cfe8ff','#f7fbff'],pad:['#3a4fa8','#1b2a6b'],hint:'Tap the numbers in order. What picture will it be?'},
+ {id:'dShop',name:'Mod Shop',ground:'#dfe8f5',edge:'#f7faff',sky:['#e9f0fa','#f7faff'],pad:['#2f6fd6','#1b4a96'],hint:'Find a game, tap Download, then Play!'},
  {id:'dBlocks',name:'Block World',ground:'#86c45a',edge:'#c9e9a8',sky:['#8fd3ff','#dff5ff'],pad:['#6cc24a','#3f7a2a'],hint:'Pick a block or an animal, then tap the world.'}];
 const DF=Object.fromEntries(DAILY.map(g=>[g.id,g]));Object.assign(GAME,DF);
 MINI.dMonster=`<g transform="translate(-60 -130) scale(.62)">${''}<ellipse cx="100" cy="120" rx="80" ry="74" fill="#9b5de5" stroke="${O}" stroke-width="7"/><circle cx="100" cy="88" r="28" fill="#fff" stroke="${O}" stroke-width="6"/><circle cx="104" cy="92" r="12" fill="${O}"/><ellipse cx="100" cy="146" rx="34" ry="20" fill="#3a1450" stroke="${O}" stroke-width="6"/></g><g font-family="Fredoka,sans-serif" font-weight="700" font-size="64" text-anchor="middle" stroke="${O}" stroke-width="4" paint-order="stroke"><text x="130" y="-14" fill="#ffd23f">3</text></g><text x="-150" y="-10" font-size="50" text-anchor="middle">🍎</text>`;
@@ -4013,6 +4060,68 @@ function ddWin(m){m.done=true;celebrate();$('gArea').querySelector('.ddin').clas
   $('gArea').querySelector('.ddwrap').innerHTML=`<div class="ddall">${m.q.map(q=>{const P=DDP[q];return `<button class="ddmini" data-d="ddmini" data-q="${q}" aria-label="${P.n}"><svg viewBox="0 0 100 100"><g stroke="${O}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><polygon points="${P.p.map(a=>a.join(',')).join(' ')}" fill="${P.c}"/>${P.d}</g></svg></button>`}).join('')}</div><div class="sfend"><button class="fft" data-d="ddagain">🔄 Play again</button></div>`;
   talk([{t:'You joined all the dots and made five pictures! Great counting!',lang:'en-US'}],()=>{if(ddLive(m))awardShow()})}
 MINI.dDots=(()=>{const P=DDP[1].p.map(([x,y])=>[(x-50)*3.1,(y-54)*2.9-30]);return `<polygon points="${P.map(a=>a.join(',')).join(' ')}" fill="#ffd23f" opacity=".35"/><polyline points="${P.slice(0,7).map(a=>a.join(',')).join(' ')}" fill="none" stroke="#3a4fa8" stroke-width="9" stroke-linejoin="round"/>${P.map(([x,y],k)=>`<circle cx="${x}" cy="${y}" r="24" fill="${k<7?'#57cc99':'#fff'}" stroke="${O}" stroke-width="5"/><text x="${x}" y="${y+10}" font-family="Fredoka,sans-serif" font-weight="700" font-size="30" text-anchor="middle" fill="${O}">${k+1}</text>`).join('')}`})();
+/* ---------- Mod Shop: a store screen like a mods app. Search, tabs, cards with stars and downloads; Download, then Play.
+   To add a game: push {id,name,tabs,stars,dl,say,art,play(el)} into SHOP (play draws the game into el), or {open} to open an island. ---------- */
+const MS_TABS=[['trend','⭐ Trending'],['animals','🐾 Animals'],['builds','🧱 Builds'],['blocks','🎁 Lucky Blocks'],['worlds','🏝️ Worlds'],['new','✨ New']];
+function msArt(bg,emo,title){return `<svg viewBox="0 0 320 200" aria-hidden="true"><defs><linearGradient id="msg${title.length}${emo.length}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${bg[0]}"/><stop offset="1" stop-color="${bg[1]}"/></linearGradient></defs><rect width="320" height="200" fill="url(#msg${title.length}${emo.length})"/>
+  <g fill="#fff" opacity=".18">${[[40,40],[270,60],[90,160],[240,170],[160,30]].map(([x,y])=>`<rect x="${x}" y="${y}" width="26" height="26" transform="rotate(20 ${x} ${y})"/>`).join('')}</g>
+  <text x="160" y="112" font-size="86" text-anchor="middle">${emo}</text><text x="160" y="178" font-size="30" font-weight="800" text-anchor="middle" fill="#fff" stroke="${O}" stroke-width="7" paint-order="stroke" font-family="Fredoka,sans-serif" letter-spacing="1">${title}</text></svg>`}
+function lbCube(s=1,x=0,y=0){return `<g transform="translate(${x} ${y}) scale(${s})" stroke="${O}" stroke-width="4" stroke-linejoin="round"><path d="M60 12l44 21-44 21-44-21z" fill="#ffe36b"/><path d="M16 33v52l44 23V54z" fill="#f4b400"/><path d="M104 33v52l-44 23V54z" fill="#d98e00"/><path d="M60 12l44 21-44 21-44-21z" fill="none" stroke="#fff6c2" stroke-width="2" transform="translate(0 4) scale(1 .9)" opacity=".7"/>
+  <g stroke="${O}" stroke-width="2.5" fill="#fff" font-size="34" font-weight="800" font-family="Fredoka,sans-serif" text-anchor="middle" paint-order="stroke"><text x="38" y="88">?</text><text x="82" y="88">?</text></g></g>`}
+const SHOP=[
+ {id:'lucky',name:'Lucky Blocks',tabs:['trend','blocks','new','animals'],stars:'4.9',dl:'12k',say:'Lucky Blocks! Tap a lucky block and a surprise friend pops out.',
+  art:()=>`<svg viewBox="0 0 320 200" aria-hidden="true"><defs><linearGradient id="mslb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6cc7ff"/><stop offset="1" stop-color="#dff5ff"/></linearGradient></defs><rect width="320" height="200" fill="url(#mslb)"/><path d="M0 140h320v60H0z" fill="#6cc24a"/><path d="M0 140h320v12H0z" fill="#8fd96a"/>${lbCube(.75,20,62)}${lbCube(1,110,40)}${lbCube(.75,215,62)}<g font-size="22">${[[40,40],[280,36],[160,26],[100,30],[230,24]].map(([x,y])=>`<text x="${x}" y="${y}" text-anchor="middle">✨</text>`).join('')}</g><text x="160" y="190" font-size="30" font-weight="800" text-anchor="middle" fill="#ffd23f" stroke="${O}" stroke-width="7" paint-order="stroke" font-family="Fredoka,sans-serif">LUCKY BLOCKS</text></svg>`,
+  play:el=>startLucky(el)},
+ {id:'village',name:'Block Village',tabs:['trend','builds','worlds','animals'],stars:'4.8',dl:'9k',say:'Block Village! A blocky village where you hatch animals.',art:()=>msArt(['#8fd3ff','#6cc24a'],'🏡','BLOCK VILLAGE'),open:()=>openVillage()},
+ {id:'spawn',name:'Spawn Eggs',tabs:['trend','animals','blocks'],stars:'5.0',dl:'20k',say:'Spawn Eggs! Tap an egg and a blocky friend pops out.',art:()=>msArt(['#9be15d','#3f7a2a'],'🥚','SPAWN EGGS'),open:()=>openSpawn()},
+ {id:'boat',name:'Zoo Boat',tabs:['worlds','animals'],stars:'4.7',dl:'6k',say:'Zoo Boat! Bring the animals onto the big boat and sail.',art:()=>msArt(['#4cc9f0','#1d5e99'],'🚢','ZOO BOAT'),open:()=>openBoat()},
+ {id:'abc',name:'ABC Blocks',tabs:['blocks','builds','new'],stars:'4.6',dl:'5k',say:'ABC Blocks! Bouncing letter blocks from A to Z.',art:()=>msArt(['#ffb35c','#e85d4a'],'🔤','ABC BLOCKS'),open:()=>openAbc()},
+ /* The blank square: Jason's next game goes here. Give it art and play(el) (or open) and remove blank:true. */
+ {id:'mine',name:'Coming soon',tabs:MS_TABS.map(t=>t[0]),blank:true,say:'This one is coming soon!'}];
+let ms=null,msDl={};try{msDl=JSON.parse(localStorage.getItem('ai-shop-dl')||'{}')||{}}catch(e){}
+const msLive=m=>ms===m&&state.gId==='dShop'&&state.view==='g';
+function startShop(){const first=!ms;ms={tab:ms?ms.tab:'trend',q:''};msShop();
+  if(!$('gArea').dataset.ms){$('gArea').dataset.ms=1;
+    $('gArea').addEventListener('click',e=>{if(state.gId!=='dShop')return;const b=e.target.closest('[data-ms]');if(b)msTap(b)});
+    $('gArea').addEventListener('input',e=>{if(state.gId!=='dShop'||e.target.id!=='msQ'||!ms)return;ms.q=e.target.value.trim().toLowerCase();msGrid()})}
+  talk([{t:first?'Welcome to the Mod Shop! Find a game, tap Download, then tap Play.':'Back in the Mod Shop!',lang:'en-US'}])}
+function msShop(){ms.view='shop';
+  $('gArea').innerHTML=`<div class="ms"><div class="mstop"><label class="mssearch">🔍<input id="msQ" type="search" placeholder="Search games, worlds and friends" autocomplete="off" value="${ms.q||''}"></label><button class="msround" data-ms="help" aria-label="Help">❓</button></div>
+   <div class="mstabs" role="tablist">${MS_TABS.map(([k,t])=>`<button class="mstab${k===ms.tab?' on':''}" role="tab" data-ms="tab" data-k="${k}">${t}</button>`).join('')}</div><div class="msgrid" id="msGrid"></div></div>`;
+  msGrid()}
+function msBtn(c){if(c.blank)return `<button class="msbtn soon" data-ms="soon" data-id="${c.id}"><span>Soon</span></button>`;
+  return msDl[c.id]?`<button class="msbtn play" data-ms="play" data-id="${c.id}"><span>▶ Play</span></button>`:`<button class="msbtn" data-ms="dl" data-id="${c.id}"><i></i><span>Download</span></button>`}
+function msGrid(){const G=$('msGrid');if(!G)return;const q=ms.q||'';
+  const list=SHOP.filter(c=>c.blank||((q||c.tabs.includes(ms.tab))&&(!q||c.name.toLowerCase().includes(q)||c.say.toLowerCase().includes(q))));
+  G.innerHTML=(list.length>1||!q?'':`<div class="msnone">No games called “${q.replace(/[<>&"]/g,'')}” yet.</div>`)+list.map(c=>`<div class="mscard${c.blank?' msblank':''}"><button class="msart" data-ms="art" data-id="${c.id}" aria-label="${c.name}">${c.blank?'<span class="msempty"></span>':c.art()}${c.blank?'':`<span class="msbadge l">⭐ ${c.stars}</span><span class="msbadge r">⬇ ${c.dl}</span>`}</button><div class="msfoot"><div class="msname">${c.name}</div>${msBtn(c)}</div></div>`).join('')}
+function msWig(b){b.classList.remove('wig');void b.offsetWidth;b.classList.add('wig')}
+function msTap(b){const m=ms;if(!m)return;const a=b.dataset.ms,c=SHOP.find(x=>x.id===b.dataset.id);
+  if(a==='tab'){softPop();m.tab=b.dataset.k;$('gArea').querySelectorAll('.mstab').forEach(t=>t.classList.toggle('on',t===b));msGrid();const t=MS_TABS.find(x=>x[0]===m.tab);sayKid(t[1].replace(/^\S+\s/,''));return}
+  if(a==='help'){softPop();talk([{t:'Pick a game. Tap Download and wait for the bar. Then tap Play!',lang:'en-US'}]);return}
+  if(a==='art'||a==='soon'){softPop();msWig(b);talk([{t:c.say,lang:'en-US'}]);return}
+  if(a==='dl'&&!b.classList.contains('load')){softPop();b.classList.add('load');b.querySelector('span').textContent='Downloading…';sayKid('Downloading '+c.name+'!');
+    gTimers.push(setTimeout(()=>{if(!msLive(m))return;msDl[c.id]=1;try{localStorage.setItem('ai-shop-dl',JSON.stringify(msDl))}catch(e){}chime();addStar();
+      b.outerHTML=msBtn(c);talk([{t:c.name+' is ready! Tap Play.',lang:'en-US'}])},1700));return}
+  if(a==='play'){softPop();if(c.open){$('gBack').click();const go=(n=0)=>{if(busy&&n<40){setTimeout(()=>go(n+1),100);return}c.open()};setTimeout(go,80);return}m.view='play';m.game=c.id;
+    $('gArea').innerHTML=`<div class="lb" id="msPlay"></div>`;c.play($('msPlay'));return}
+  if(a==='back'){softPop();speechTok++;msShop();return}
+  if(a&&a.startsWith('lb'))lbTap(b,a)}
+/* Lucky Blocks: the first small game in the shop */
+function startLucky(el){ms.lb={found:0,n:0};el.innerHTML=`<div class="lbbar"><button class="lbback" data-ms="back">◀ Shop</button><div class="lbcount" id="lbCnt"></div><button class="lbmore" data-ms="lbmore">🎁 More blocks</button></div><div class="lbsay" id="lbSay"></div><div class="lbfield" id="lbField"></div>`;
+  lbFill();lbSay('Tap a lucky block. What will pop out?')}
+function lbSay(t){const s=$('lbSay');if(s){s.textContent=t;s.classList.remove('pop');void s.offsetWidth;s.classList.add('pop')}talk([{t,lang:'en-US'}])}
+function lbFill(){const L=ms.lb,portrait=matchMedia('(orientation:portrait)').matches;L.n=portrait?6:5;L.left=L.n;
+  $('lbField').innerHTML=[...Array(L.n).keys()].map(i=>`<button class="lbslot block" data-ms="lbblock" aria-label="Lucky block"><svg viewBox="0 0 120 120">${lbCube()}</svg></button>`).join('');
+  $('lbCnt').textContent=`🎁 Friends found: ${L.found}`;$('gArea').querySelector('.lbmore').classList.remove('glow')}
+function lbTap(b,a){const L=ms.lb,m=ms;if(!L)return;
+  if(a==='lbmore'){softPop();lbFill();lbSay('New lucky blocks! Tap one!');return}
+  if(a==='lbblock'&&!b.dataset.busy){b.dataset.busy=1;b.classList.add('shake');if(audio()){ac.resume();for(let i=0;i<4;i++)one({w:'square',f:[300+i*80]},ac.currentTime+.02+i*.12,.06,.12,1)}
+    gTimers.push(setTimeout(()=>{if(!msLive(m)||ms.lb!==L)return;const k=pick(FRIENDLY),x=byKey(k);L.found++;L.left--;b.className='lbslot friend';b.dataset.ms='lbfriend';b.dataset.key=k;b.setAttribute('aria-label',x.a.n);
+      b.innerHTML=spr(k)+`<b>${x.a.n}</b>`;const r=b.getBoundingClientRect();for(let i=0;i<4;i++)sparkle(r.left-$('gArea').getBoundingClientRect().left+r.width*Math.random(),r.top-$('gArea').getBoundingClientRect().top+r.height*.3*Math.random());
+      kidCall(x.a,.5);$('lbCnt').textContent=`🎁 Friends found: ${L.found}`;
+      if(L.left>0)lbSay(`Pop! It's ${/^[aeiou]/i.test(x.a.n)?'an':'a'} ${x.a.n}!`);else{addStar();celebrate();$('gArea').querySelector('.lbmore').classList.add('glow');lbSay(`${/^[aeiou]/i.test(x.a.n)?'An':'A'} ${x.a.n}! You opened every lucky block! Tap More blocks to play again.`)}},650));return}
+  if(a==='lbfriend'){const x=byKey(b.dataset.key);b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop');kidCall(x.a,.5);sayKid(x.a.n+'!')}}
+MINI.dShop=`<g stroke="${O}" stroke-width="5" stroke-linejoin="round"><rect x="-150" y="-168" width="300" height="34" rx="17" fill="#fff"/><text x="-128" y="-142" font-size="22" stroke="none">🔍</text><rect x="-150" y="-122" width="142" height="110" rx="14" fill="#fff"/><rect x="8" y="-122" width="142" height="110" rx="14" fill="#fff"/><rect x="-142" y="-114" width="126" height="64" rx="8" fill="#6cc7ff"/><rect x="16" y="-114" width="126" height="64" rx="8" fill="#e9eef5" stroke-dasharray="8 6"/><rect x="-80" y="-42" width="62" height="22" rx="11" fill="#2f6fd6"/><rect x="78" y="-42" width="62" height="22" rx="11" fill="#d5dbe3"/></g>${lbCube(.5,-109,-110)}`;
 /* Block World: a toddler mini block-building world with walking animals.
    Each island has its own blocks, ground, sky and animals; the Daily Fun tile uses the 'daily' theme. */
 const BWB={grass:'Grass',dirt:'Dirt',stone:'Stone',planks:'Planks',log:'Wood',leaves:'Leaves',sand:'Sand',water:'Water',glass:'Glass',brick:'Brick',gold:'Gold',diamond:'Diamond',pumpkin:'Pumpkin',tnt:'TNT',
