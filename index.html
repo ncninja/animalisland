@@ -1021,6 +1021,23 @@ h1{font:700 clamp(34px,5.4vw,54px)/1.05 Fredoka,system-ui,sans-serif;letter-spac
 .lbslot.shake svg{animation:wig .15s ease-in-out 4}
 .lbslot.friend svg{animation:zpop .5s ease-out}
 .lbslot.hop svg{animation:hop .5s ease-out}
+.lb.swbox{background:linear-gradient(#2a1d5a,#14102a)}
+.swthumbs{flex:1;min-width:0;display:flex;gap:8px;overflow-x:auto;touch-action:pan-x;scrollbar-width:none;padding:4px}
+.swth{flex:none;width:96px;height:64px;padding:0;border:4px solid var(--o);border-radius:14px;overflow:hidden;cursor:pointer;background:#000;box-shadow:0 3px 0 var(--o)}
+.swth svg{width:100%;height:100%;display:block}.swth.on{outline:5px solid #ffd23f;outline-offset:1px}
+.swstage{position:relative;flex:1;min-height:0;border:5px solid var(--o);border-radius:22px;overflow:hidden;cursor:pointer;touch-action:none;box-shadow:0 5px 0 var(--o)}
+.swbg{position:absolute;inset:0;width:100%;height:100%;shape-rendering:crispEdges}
+.swlayer{position:absolute;inset:0;pointer-events:none}
+.swani{pointer-events:auto;position:absolute;width:calc(clamp(70px,13vh,130px)*var(--z));aspect-ratio:1;transform:translate(-50%,-85%);border:0;background:none;padding:0;cursor:pointer}
+.swani svg{width:100%;height:100%;overflow:visible;animation:breathe 2.6s ease-in-out infinite}
+.swani.new svg{animation:zpop .45s ease-out}.swani.hop svg{animation:hop .5s ease-out}
+.swani::after{content:'';position:absolute;left:20%;right:20%;bottom:4%;height:10%;border-radius:50%;background:rgba(0,0,0,.25);z-index:-1}
+.swrain{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(100deg,transparent 0 22px,rgba(255,255,255,.55) 22px 24px,transparent 24px 60px);background-size:120px 120px;animation:swrain .5s linear infinite;opacity:.6}
+@keyframes swrain{to{background-position:-20px 120px}}
+.swsay{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:200;pointer-events:none}
+.swtray{flex:none;display:flex;gap:8px;overflow-x:auto;touch-action:pan-x;scrollbar-width:none;padding:4px 2px 6px}
+.swpick{flex:none;width:72px;height:72px;border:4px solid var(--o);border-radius:16px;background:#fff;padding:4px;cursor:pointer;box-shadow:0 3px 0 var(--o)}
+.swpick svg{width:100%;height:100%}.swpick.on{background:#ffd23f;transform:translateY(-3px)}
 .lbslot b{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);white-space:nowrap;background:#fff;border:3px solid var(--o);border-radius:12px;padding:0 8px;font:700 15px Fredoka,sans-serif;color:var(--o)}
 @keyframes lbbob{50%{transform:translateY(-6%)}}
 .slegg{width:54px;height:54px;margin:-27px 0 0 -27px;background:radial-gradient(circle at 35% 30%,#fff3d6,#ffa94d 45%,#f76707)}
@@ -4076,7 +4093,10 @@ const SHOP=[
  {id:'spawn',name:'Spawn Eggs',tabs:['trend','animals','blocks'],stars:'5.0',dl:'20k',say:'Spawn Eggs! Tap an egg and a blocky friend pops out.',art:()=>msArt(['#9be15d','#3f7a2a'],'🥚','SPAWN EGGS'),open:()=>openSpawn()},
  {id:'boat',name:'Zoo Boat',tabs:['worlds','animals'],stars:'4.7',dl:'6k',say:'Zoo Boat! Bring the animals onto the big boat and sail.',art:()=>msArt(['#4cc9f0','#1d5e99'],'🚢','ZOO BOAT'),open:()=>openBoat()},
  {id:'abc',name:'ABC Blocks',tabs:['blocks','builds','new'],stars:'4.6',dl:'5k',say:'ABC Blocks! Bouncing letter blocks from A to Z.',art:()=>msArt(['#ffb35c','#e85d4a'],'🔤','ABC BLOCKS'),open:()=>openAbc()},
- /* The blank square: Jason's next game goes here. Give it art and play(el) (or open) and remove blank:true. */
+ {id:'shader',name:'Shader Worlds',tabs:['trend','animals','worlds','new'],stars:'5.0',dl:'31k',say:'Shader Worlds! Glowing blocky worlds. Pick an animal and tap to put it there.',
+  art:()=>`<svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SWS[0].svg().replace(/id="sw(\w)"/g,'id="c$1"').replace(/url\(#sw(\w)\)/g,'url(#c$1)')}<text x="500" y="560" font-size="92" font-weight="800" text-anchor="middle" fill="#b6f25a" stroke="${O}" stroke-width="16" paint-order="stroke" font-family="Fredoka,sans-serif">SHADER WORLDS</text></svg>`,
+  play:el=>startShader(el)},
+ /* The blank square: the next game goes here. Give it art and play(el) (or open) and remove blank:true. */
  {id:'mine',name:'Coming soon',tabs:MS_TABS.map(t=>t[0]),blank:true,say:'This one is coming soon!'}];
 let ms=null,msDl={};try{msDl=JSON.parse(localStorage.getItem('ai-shop-dl')||'{}')||{}}catch(e){}
 const msLive=m=>ms===m&&state.gId==='dShop'&&state.view==='g';
@@ -4105,11 +4125,80 @@ function msTap(b){const m=ms;if(!m)return;const a=b.dataset.ms,c=SHOP.find(x=>x.
   if(a==='play'){softPop();if(c.open){$('gBack').click();const go=(n=0)=>{if(busy&&n<40){setTimeout(()=>go(n+1),100);return}c.open()};setTimeout(go,80);return}m.view='play';m.game=c.id;
     $('gArea').innerHTML=`<div class="lb" id="msPlay"></div>`;c.play($('msPlay'));return}
   if(a==='back'){softPop();speechTok++;msShop();return}
+  if(a&&a.startsWith('sw')){swTap(b,a);return}
   if(a&&a.startsWith('lb'))lbTap(b,a)}
+/* Shader Worlds (Mod Shop game): glowing blocky scenes like Minecraft shader packs; pick an animal and tap the world to place it (saved per world) */
+const SWR=(x,y,w,h,c,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"${o?` opacity="${o}"`:''}/>`;
+function swPine(x,base,h,c){let s='';const n=Math.round(h/14);s+=SWR(x-4,base-h,8,h,c);for(let i=0;i<n;i++){const y=base-h+i*14,w=6+Math.round((i/n)*h*.28)+((i*7)%3)*6;if(i%2===0)s+=SWR(x-w,y,w*2,8,c);else s+=SWR(x-w*.6,y+4,w*1.2,6,c)}return s}
+function swLeaves(x,y,w,h,c1,c2){let s=SWR(x,y,w,h,c1);for(let i=0;i<Math.round(w*h/260);i++){const a=(i*73)%w,b=(i*41)%h;s+=SWR(x+a-(a%10),y+b-(b%10),10,10,i%3?c2:'#f2f26b','.55')}return s}
+const SWS=[
+ {id:'night',name:'Moon Night',zh:'月亮夜',ground:.62,tint:'brightness(.78) saturate(1.1) hue-rotate(-12deg)',
+  svg:()=>`<defs><linearGradient id="swa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b1f9e"/><stop offset=".6" stop-color="#5b3fd6"/><stop offset="1" stop-color="#7b5cf0"/></linearGradient><radialGradient id="swb"><stop offset="0" stop-color="#ffd6ff"/><stop offset=".35" stop-color="#c77dff" stop-opacity=".7"/><stop offset="1" stop-color="#7b5cf0" stop-opacity="0"/></radialGradient></defs>
+   <rect width="1000" height="600" fill="url(#swa)"/><circle cx="560" cy="110" r="190" fill="url(#swb)"/>${SWR(520,60,80,96,'#fff6ff')}${SWR(530,70,60,76,'#f3dcff')}
+   ${[[90,80],[180,200],[300,120],[760,90],[860,190],[940,60],[420,240],[680,260],[240,300],[820,330],[120,360],[660,380]].map(([x,y],i)=>SWR(x,y,i%3?5:8,i%3?5:8,'#fff')).join('')}
+   <path d="M0 360h120v-20h160v30h140v-24h120v-30h90v40h120v-16h250V600H0z" fill="#2a1d8a"/>
+   ${SWR(0,420,1000,180,'#3a2aa8')}${[...Array(40).keys()].map(i=>SWR((i*97)%1000,440+(i*53)%150,30,8,'#c7a8ff','.5')).join('')}
+   ${[...Array(18).keys()].map(i=>{const x=i*58-10,h=40+(i*37)%70;return SWR(x,600-h-60,24,h,i%2?'#2f8f3a':'#4fbf4a')+SWR(x+8,600-h-80,12,24,'#6fe06a')}).join('')}${SWR(0,540,1000,60,'#1b3a1e')}`},
+ {id:'sunset',name:'Sunset Sea',zh:'日落大海',ground:.6,tint:'sepia(.25) saturate(1.3) brightness(.95)',
+  svg:()=>`<defs><radialGradient id="swc" cx=".55" cy=".35" r=".8"><stop offset="0" stop-color="#ffd27a"/><stop offset=".3" stop-color="#ff7a2f"/><stop offset=".7" stop-color="#d9362b"/><stop offset="1" stop-color="#6b2a7a"/></radialGradient><radialGradient id="swd"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#ffe08a" stop-opacity=".8"/><stop offset="1" stop-color="#ff7a2f" stop-opacity="0"/></radialGradient></defs>
+   <rect width="1000" height="600" fill="url(#swc)"/><circle cx="560" cy="200" r="170" fill="url(#swd)"/>${SWR(515,150,90,90,'#fffbe8')}
+   ${SWR(0,330,1000,270,'#e8642a')}${[...Array(60).keys()].map(i=>SWR((i*89)%1000,340+(i*37)%250,26+(i%3)*10,7,i%2?'#ffb35c':'#ffd27a','.7')).join('')}
+   ${SWR(40,250,150,26,'#4a1e14')}${SWR(340,380,150,22,'#5a2416')}${SWR(320,400,60,12,'#5a2416')}
+   ${SWR(760,240,200,24,'#3a1810')}${SWR(820,264,24,60,'#3a1810')}${SWR(700,320,300,280,'#3a1a12')}${SWR(740,360,90,90,'#5a2a1a')}${SWR(860,440,140,160,'#6b6b78')}${[...Array(6).keys()].map(i=>SWR(870+(i%3)*44,450+Math.floor(i/3)*40,38,30,'#8a8a96')).join('')}${SWR(0,520,240,80,'#2a120c')}`},
+ {id:'forest',name:'Foggy Forest',zh:'雾森林',ground:.55,tint:'sepia(.2) hue-rotate(40deg) saturate(1.2)',
+  svg:()=>`<defs><linearGradient id="swe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b6f25a"/><stop offset=".5" stop-color="#6cd23a"/><stop offset="1" stop-color="#3f9a2a"/></linearGradient></defs><rect width="1000" height="600" fill="url(#swe)"/>
+   <path d="M0 260h200v-10h120v20h80v-30h40v30h100v-20h40v30h420V600H0z" fill="#58b832" opacity=".8"/>
+   ${[[60,300,180],[300,280,150],[560,300,120],[760,290,170],[940,300,140]].map(([x,b,h])=>swPine(x,b,h,'#3f8f2a')).join('')}
+   ${[[200,560,380],[700,560,330],[860,600,460],[460,600,300]].map(([x,b,h])=>swPine(x,b,h,'#2a6a1f')).join('')}
+   <rect width="1000" height="600" fill="#c9ff7a" opacity=".15"/>`},
+ {id:'room',name:'Cozy Room',zh:'温暖的房间',ground:.6,tint:'sepia(.35) saturate(1.2) brightness(.92)',
+  svg:()=>`<defs><linearGradient id="swf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d98aff"/><stop offset=".6" stop-color="#ff9ad0"/><stop offset="1" stop-color="#ffa64d"/></linearGradient><linearGradient id="swg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a3d"/><stop offset="1" stop-color="#9a2a1e"/></linearGradient></defs>
+   <rect width="1000" height="600" fill="#2a1c14"/>${SWR(150,40,360,320,'url(#swf)')}${SWR(150,40,12,320,'#ff8a3d')}
+   <g fill="#7fb6c9">${[0,1,2,3].map(i=>SWR(150,40+i*80,360,6,'#7fb6c9')).join('')}${[0,1,2,3].map(i=>SWR(150+i*118,40,8,320,'#7fb6c9')).join('')}</g>${SWR(150,300,360,40,'#5a8a3a','.8')}
+   ${SWR(700,100,110,180,'url(#swf)')}${[0,1,2].map(i=>SWR(700+i*55,100,5,180,'#7fb6c9')).join('')}${[0,1,2,3].map(i=>SWR(700,100+i*60,110,5,'#7fb6c9')).join('')}
+   <path d="M0 360h1000V600H0z" fill="url(#swg)"/><path d="M160 360L60 600h260L470 360z" fill="#ffc27a" opacity=".35"/><path d="M700 280l-60 320h120l60-320z" fill="#ffc27a" opacity=".25"/>
+   ${[...Array(5).keys()].map(i=>SWR(640+i*70,330,22,120,'#8a6a4a')).join('')}${SWR(630,350,360,14,'#a07a52')}${SWR(630,400,360,14,'#a07a52')}`},
+ {id:'rain',name:'Rainy Village',zh:'下雨的村庄',ground:.62,rain:true,tint:'brightness(.92) saturate(1.1)',
+  svg:()=>`<defs><linearGradient id="swh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a9ae8"/><stop offset="1" stop-color="#cfe6ff"/></linearGradient></defs><rect width="1000" height="600" fill="url(#swh)"/>
+   ${swLeaves(0,0,300,330,'#2a3a1e','#4a6a2a')}${SWR(130,300,60,300,'#3a2a1a')}${swLeaves(300,200,320,150,'#3a5a2a','#6a8a3a')}${SWR(560,330,300,50,'#3a8ad8')}
+   ${SWR(0,360,1000,240,'#5aa83a')}${[...Array(30).keys()].map(i=>SWR((i*67)%1000,380+(i*29)%200,16,16,i%2?'#7cc85a':'#4a9a2a')).join('')}
+   ${SWR(640,140,340,40,'#d98a2a')}${SWR(660,180,300,26,'#b86a1a')}${SWR(680,206,260,250,'#e09a3a')}${[...Array(10).keys()].map(i=>SWR(680,214+i*24,260,4,'#b86a1a')).join('')}${SWR(720,280,50,110,'#3a1e0a')}${SWR(830,270,70,60,'#3a1e0a')}${SWR(660,450,300,30,'#c8802a')}`},
+ {id:'pond',name:'Lily Pond',zh:'荷花池',ground:.6,tint:'saturate(1.15) brightness(1.02)',
+  svg:()=>`<defs><linearGradient id="swi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc4f0"/><stop offset="1" stop-color="#e6f3ff"/></linearGradient></defs><rect width="1000" height="600" fill="url(#swi)"/>
+   ${swLeaves(0,90,420,170,'#6a9a2a','#a8c84a')}${swLeaves(380,40,360,200,'#7aa830','#b8d85a')}${swLeaves(700,120,300,140,'#5a8a2a','#98b84a')}
+   ${[[90,'#e8e8e0'],[260,'#e8e8e0'],[520,'#5a3a1e'],[820,'#5a3a1e']].map(([x,c])=>SWR(x,250,50,130,c)+SWR(x+10,280,14,10,'#3a3a3a')).join('')}
+   ${SWR(0,340,1000,260,'#5abf3a')}${SWR(0,330,1000,20,'#8a5a2a')}<path d="M380 430h620V600H300z" fill="#3a8ad8"/>${[...Array(30).keys()].map(i=>SWR(400+(i*71)%600,440+(i*37)%150,20,6,'#bfe6ff','.6')).join('')}
+   ${[[480,470],[640,520],[820,470],[560,560]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="34" ry="12" fill="#4aa83a"/>`).join('')}${[0,1,2].map(i=>SWR(250+i*26,280-i*30,16,200+i*30,'#8ae04a')+SWR(250+i*26,330-i*20,16,6,'#5aa83a')).join('')}`},
+ {id:'jungle',name:'Sunny Jungle',zh:'阳光丛林',ground:.6,tint:'sepia(.15) saturate(1.3) brightness(1.05)',
+  svg:()=>`<defs><radialGradient id="swj" cx=".4" cy=".1" r=".9"><stop offset="0" stop-color="#fffbd0"/><stop offset=".3" stop-color="#d8f060"/><stop offset="1" stop-color="#3a8a2a"/></radialGradient></defs><rect width="1000" height="600" fill="url(#swj)"/>
+   ${swLeaves(0,0,1000,160,'#4a9a2a','#8ad040')}${[...Array(16).keys()].map(i=>SWR(40+i*62,140,10,80+(i*53)%200,'#6ac030')).join('')}
+   ${SWR(0,0,170,600,'#6a4a2a')}${[...Array(12).keys()].map(i=>SWR((i*37)%150,(i*53)%600,30,30,'#8a6a3a','.7')).join('')}
+   ${SWR(0,380,1000,220,'#7ac83a')}${SWR(420,420,240,120,'#3a6ab8')}${SWR(440,430,200,90,'#5a8ad8')}${SWR(600,440,200,160,'#8a8a9a')}${SWR(620,450,160,60,'#a8a8b8')}${SWR(260,460,180,140,'#6a4a2a')}${SWR(260,450,180,20,'#5aa83a')}
+   <path d="M380 0l-120 600h80L460 0z" fill="#fffbd0" opacity=".25"/><path d="M560 0l-60 600h60l60-600z" fill="#fffbd0" opacity=".2"/>`}];
+let swSave={};try{swSave=JSON.parse(localStorage.getItem('ai-shader')||'{}')||{}}catch(e){}
+function swStore(){try{localStorage.setItem('ai-shader',JSON.stringify(swSave))}catch(e){}}
+function swTray(){const blocky=ALL.filter(x=>x.isl.id==='spawn').map(x=>x.key);return [...new Set([...FRIENDLY,...blocky])]}
+function startShader(el){const S=ms.sw={scene:ms.sw?ms.sw.scene:'night',sel:null};const tray=swTray();S.sel=S.sel||tray[0];el.classList.add('swbox');
+  el.innerHTML=`<div class="lbbar"><button class="lbback" data-ms="back">◀ Shop</button><div class="swthumbs">${SWS.map(w=>`<button class="swth" data-ms="swscene" data-k="${w.id}" aria-label="${w.name}"><svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice">${w.svg().replace(/id="sw(\w)"/g,'id="t$1'+w.id+'"').replace(/url\(#sw(\w)\)/g,'url(#t$1'+w.id+')')}</svg></button>`).join('')}</div><button class="lbmore" data-ms="swclear">🧹 Clear</button></div>
+   <div class="swstage" id="swStage"><svg class="swbg" id="swBg" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"></svg><div class="swrain" id="swRain"></div><div class="swlayer" id="swLayer"></div><div class="lbsay swsay" id="lbSay"></div></div>
+   <div class="swtray" id="swTray">${tray.map(k=>`<button class="swpick${k===S.sel?' on':''}" data-ms="swpick" data-key="${k}" aria-label="${byKey(k).a.n}">${spr(k)}</button>`).join('')}</div>`;
+  $('swStage').addEventListener('pointerdown',e=>{if(ms.sw!==S||e.target.closest('button'))return;const r=$('swStage').getBoundingClientRect(),w=SWS.find(x=>x.id===S.scene);
+    let x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;y=Math.max(w.ground-.04,Math.min(.97,y));x=Math.max(.03,Math.min(.97,x));
+    const L=swSave[S.scene]=swSave[S.scene]||[];if(L.length>=30)L.shift();L.push([S.sel,+x.toFixed(3),+y.toFixed(3)]);swStore();swDraw(true);const a=byKey(S.sel).a;kidCall(a,.5);sayKid(a.n+'!')});
+  swScene(S.scene,false);lbSay('Shader Worlds! Pick a world and an animal, then tap the world to put it there.')}
+function swScene(id,say=true){const S=ms.sw,w=SWS.find(x=>x.id===id);S.scene=id;$('swBg').innerHTML=w.svg();$('swRain').hidden=!w.rain;
+  $('gArea').querySelectorAll('.swth').forEach(b=>b.classList.toggle('on',b.dataset.k===id));swDraw();if(say)talk([{t:w.name+'!',lang:'en-US'},{t:w.zh,lang:'zh-CN'}])}
+function swDraw(pop){const S=ms.sw,w=SWS.find(x=>x.id===S.scene),L=swSave[S.scene]||[];
+  $('swLayer').innerHTML=L.map(([k,x,y],i)=>{const sz=(.55+(y-w.ground)/(1-w.ground)*.6).toFixed(2);return `<button class="swani${pop&&i===L.length-1?' new':''}" data-ms="swani" data-key="${k}" style="left:${x*100}%;top:${y*100}%;--z:${sz};z-index:${Math.round(y*100)};filter:${w.tint}" aria-label="${byKey(k).a.n}">${spr(k)}</button>`}).join('')}
+function swTap(b,a){const S=ms.sw;if(!S)return;
+  if(a==='swscene'){softPop();swScene(b.dataset.k);return}
+  if(a==='swpick'){softPop();S.sel=b.dataset.key;$('gArea').querySelectorAll('.swpick').forEach(x=>x.classList.toggle('on',x===b));const n=byKey(S.sel).a;kidCall(n,.4);sayKid(n.n+'! Tap the world to put it there.');return}
+  if(a==='swani'){const n=byKey(b.dataset.key).a;b.classList.remove('hop','new');void b.offsetWidth;b.classList.add('hop');kidCall(n,.5);sayKid(n.n+'!');return}
+  if(a==='swclear'){softPop();swSave[S.scene]=[];swStore();swDraw();sayKid('All clear!')}}
 /* Lucky Blocks: the first small game in the shop */
 function startLucky(el){ms.lb={found:0,n:0};el.innerHTML=`<div class="lbbar"><button class="lbback" data-ms="back">◀ Shop</button><div class="lbcount" id="lbCnt"></div><button class="lbmore" data-ms="lbmore">🎁 More blocks</button></div><div class="lbsay" id="lbSay"></div><div class="lbfield" id="lbField"></div>`;
   lbFill();lbSay('Tap a lucky block. What will pop out?')}
-function lbSay(t){const s=$('lbSay');if(s){s.textContent=t;s.classList.remove('pop');void s.offsetWidth;s.classList.add('pop')}talk([{t,lang:'en-US'}])}
+function lbSay(t){const s=$('lbSay');if(s){s.textContent=t;s.classList.remove('pop');void s.offsetWidth;s.classList.add('pop');if(s.classList.contains('swsay')){clearTimeout(lbSay.t);lbSay.t=setTimeout(()=>{if(s.isConnected)s.textContent=''},5000)}}talk([{t,lang:'en-US'}])}
 function lbFill(){const L=ms.lb,portrait=matchMedia('(orientation:portrait)').matches;L.n=portrait?6:5;L.left=L.n;
   $('lbField').innerHTML=[...Array(L.n).keys()].map(i=>`<button class="lbslot block" data-ms="lbblock" aria-label="Lucky block"><svg viewBox="0 0 120 120">${lbCube()}</svg></button>`).join('');
   $('lbCnt').textContent=`🎁 Friends found: ${L.found}`;$('gArea').querySelector('.lbmore').classList.remove('glow')}
