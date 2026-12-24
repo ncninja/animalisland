@@ -92,3 +92,5 @@ Credit: NOAA/NOS/NMS/CINMS; National Marine Sanctu, Public domain
 - gazelle: [Gacela de Thomson (Eudorcas thomsonii), parque nacional de Amboseli, Kenia, 2024-05-23, DD 09.jpg](https://commons.wikimedia.org/wiki/File:Gacela_de_Thomson_(Eudorcas_thomsonii),_parque_nacional_de_Amboseli,_Kenia,_2024-05-23,_DD_09.jpg) by Diego Delso, CC BY-SA 4.0
 - lion: [002 The lion king Snyggve in the Serengeti National Park Photo by Giles Laurent.jpg](https://commons.wikimedia.org/wiki/File:002_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg) by Giles Laurent, CC BY-SA 4.0
 - croc: [Kenyan crocodile (Crocodylus niloticus pauciscutatus).jpg](https://commons.wikimedia.org/wiki/File:Kenyan_crocodile_(Crocodylus_niloticus_pauciscutatus).jpg) by Charles J. Sharp, CC BY-SA 4.0
+
+- Shader Worlds real animals: cut-outs (background removed) made from the same Wikimedia Commons photos already credited above for My Farm, Aquarium and Great Migration; same licences apply.
