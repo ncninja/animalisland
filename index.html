@@ -1092,6 +1092,46 @@ h1{font:700 clamp(34px,5.4vw,54px)/1.05 Fredoka,system-ui,sans-serif;letter-spac
 .gmview.paused .gmr *{animation-play-state:paused!important}
 @keyframes gmkick{from{transform:scale(.4);opacity:.9}to{transform:translate(-80px,-30px) scale(1.6);opacity:0}}
 .gmnarrow .gmcap{bottom:auto;top:74px;width:calc(100% - 24px)}
+/* Zoo Boat Island */
+#bbView{position:fixed;inset:0;z-index:60;overflow:hidden;background:linear-gradient(#7fcfff,#d9f3ff 60%);font-family:Fredoka,sans-serif;overscroll-behavior:contain;--sea:60%;--tray:132px}
+.bbsky{position:absolute;left:0;right:0;top:0;height:var(--sea);pointer-events:none;overflow:hidden}
+.bbsun{position:absolute;right:6%;top:9%;font-size:90px;animation:bbsun 6s ease-in-out infinite}@keyframes bbsun{50%{transform:scale(1.08) rotate(10deg)}}
+.bbcloud{position:absolute;opacity:.95;animation:bbcl 40s linear infinite}@keyframes bbcl{0%{translate:0}50%{translate:6vw}100%{translate:0}}
+.bbfar{position:absolute;bottom:-6px;font-size:84px;opacity:.85}
+.bbbird{position:absolute;left:-10%;font-size:40px;animation:bbbird 22s linear infinite}@keyframes bbbird{to{left:110%}}
+#bbView.sailing .bbfar{animation:bbfar 16s linear infinite}@keyframes bbfar{from{translate:30vw}to{translate:-110vw}}
+#bbView.sailing .bbcloud{animation:bbcl2 18s linear infinite}@keyframes bbcl2{from{translate:20vw}to{translate:-100vw}}
+.bbsea{position:absolute;left:0;right:0;top:var(--sea);bottom:var(--tray);background:linear-gradient(#3fb4ea,#1a7fc0);overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bbwv{position:absolute;left:-60px;right:-60px;height:26px;pointer-events:none;background:radial-gradient(circle at 20px 26px,transparent 15px,rgba(255,255,255,.75) 16px 19px,transparent 20px) 0 0/40px 26px repeat-x;animation:bbwv 4s linear infinite}
+.bbwv.a{top:-10px}.bbwv.b{top:40%;opacity:.5;animation-duration:6s;animation-direction:reverse}
+@keyframes bbwv{to{transform:translateX(40px)}}#bbView.sailing .bbwv{animation-duration:1.2s}
+.bbfront{position:absolute;left:0;right:0;bottom:var(--tray);height:calc((100vh - var(--tray) - var(--sea)) * .32);background:linear-gradient(rgba(63,180,234,.55),#1a7fc0);z-index:4;pointer-events:none}
+.bbwv.c{top:-12px}
+.bbboat{position:absolute;z-index:3;transform-origin:50% 100%;animation:bbrock 4s ease-in-out infinite;pointer-events:none}
+#bbView.sailing .bbboat{animation:bbrock 1.8s ease-in-out infinite}
+@keyframes bbrock{0%,100%{transform:rotate(-1.2deg) translateY(0)}50%{transform:rotate(1.2deg) translateY(6px)}}
+.bbdeck{position:absolute;inset:0}
+.bbhull{position:absolute;left:0;right:0;z-index:10;pointer-events:none}.bbhull svg{display:block;height:auto;filter:drop-shadow(0 6px 0 rgba(0,0,0,.18))}
+.bbflag{position:absolute;right:1%;bottom:-6px;z-index:11;font-size:52px;line-height:1;border:0;background:none;padding:0;width:70px;height:70px;cursor:pointer;pointer-events:auto;transform-origin:20% 100%;-webkit-tap-highlight-color:transparent}
+.bbflag.wave{animation:wig .6s ease-in-out 2}
+.bbani{position:absolute;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;transition:left .6s ease,top .6s ease,width .6s ease,height .6s ease;animation:zbob 1.6s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+.bbani svg{width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 4px 2px rgba(0,0,0,.25))}
+.bbani.new{animation:bbin .8s cubic-bezier(.3,1.3,.5,1),zbob 1.6s ease-in-out .8s infinite}
+@keyframes bbin{0%{translate:var(--fx,0) var(--fy,-200px);scale:.45}55%{translate:calc(var(--fx,0)*.35) -60%;scale:1}100%{translate:0 0}}
+.bbani.hop{animation:zhop .55s ease-out,zbob 1.6s ease-in-out .55s infinite}
+.bbani.wig{animation:wig .6s ease-in-out,zbob 1.6s ease-in-out .6s infinite}
+.bbani.out{animation:bbout .8s ease-in forwards}@keyframes bbout{40%{translate:0 -50%}100%{translate:0 140%;opacity:0;scale:.6}}
+.bbfish{position:absolute;bottom:0;font-size:46px;animation:bbfish 1.6s ease-out forwards;pointer-events:none}@keyframes bbfish{0%{translate:0 40px;rotate:-30deg}50%{translate:30px -70%;rotate:10deg}100%{translate:60px 60px;rotate:40deg}}
+.bbsplash{position:absolute;font-size:44px;transform:translate(-50%,-50%);animation:sfsp .9s ease-out forwards;pointer-events:none}
+.bbsay{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:62;max-width:min(560px,90vw);background:#fff;border:4px solid var(--o);border-radius:20px;padding:8px 16px;font-weight:700;font-size:22px;color:var(--o);box-shadow:0 4px 0 var(--o);text-align:center;pointer-events:none}
+.bbsay.pop{animation:fcpop .35s cubic-bezier(.3,1.6,.5,1)}
+.bbtools{position:fixed;right:12px;top:12px;z-index:62;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.bbtool{min-height:64px;padding:0 14px;border:4px solid var(--o);border-radius:18px;background:#fff;box-shadow:0 4px 0 var(--o);font:700 20px Fredoka,sans-serif;color:var(--o);cursor:pointer}
+.bbtool[data-b="sail"]{background:#9fe0ff}.bbtool[data-b="all"]{background:#ffd23f}
+.bbtool:active{transform:translateY(3px);box-shadow:0 1px 0 var(--o)}
+#bbView .zback{min-height:64px}
+@media (max-width:900px){.bbtitle{display:none}}
+@media (max-width:700px){#bbView{--tray:150px}.bbtools{top:12px}.bbtool{font-size:17px;padding:0 10px}.bbsay{top:160px}}
 #zooView{position:fixed;inset:0;z-index:60;background:#7cc14f;font-family:Fredoka,sans-serif;overscroll-behavior:contain}
 body.zooOpen{overflow:hidden}
 .zscroll{position:absolute;left:0;right:0;top:0;bottom:var(--zt,132px);overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
@@ -1717,7 +1757,7 @@ function renderMap(){
     ${n?`<g transform="translate(118 122)"><circle r="24" fill="#ffd23f" stroke="${O}" stroke-width="5"/><text y="9" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="24" fill="${O}">♪${n}</text></g>`:''}
    </g></g>`}).join('')}`;
 }
-function pageTiles(){return state.page===1?COUNTRIES.map(c=>({...c,label:`${c.flag} ${c.name}`})):state.page===2?EGGI.map(e=>({...e,sz:1.3})):state.page===3?GAMES.map(g=>({...g,sz:1})):state.page===4?[{...HWCAST,sz:1.6},{...HWSHIP,sz:1.6}]:state.page===5?[{...FARMTILE,sz:2}]:state.page===6?PUZZLES.map(z=>({...z,sz:1})):state.page===7?ZHL.map(z=>({...z,sz:1})):state.page===8?WHYC.map(z=>({...z,sz:1})):state.page===9?DAILY.map(z=>({...z,sz:1})):state.page===10?[{...MCTILE,sz:2}]:state.page===11?MIGJ.map(z=>({...z,sz:MIGJ.length>2?1.2:1.6})):[...ISLANDS,...Object.values(SPECIAL),ZOOT,SEGT,ABT]}
+function pageTiles(){return state.page===1?COUNTRIES.map(c=>({...c,label:`${c.flag} ${c.name}`})):state.page===2?EGGI.map(e=>({...e,sz:1.3})):state.page===3?GAMES.map(g=>({...g,sz:1})):state.page===4?[{...HWCAST,sz:1.6},{...HWSHIP,sz:1.6}]:state.page===5?[{...FARMTILE,sz:2}]:state.page===6?PUZZLES.map(z=>({...z,sz:1})):state.page===7?ZHL.map(z=>({...z,sz:1})):state.page===8?WHYC.map(z=>({...z,sz:1})):state.page===9?DAILY.map(z=>({...z,sz:1})):state.page===10?[{...MCTILE,sz:2}]:state.page===11?MIGJ.map(z=>({...z,sz:MIGJ.length>2?1.2:1.6})):[...ISLANDS,...Object.values(SPECIAL),ZOOT,SEGT,ABT,BOATT]}
 function renderMini(){
   $('miniSvg').innerHTML=`${[...ISLANDS,...Object.values(SPECIAL)].map(i=>{const [x,y]=WORLD.at[i.id];return `<ellipse cx="${x}" cy="${y+10}" rx="200" ry="95" fill="${i.ground}" stroke="${O}" stroke-width="22"/>`}).join('')}<rect id="miniCam" fill="none" stroke="#ffd23f" stroke-width="30" rx="40"/>`;
 }
@@ -2583,6 +2623,22 @@ SPR.xtra.push(`<path d="M34 80q-16 4-24 16 14 2 28-8zM34 62q-16-4-24-16 14-2 28 
  <ellipse cx="56" cy="70" rx="32" ry="23" fill="#5e7a4c"/><path d="M48 60l9-9h12l7 9-7 11H56z" fill="#7d9a62" stroke-width="3"/><path d="M48 60l-16-4M48 60l-6 16M56 71l-4 15M69 71l8 14M76 60l10 4M57 51l-4-14M69 51l6-13" fill="none" stroke-width="3"/>
  <circle cx="96" cy="62" r="17" fill="#6f8f55"/>${eye(90,57,6)}${eye(103,57,6)}<path d="M92 70q6 5 12 0" fill="none" stroke-width="3"/><circle cx="86" cy="67" r="3" fill="#ff8fab" stroke="none" opacity=".7"/><path d="M40 56q10-8 22-8" fill="none" stroke="#fff" stroke-width="4" opacity=".5"/>`);
 const BABYT='xtra:'+(EXTRA.animals.length-1);
+EXTRA.animals.push({n:'Chimpanzee',role:'call',s:{w:'square',f:[520,880],d:.12,r:4,g:.06,fl:['lowpass',1600,2]}});
+SPR.xtra.push(`<path d="M34 92q-18 6-20 22M86 92q18 6 20 22" fill="none" stroke="${O}" stroke-width="17" stroke-linecap="round"/><path d="M34 92q-18 6-20 22M86 92q18 6 20 22" fill="none" stroke="#4a3426" stroke-width="10" stroke-linecap="round"/><path d="M28 116q-4-34 32-38 36 4 32 38z" fill="#4a3426"/><ellipse cx="60" cy="104" rx="16" ry="12" fill="#c9a07a"/>
+ <circle cx="25" cy="52" r="12" fill="#e9c29a"/><circle cx="95" cy="52" r="12" fill="#e9c29a"/><circle cx="60" cy="50" r="32" fill="#4a3426"/><path d="M36 52q0-18 24-18t24 18q2 24-24 26-26-2-24-26z" fill="#e9c29a"/>
+ ${eye(50,48,5)}${eye(70,48,5)}<ellipse cx="60" cy="66" rx="15" ry="9" fill="#f3d4b0"/><circle cx="56" cy="62" r="1.8" fill="${O}" stroke="none"/><circle cx="64" cy="62" r="1.8" fill="${O}" stroke="none"/><path d="M52 68q8 6 16 0" fill="none" stroke-width="3"/>`);
+const CHIMP='xtra:'+(EXTRA.animals.length-1);
+EXTRA.animals.push({n:'Hedgehog',role:'call',s:{w:'sine',f:[1500,1250],d:.05,r:4,g:.05}});
+SPR.xtra.push(`<path d="M12 96L14 74 6 64 20 58 16 44 32 44 34 28 48 36 58 22 68 34 80 26 84 40 98 40 94 54 104 62 96 96z" fill="#8a6440"/><path d="M28 60l6-6M44 50l4-8M62 44l2-8M78 50l6-6M38 76l6-4M58 66l4-6M74 74l6-4" fill="none" stroke="#5c3f24" stroke-width="3"/>
+ <path d="M62 98q2-36 30-38 18 0 26 26-8 12-26 12z" fill="#f1dcb8"/><circle cx="116" cy="84" r="5" fill="${O}" stroke="none"/>${eye(92,74,4)}<circle cx="96" cy="86" r="4" fill="#ff8fab" stroke="none" opacity=".8"/><path d="M98 92q6 3 10-1" fill="none" stroke-width="3"/>
+ <ellipse cx="40" cy="100" rx="9" ry="6" fill="#f1dcb8"/><ellipse cx="74" cy="100" rx="9" ry="6" fill="#f1dcb8"/>`);
+const HEDGEHOG='xtra:'+(EXTRA.animals.length-1);
+EXTRA.animals.push({n:'Deer',role:'call',s:{w:'sine',f:[760,520],d:.22,r:1,g:.08,fl:['bandpass',900,2]}});
+SPR.xtra.push(`<path d="M36 88v22M48 90v20M72 90v20M84 88v22" stroke="${O}" stroke-width="11" stroke-linecap="round"/><path d="M36 88v22M48 90v20M72 90v20M84 88v22" stroke="#a86a34" stroke-width="5" stroke-linecap="round"/><path d="M30 70q-10-6-10 6l10 2z" fill="#fff"/><ellipse cx="58" cy="76" rx="30" ry="17" fill="#c98a4b"/>
+ ${[[44,70],[56,66],[68,72],[50,80],[62,80]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="#fff8e8" stroke="none"/>`).join('')}<path d="M74 72q-2-20 10-30l14 4q4 16-6 28z" fill="#c98a4b"/>
+ <g fill="none" stroke-linecap="round"><path d="M88 30q-6-12 0-22M87 20l-7-4M98 30q4-12 12-18M106 16l3-9" stroke="${O}" stroke-width="9"/><path d="M88 30q-6-12 0-22M87 20l-7-4M98 30q4-12 12-18M106 16l3-9" stroke="#e0c08a" stroke-width="4"/></g>
+ <path d="M84 36l-16-8 6 16zM104 34l14-6-6 14z" fill="#c98a4b"/><ellipse cx="94" cy="42" rx="15" ry="12" fill="#c98a4b"/><ellipse cx="107" cy="48" rx="8" ry="6" fill="#e9c194"/><circle cx="113" cy="47" r="3" fill="${O}" stroke="none"/>${eye(94,40,4)}`);
+const DEER='xtra:'+(EXTRA.animals.length-1);
 /* ---------- SPAWN EGG ISLAND characters: blocky friends built from little cubes ---------- */
 const VXK=.5;
 function vxSh(h,f){const n=parseInt(h.slice(1),16),t=f>1?255:0,a=f>1?f-1:1-f,m=v=>Math.round(v+(t-v)*a);return '#'+((1<<24)|(m(n>>16)<<16)|(m(n>>8&255)<<8)|m(n&255)).toString(16).slice(1)}
@@ -5220,6 +5276,98 @@ WORLD.at.zoo=WORLD.w<2000?[820,2410]:[1120,1900];
 WORLD.at.spawn=WORLD.w<2000?[1385,2410]:[1720,1900];
 {const _ul3=useLayout;useLayout=function(m){const r=_ul3.apply(this,arguments);WORLD.at.abcisle=m==='p'?[255,2410]:[520,1900];return r}}
 WORLD.at.abcisle=WORLD.w<2000?[255,2410]:[520,1900];
+
+/* ---------- ZOO BOAT ISLAND: a big wooden boat on the sea; tap animals to bring them aboard ---------- */
+const BOATT={id:'zooboat',name:'Zoo Boat Island',ground:'#8fd3ff',edge:'#f3e3a0',sz:1.1};
+const BBHULL=w=>`<svg viewBox="0 0 1000 250" preserveAspectRatio="none" width="${w}" aria-hidden="true"><g stroke="${O}" stroke-width="9" stroke-linejoin="round">
+ <path d="M6 22H994L900 240H100Z" fill="#b5793f"/><path d="M6 22H994l-12 30H18z" fill="#8b5a2b"/>
+ <g fill="none" stroke="#7a4a22" stroke-width="6"><path d="M30 96H970M50 150H948M74 200H924"/><path d="M260 56v40M560 96v54M760 56v40M380 150v50M680 150v50" stroke-width="5"/></g>
+ <path d="M60 56q420 22 880 0" fill="none" stroke="#d9a066" stroke-width="7" opacity=".7"/></g></svg>`;
+MINI.zooboat=`<use href="#sp-safari-5" x="-150" y="-168" width="110" height="110"/><use href="#sp-safari-1" x="-70" y="-120" width="90" height="90"/><use href="#sp-safari-2" x="10" y="-130" width="80" height="80"/><use href="#sp-jungle-2" x="80" y="-118" width="86" height="86"/>
+ <g stroke="${O}" stroke-width="6" stroke-linejoin="round"><path d="M-190 -46H190L150 40H-150Z" fill="#b5793f"/><path d="M-190 -46H190l-6 14h-178z" fill="#8b5a2b"/><path d="M-170 -6H170M-158 20H158" fill="none" stroke="#7a4a22" stroke-width="5"/></g>
+ <path d="M-210 44q30-14 60 0t60 0 60 0 60 0 60 0 60 0 60 0" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`;
+const BB_FRIENDS=['Giraffe','Elephant','Monkey','Chimpanzee','Bear','Tiger','Owl','Eagle','Turtle','Meerkat','Deer','Croc','Frog','Hedgehog','Lion','Zebra','Hippo','Panda','Parrot','Kangaroo','Rhino','Penguin','Koala','Flamingo','Sloth','Gorilla'];
+const BB_CATS=[['boat','⛵','Boat friends'],...CATS];
+const BB_MAX=30;
+let bb=null;
+const bbKeys=c=>c==='boat'?BB_FRIENDS.map(n=>ALL.find(x=>x.a.n===n)).filter(Boolean).map(x=>x.key):catKeys(c);
+function bbLoad(){try{const a=JSON.parse(localStorage.getItem('ai-boat-v1')||'null');if(Array.isArray(a))return a.filter(k=>ALL.some(x=>x.key===k)).slice(0,BB_MAX)}catch(e){}return ['safari:5','safari:1','safari:2'].filter(k=>ALL.some(x=>x.key===k))}
+function bbSave(){try{localStorage.setItem('ai-boat-v1',JSON.stringify(bb.have))}catch(e){}}
+function bbLater(f,t){const id=setTimeout(()=>{if(bb)f()},t);bb.timers.push(id);return id}
+function bbSay(t,speak=true){const b=$('bbSay');if(b){b.textContent=t;b.hidden=false;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');clearTimeout(bb.sayT);bb.sayT=setTimeout(()=>{if($('bbSay'))$('bbSay').hidden=true},4200)}if(speak)talk([{t,lang:'en-US'}])}
+function openBoat(){if(busy)return;stop();closeComp();speechTok++;
+ let V=$('bbView');if(!V){V=document.createElement('div');V.id='bbView';document.body.appendChild(V);V.addEventListener('pointerdown',bbDown);addEventListener('resize',()=>{if(bb&&!$('bbView').hidden)bbLayout(false)});addEventListener('keydown',e=>{if(e.key==='Escape'&&bb&&!$('bbView').hidden)bbClose()})}
+ bb={have:bbLoad(),cat:'boat',els:{},jit:{},timers:[],sail:false};V.hidden=false;document.body.classList.add('zooOpen');
+ V.innerHTML=`<div class="bbsky"><span class="bbsun">☀️</span>${[[8,10,1],[40,6,1.4],[72,14,.9]].map(([x,y,s],i)=>`<span class="bbcloud" style="left:${x}%;top:${y}%;font-size:${70*s}px;animation-delay:${-i*9}s">☁️</span>`).join('')}
+   <span class="bbfar" style="left:6%">🏝️</span><span class="bbfar" style="left:78%;animation-delay:-14s">⛰️</span><span class="bbbird" style="top:20%">🕊️</span></div>
+  <div class="bbsea" data-b="sea"><i class="bbwv a"></i><i class="bbwv b"></i></div>
+  <div class="bbboat" id="bbBoat"><div class="bbdeck" id="bbDeck"></div><div class="bbhull" id="bbHull"></div><button class="bbflag" data-b="horn" aria-label="Boat horn">🚩</button></div>
+  <div class="bbfront"><i class="bbwv c"></i></div>
+  <div class="bbsay" id="bbSay" hidden></div>
+  <button class="zback" data-b="back">◀ Map</button><div class="ztitle bbtitle">⛵ Zoo Boat Island <span id="bbCnt"></span></div>
+  <div class="bbtools"><button class="bbtool" data-b="sail">🌊 Sail!</button><button class="bbtool" data-b="all">🎉 All aboard</button><button class="bbtool" data-b="off">👋 Hop off</button></div>
+  <div class="ztray"><div class="zcats">${BB_CATS.map(c=>`<button class="zcat ${c[0]===bb.cat?'on':''}" data-b="cat" data-c="${c[0]}">${c[1]} ${c[2]}</button>`).join('')}</div><div class="zpick" id="bbPick"></div></div>`;
+ bb.have.forEach(k=>bbEl(k,false));bbLayout(true);bbPick();bbCount();
+ bb.timers.push(setInterval(()=>{if(!bb||!bb.have.length)return;const k=pick(bb.have),e=bb.els[k];if(e)bbHop(e,'wig')},3200));
+ bb.timers.push(setInterval(()=>{if(bb&&Math.random()<.6)bbFish()},5000));
+ bbLater(()=>{bbSay('Ahoy! Welcome to Zoo Boat Island!',false);talk([{t:'Ahoy! Welcome to Zoo Boat Island!',lang:'en-US'},{t:'Tap an animal at the bottom, and it will jump onto the big boat!',lang:'en-US'}])},400)}
+function bbClose(){if(!bb)return;bb.timers.forEach(t=>{clearTimeout(t);clearInterval(t)});speechTok++;try{speechSynthesis.cancel()}catch(e){}$('bbView').hidden=true;document.body.classList.remove('zooOpen');bb=null;try{$('map').focus({preventScroll:true})}catch(e){}}
+function bbGeom(){const W=innerWidth,H=innerHeight,tray=W<700?150:132,A=H-tray,seaTop=A*.6,bw=Math.min(W*.94,A*1.75,1500),hh=bw*.2,rim=seaTop+hh*.05;return {W,H,A,tray,seaTop,bw,hh,rim,bx:(W-bw)/2}}
+function bbLayout(first){const G=bbGeom();bb.G=G;const V=$('bbView');V.style.setProperty('--sea',G.seaTop+'px');V.style.setProperty('--tray',G.tray+'px');
+ const B=$('bbBoat');B.style.left=G.bx+'px';B.style.top=(G.rim-G.A)+'px';B.style.width=G.bw+'px';B.style.height=G.A+'px';
+ $('bbHull').style.top=(G.A)+'px';$('bbHull').innerHTML=BBHULL(G.bw);
+ const n=bb.have.length,deckW=G.bw*.86,room=G.rim-(G.W<700?130:84);
+ let s=Math.min(170,room*.62,G.bw*.2),rows=1,per=1;
+ for(;;){per=Math.max(1,Math.floor(deckW/(s*.62)));rows=Math.max(1,Math.ceil(n/per));if(rows<=3||s<58)break;s*=.92}
+ s=Math.max(54,s);const rowsArr=[];for(let r=0;r<rows;r++)rowsArr.push([]);
+ bb.have.forEach((k,i)=>rowsArr[rows-1-Math.floor(i/per)<0?0:rows-1-Math.floor(i/per)].push(k));
+ /* rows: index 0 = back (high up, small z); last = front */
+ rowsArr.forEach((ks,r)=>{const lift=(rows-1-r)*s*.3,cnt=ks.length,gap=Math.min(s*.92,deckW/Math.max(1,cnt));
+  ks.forEach((k,j)=>{const e=bb.els[k];if(!e)return;const j0=bb.jit[k]||0,x=G.bw/2+(j-(cnt-1)/2)*gap-s/2+j0*s*.08,y=G.A-s*.78-lift;
+   e.style.width=s+'px';e.style.height=s+'px';e.style.left=x+'px';e.style.top=y+'px';e.style.zIndex=2+r})});
+ if(first)V.querySelectorAll('.bbani').forEach(e=>e.classList.add('settle'))}
+function bbEl(k,isNew){const x=byKey(k),b=document.createElement('button');b.className='bbani'+(isNew?' new':'');b.dataset.b='pet';b.dataset.k=k;b.setAttribute('aria-label',x.a.n);
+ b.innerHTML=spr(k,'za');b.style.animationDelay=(-Math.random()*2).toFixed(2)+'s';if(Math.random()<.5)b.firstChild.style.transform='scaleX(-1)';bb.jit[k]=Math.random()-.5;$('bbDeck').appendChild(b);bb.els[k]=b;return b}
+function bbPick(){const P=$('bbPick');if(!P)return;P.innerHTML=bbKeys(bb.cat).map(k=>{const x=byKey(k);return `<button class="zthumb ${bb.have.includes(k)?'got':''}" data-b="add" data-k="${k}" aria-label="${x.a.n}">${spr(k,'zt')}<span>${x.a.n}</span></button>`}).join('');P.scrollLeft=0}
+function bbCount(){const c=$('bbCnt');if(c)c.textContent=`🐾 ${bb.have.length}`}
+function bbHop(e,c='hop'){e.classList.remove('hop','wig','new');void e.offsetWidth;e.classList.add(c)}
+function bbAdd(k,quiet){const x=byKey(k),n=x.a.n;
+ if(bb.have.includes(k)){const e=bb.els[k];if(e)bbHop(e);kidCall(x.a,.5);if(!quiet)bbSay(`The ${n} is already on the boat!`);return false}
+ if(bb.have.length>=BB_MAX){if(!quiet)bbSay('The boat is full! Tap Hop off to make room.');return false}
+ bb.have.push(k);bbSave();const e=bbEl(k,true);bbLayout(false);
+ const t=document.querySelector(`#bbPick .zthumb[data-k="${k}"]`);if(t){t.classList.add('got');const r=t.getBoundingClientRect(),q=e.getBoundingClientRect();e.style.setProperty('--fx',(r.left+r.width/2-q.left-q.width/2)+'px');e.style.setProperty('--fy',(r.top-q.top)+'px')}else{e.style.setProperty('--fx','0px');e.style.setProperty('--fy','-200px')}
+ bbCount();if(!quiet){kidCall(x.a,.55);softPop();const m=bb.have.length;
+  if(m%5===0)bbLater(()=>cheer(`${m} animals on the boat!`),700);else bbSay(pick([`Hop on, ${n}!`,`All aboard, ${n}!`,`The ${n} jumps on the boat!`,`Welcome aboard, ${n}!`]))}
+ return true}
+function bbFish(){const S=document.querySelector('#bbView .bbsea');if(!S)return;const f=document.createElement('span');f.className='bbfish';f.textContent=pick(['🐟','🐠','🐬','🐡']);f.style.left=(8+Math.random()*84)+'%';S.appendChild(f);setTimeout(()=>f.remove(),1700)}
+function bbSplash(e){const S=document.querySelector('#bbView .bbsea'),r=S.getBoundingClientRect(),s=document.createElement('span');s.className='bbsplash';s.textContent='💦';s.style.left=(e.clientX-r.left)+'px';s.style.top=(e.clientY-r.top)+'px';S.appendChild(s);setTimeout(()=>s.remove(),900);if(Math.random()<.5)bbFish()}
+function bbSail(){bb.sail=!bb.sail;const V=$('bbView');V.classList.toggle('sailing',bb.sail);document.querySelector('[data-b="sail"]').textContent=bb.sail?'⚓ Stop':'🌊 Sail!';toot();
+ if(bb.sail){const L=[{t:'Toot toot! Off we go!',lang:'en-US'},{t:'Row, row, row your boat, gently down the stream!',lang:'en-US',rate:.85}];if(bb.have.length)L.push({t:`${bb.have.length} animals are sailing on the sea. Splash!`,lang:'en-US'});bbSay('Toot toot! Off we go! 🌊',false);talk(L);
+  bb.have.slice(0,6).forEach((k,i)=>bbLater(()=>{const e=bb.els[k];if(e)bbHop(e)},400+i*220))}
+ else{bbSay('We stop here. Drop the anchor! ⚓',false);talk([{t:'We stop here. Drop the anchor!',lang:'en-US'}])}}
+function bbAll(){const ks=bbKeys('boat').filter(k=>!bb.have.includes(k)).slice(0,BB_MAX-bb.have.length);
+ if(!ks.length){bbSay(bb.have.length>=BB_MAX?'The boat is full! Tap Hop off to make room.':'All the boat friends are already on board!');return}
+ talk([{t:'All aboard! Everybody, hop on the boat!',lang:'en-US'}]);bbSay('All aboard! 🎉',false);
+ ks.forEach((k,i)=>bbLater(()=>{bbAdd(k,true);if(i%3===0)kidCall(byKey(k).a,.4);if(i===ks.length-1){chime();bbLater(()=>cheer(`${bb.have.length} animals on the boat!`),900)}},300+i*200))}
+function bbOff(){if(!bb.have.length){bbSay('The boat is empty. Tap an animal to bring it on board!');return}
+ const ks=[...bb.have];bb.have=[];bbSave();bbCount();talk([{t:'Bye bye! Everybody hops off for a swim. Splash!',lang:'en-US'}]);bbSay('Bye bye! Splash! 💦',false);
+ ks.forEach((k,i)=>{const e=bb.els[k];delete bb.els[k];if(!e)return;bbLater(()=>{e.classList.remove('hop','wig','new','settle');e.classList.add('out');bbLater(()=>e.remove(),800)},i*70)});
+ document.querySelectorAll('#bbPick .zthumb.got').forEach(t=>t.classList.remove('got'))}
+function bbDown(e){if(!bb)return;const b=e.target.closest('button,[data-b="sea"]');if(!b)return;const a=b.dataset.b;
+ if(a==='sea'){bbSplash(e);return}
+ softPop();
+ if(a==='back'){bbClose();return}
+ if(a==='cat'){bb.cat=b.dataset.c;document.querySelectorAll('#bbView .zcat').forEach(x=>x.classList.toggle('on',x===b));bbPick();return}
+ if(a==='add'){bbAdd(b.dataset.k);return}
+ if(a==='pet'){const x=byKey(b.dataset.k);bbHop(b);kidCall(x.a,.55);bbSay(`${x.a.n}!`,false);sayKid(x.a.n);return}
+ if(a==='horn'){b.classList.remove('wave');void b.offsetWidth;b.classList.add('wave');toot();bbSay('Toot toot! 🚢',false);return}
+ if(a==='sail'){bbSail();return}
+ if(a==='all'){bbAll();return}
+ if(a==='off'){bbOff();return}}
+{const _eb=enterIsle;enterIsle=function(id){if(id==='zooboat'){openBoat();return}return _eb.apply(this,arguments)}}
+{const d=Object.getOwnPropertyDescriptor(WORLD,'h');Object.defineProperty(WORLD,'h',{get(){let p0=false;try{p0=state&&state.page===0}catch(e){}return d.get.call(WORLD)+(p0?560:0)},set(v){d.set.call(WORLD,v)},configurable:true,enumerable:true})}
+{const _ul4=useLayout;useLayout=function(m){const r=_ul4.apply(this,arguments);WORLD.at.zooboat=m==='p'?[820,2970]:[1120,2460];return r}}
+WORLD.at.zooboat=WORLD.w<2000?[820,2970]:[1120,2460];
 
 /* ---------- TUNE WRITER (music staff) ---------- */
 let ed=null; // {k, n:[16 staff positions or null], m:'call'|'tone', col}
