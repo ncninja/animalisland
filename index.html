@@ -1022,6 +1022,16 @@ h1{font:700 clamp(34px,5.4vw,54px)/1.05 Fredoka,system-ui,sans-serif;letter-spac
 .lbslot.friend svg{animation:zpop .5s ease-out}
 .lbslot.hop svg{animation:hop .5s ease-out}
 .lb.swbox{background:linear-gradient(#2a1d5a,#14102a)}
+.swrun{position:fixed;inset:0;z-index:500;overflow:hidden;background:#000;touch-action:none;cursor:pointer}
+.swrun .swbg{position:absolute;inset:0;width:100%;height:100%}
+.swrunlay{position:absolute;inset:0}
+.swrunner{position:absolute;left:-5%;width:calc(clamp(90px,19vh,200px)*var(--z));aspect-ratio:1;border:0;background:none;padding:0;cursor:pointer;transform:translate(-100%,-85%);animation:swdash calc(var(--d) * 1s / var(--sp)) linear infinite}
+.swrunner svg{width:100%;height:100%;overflow:visible;transform-origin:50% 100%;animation:gallop calc(.26s / var(--sp)) ease-in-out infinite alternate}
+.swrunner.hop svg{animation:hop .5s ease-out}
+.swrunner::after{content:'';position:absolute;left:-18%;bottom:2%;width:42%;height:18%;border-radius:50%;background:rgba(214,190,150,.7);animation:swpuff .5s ease-out infinite;z-index:-1}
+@keyframes swdash{from{left:-5%}to{left:118%}}
+@keyframes swpuff{from{transform:scale(.4);opacity:.8}to{transform:scale(1.4) translateX(-30%);opacity:0}}
+.swrunbar{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:12px;z-index:200;white-space:nowrap}
 .swthumbs{flex:1;min-width:0;display:flex;gap:8px;overflow-x:auto;touch-action:pan-x;scrollbar-width:none;padding:4px}
 .swth{flex:none;width:96px;height:64px;padding:0;border:4px solid var(--o);border-radius:14px;overflow:hidden;cursor:pointer;background:#000;box-shadow:0 3px 0 var(--o)}
 .swth svg{width:100%;height:100%;display:block}.swth.on{outline:5px solid #ffd23f;outline-offset:1px}
@@ -4179,7 +4189,7 @@ let swSave={};try{swSave=JSON.parse(localStorage.getItem('ai-shader')||'{}')||{}
 function swStore(){try{localStorage.setItem('ai-shader',JSON.stringify(swSave))}catch(e){}}
 function swTray(){const blocky=ALL.filter(x=>x.isl.id==='spawn').map(x=>x.key);return [...new Set([...FRIENDLY,...blocky])]}
 function startShader(el){const S=ms.sw={scene:ms.sw?ms.sw.scene:'night',sel:null};const tray=swTray();S.sel=S.sel||tray[0];el.classList.add('swbox');
-  el.innerHTML=`<div class="lbbar"><button class="lbback" data-ms="back">◀ Shop</button><div class="swthumbs">${SWS.map(w=>`<button class="swth" data-ms="swscene" data-k="${w.id}" aria-label="${w.name}"><svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice">${w.svg().replace(/id="sw(\w)"/g,'id="t$1'+w.id+'"').replace(/url\(#sw(\w)\)/g,'url(#t$1'+w.id+')')}</svg></button>`).join('')}</div><button class="lbmore" data-ms="swclear">🧹 Clear</button></div>
+  el.innerHTML=`<div class="lbbar"><button class="lbback" data-ms="back">◀ Shop</button><div class="swthumbs">${SWS.map(w=>`<button class="swth" data-ms="swscene" data-k="${w.id}" aria-label="${w.name}"><svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice">${w.svg().replace(/id="sw(\w)"/g,'id="t$1'+w.id+'"').replace(/url\(#sw(\w)\)/g,'url(#t$1'+w.id+')')}</svg></button>`).join('')}</div><button class="lbmore swgo" data-ms="swrun">🏃 Run!</button><button class="lbmore" data-ms="swclear">🧹 Clear</button></div>
    <div class="swstage" id="swStage"><svg class="swbg" id="swBg" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"></svg><div class="swrain" id="swRain"></div><div class="swlayer" id="swLayer"></div><div class="lbsay swsay" id="lbSay"></div></div>
    <div class="swtray" id="swTray">${tray.map(k=>`<button class="swpick${k===S.sel?' on':''}" data-ms="swpick" data-key="${k}" aria-label="${byKey(k).a.n}">${spr(k)}</button>`).join('')}</div>`;
   $('swStage').addEventListener('pointerdown',e=>{if(ms.sw!==S||e.target.closest('button'))return;const r=$('swStage').getBoundingClientRect(),w=SWS.find(x=>x.id===S.scene);
@@ -4194,7 +4204,25 @@ function swTap(b,a){const S=ms.sw;if(!S)return;
   if(a==='swscene'){softPop();swScene(b.dataset.k);return}
   if(a==='swpick'){softPop();S.sel=b.dataset.key;$('gArea').querySelectorAll('.swpick').forEach(x=>x.classList.toggle('on',x===b));const n=byKey(S.sel).a;kidCall(n,.4);sayKid(n.n+'! Tap the world to put it there.');return}
   if(a==='swani'){const n=byKey(b.dataset.key).a;b.classList.remove('hop','new');void b.offsetWidth;b.classList.add('hop');kidCall(n,.5);sayKid(n.n+'!');return}
-  if(a==='swclear'){softPop();swSave[S.scene]=[];swStore();swDraw();sayKid('All clear!')}}
+  if(a==='swclear'){softPop();swSave[S.scene]=[];swStore();swDraw();sayKid('All clear!');return}
+  if(a==='swrun'){softPop();swRun()}}
+/* Run! every animal in the world gallops across the whole screen, over and over, until Stop */
+function swRun(){const S=ms.sw,w=SWS.find(x=>x.id===S.scene);if($('swRun'))return;
+  let L=(swSave[S.scene]||[]).map(([k,,y])=>[k,y]);if(!L.length)L=swTray().sort(()=>Math.random()-.5).slice(0,10).map(k=>[k,w.ground+Math.random()*(1-w.ground)*.9]);
+  const R=document.createElement('div');R.id='swRun';R.className='swrun';R.style.setProperty('--sp',1);
+  R.innerHTML=`<svg class="swbg" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">${w.svg()}</svg>${w.rain?'<div class="swrain"></div>':''}<div class="swrunlay" id="swRunLay"></div><div class="swrunbar"><button class="lbmore" data-r="slow">🐢 Slower</button><button class="lbmore" data-r="fast">🐇 Faster</button><button class="lbback" data-r="stop">⏹ Stop</button></div>`;
+  document.body.appendChild(R);const lay=$('swRunLay');let sp=1,n=0;
+  const add=(k,y,fresh)=>{const b=document.createElement('button'),z=(.6+(y-w.ground)/(1-w.ground)*.75).toFixed(2),d=(4.5+Math.random()*3).toFixed(2);b.className='swrunner';b.dataset.key=k;b.setAttribute('aria-label',byKey(k).a.n);
+    b.style.cssText=`top:${(y*100).toFixed(1)}%;--z:${z};--d:${d};z-index:${Math.round(y*100)};filter:${w.tint};animation-delay:${fresh?0:-(Math.random()*d).toFixed(2)}s`;b.innerHTML=spr(k);lay.appendChild(b);n++};
+  L.forEach(([k,y])=>add(k,y));
+  const beat=setInterval(()=>{if(!$('swRun')){clearInterval(beat);return}if(audio()&&kidSound){ac.resume();for(let i=0;i<Math.min(4,1+n/4);i++)one({n:1,d:.06,fl:['lowpass',260+i*40,1]},ac.currentTime+.02+i*.07,.06,.35*kidSound,1)}},Math.round(420/sp));gTimers.push(beat);
+  const stop=()=>{clearInterval(beat);R.remove();sayKid('Everybody stopped. Phew!')};
+  R.addEventListener('pointerdown',e=>{const b=e.target.closest('button');
+    if(b&&b.dataset.r==='stop'){softPop();stop();return}
+    if(b&&b.dataset.r){softPop();sp=Math.max(.5,Math.min(2.5,sp*(b.dataset.r==='fast'?1.4:1/1.4)));R.style.setProperty('--sp',sp.toFixed(2));sayKid(b.dataset.r==='fast'?'Faster!':'Slower!');return}
+    if(b&&b.classList.contains('swrunner')){const a=byKey(b.dataset.key).a;b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop');kidCall(a,.5);sayKid(a.n+'!');return}
+    if(!b){const y=Math.max(w.ground,Math.min(.95,e.clientY/innerHeight));add(S.sel,y,true);const a=byKey(S.sel).a;kidCall(a,.45);sayKid('One more '+a.n+'!')}});
+  talk([{t:'Stampede! Everybody run!',lang:'en-US'},{t:'大家一起跑！',lang:'zh-CN'}])}
 /* Lucky Blocks: the first small game in the shop */
 function startLucky(el){ms.lb={found:0,n:0};el.innerHTML=`<div class="lbbar"><button class="lbback" data-ms="back">◀ Shop</button><div class="lbcount" id="lbCnt"></div><button class="lbmore" data-ms="lbmore">🎁 More blocks</button></div><div class="lbsay" id="lbSay"></div><div class="lbfield" id="lbField"></div>`;
   lbFill();lbSay('Tap a lucky block. What will pop out?')}
