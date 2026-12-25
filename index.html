@@ -863,6 +863,37 @@ h1{font:700 clamp(34px,5.4vw,54px)/1.05 Fredoka,system-ui,sans-serif;letter-spac
 #gStage:has(.garea.dDots) #gName span{display:none}
 @container (min-aspect-ratio:7/5){.ddin{display:grid;grid-template-columns:minmax(230px,1fr) auto 96px;grid-template-rows:minmax(0,1fr);padding:12px 16px;gap:14px}.ddtop{flex-direction:column;justify-content:flex-start;padding-top:72px;gap:12px;min-width:0}.ddwrap{width:min(100cqh - 24px,100cqw - 386px);height:100%}.ddin.ddwin{display:flex;padding:clamp(70px,11vh,92px) 16px 14px}.ddin.ddwin .ddtop{flex-direction:row;padding-top:0}.ddin.ddwin .ddwrap{width:100%;height:auto;flex:1}}
 @container (max-height:520px){.ddtop .sfpal{display:none}}
+/* Maze Walk */
+.mz{position:absolute;inset:0;container-type:size}.mzin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;gap:8px;padding:clamp(70px,11vh,92px) 16px 14px}
+.mztop{display:flex;align-items:center;gap:12px;width:100%;max-width:1000px;justify-content:center}
+.mzq{min-width:0}
+.mzwrap{flex:1;min-height:0;width:100%;container-type:size;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.mzbd{position:relative;width:min(100cqw,140cqh);height:min(100cqw / 1.4,100cqh);display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(5,1fr);background:#7cc45a;border:5px solid var(--o);border-radius:26px;box-shadow:0 6px 0 var(--o);overflow:hidden;container-type:size}
+.mzbd.ice{background:#bfe3f7}
+.mzc{position:relative;border:0;margin:0;padding:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;font-size:min(9cqw,12cqh)}
+.mzc.p{background:#f3dfae;box-shadow:inset 0 0 0 2px rgba(160,120,60,.18)}
+.mzbd.ice .mzc.p{background:#fbfdff;box-shadow:inset 0 0 0 2px rgba(90,150,200,.18)}
+.mzc.w::before{content:'';position:absolute;inset:7%;border-radius:40%;background:radial-gradient(circle at 35% 30%,#8fdc6a,#3f9a3a 70%);border:3px solid #2a6a2a;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.mzbd.ice .mzc.w::before{border-radius:16%;background:linear-gradient(135deg,#eaf8ff,#8fd0f2);border-color:#4a9ac8}
+.mzc.w.wig::before{animation:wig .5s ease-in-out}
+.mzc.walk::after{content:'🐾';position:absolute;font-size:min(4cqw,6cqh);opacity:.35}
+.mzc.nx{background:#fff3b0}.mzbd.ice .mzc.nx{background:#fff6c8}
+.mzc.nx .mza{position:absolute;width:46%;height:46%;animation:mzpulse 1.3s ease-in-out infinite}.mza svg{width:100%;height:100%}@keyframes mzpulse{50%{transform:scale(1.15)}}
+.mzc .mzs{position:relative;z-index:1}.mzc.got .mzs{display:none}
+.mzc .mzg{position:relative;z-index:1;animation:mzbob 1.6s ease-in-out infinite}
+@keyframes mzbob{50%{transform:translateY(-8%) scale(1.08)}}
+.mzc.wig .mzs,.mzc.wig .mzg{animation:wig .5s ease-in-out}
+.mzme{position:absolute;width:calc(100% / 7);height:20%;pointer-events:none;transition:left .32s ease-in-out,top .32s ease-in-out;z-index:3;display:flex;align-items:center;justify-content:center}
+.mzme svg{width:92%;height:92%}.mzme.hop svg{animation:ffhop .45s ease-out}.mzme.flip svg{transform:scaleX(-1)}.mzme.flip.hop svg{animation:mzhopf .45s ease-out}
+@keyframes mzhopf{0%,100%{transform:scaleX(-1)}30%{transform:scaleX(-1) translateY(-18px) scale(1.06)}}
+.mzbd.done .mzme svg{animation:mzyay .8s ease-in-out 3}
+@keyframes mzyay{50%{transform:translateY(-22%) rotate(8deg) scale(1.15)}}
+.mznext{flex:none;background:#ffd23f;animation:ffhop .6s ease-out}
+.mzall{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:12px;flex:1;min-height:0}
+.mzmini{width:min(30cqw,36cqh,200px);height:min(30cqw,36cqh,200px);min-width:64px;min-height:64px;border:4px solid var(--o);border-radius:22px;background:#fff;box-shadow:0 5px 0 var(--o);padding:6px;cursor:pointer;position:relative}.mzmini svg{width:80%;height:80%}.mzmini b{position:absolute;right:6px;bottom:2px;font-size:min(10cqw,12cqh,64px)}.mzmini.hop{animation:ffhop .6s ease-out}
+#gStage:has(.garea.dMaze) #gName span{display:none}
+@container (min-aspect-ratio:7/5){.mzin{display:grid;grid-template-columns:minmax(220px,1fr) auto 84px;grid-template-rows:minmax(0,1fr);padding:12px 16px;gap:14px}.mztop{flex-direction:column;justify-content:flex-start;padding-top:72px;gap:12px;min-width:0}.mzwrap{width:min(140cqh - 34px,100cqw - 388px);height:100%}.mzin.mzwin{display:flex;padding:clamp(70px,11vh,92px) 16px 14px}.mzin.mzwin .mztop{flex-direction:row;padding-top:0}.mzin.mzwin .mzwrap{width:100%;height:auto;flex:1}}
+@container (max-height:520px){.mztop .sfpal{display:none}}
 /* Sink or Float */
 .sf{position:absolute;inset:0;container-type:size}.sfin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;gap:10px;padding:clamp(70px,11vh,92px) 16px 14px}
 .sftop{display:flex;align-items:center;gap:14px;width:100%;max-width:960px;justify-content:center}
@@ -3281,14 +3312,14 @@ function addStar(){gStars++;$('gStars').textContent='⭐ '+gStars}
 function celebrate(){chime();for(let i=0;i<14;i++){const s=document.createElement('span');s.className='confetti';s.textContent=pick(['🎉','⭐','🎈','💛','🌈']);s.style.left=(5+Math.random()*90)+'%';s.style.animationDelay=(Math.random()*.4)+'s';$('gArea').appendChild(s);setTimeout(()=>s.remove(),2600)}}
 const spr=(key,cls='')=>{const x=byKey(key);return `<svg class="${cls}" viewBox="0 0 120 120" aria-hidden="true"><use href="#sp-${x.isl.id}-${x.k}"/></svg>`};
 function renderG(){
-  const g=GAME[state.gId];gClear();$('gStage').classList.toggle('msq',g.id==='dShop'||g.id==='dMusic');
+  const g=GAME[state.gId];gClear();$('gStage').classList.toggle('msq',g.id==='dShop'||g.id==='dMusic'||g.id==='dMaze');
   $('gStage').style.background=`linear-gradient(${g.sky[0]},${g.sky[1]})`;
-  $('gName').innerHTML=`${g.name}<span>${g.hint}</span>`;$('gArea').innerHTML='';$('gArea').className='garea '+g.id+(PZ[g.id]?' pzarea':'')+(ZH[g.id]||WHY[g.id]||MIG[g.id]||g.id==='dBlocks'||g.id==='dSort'||g.id==='dFind'||g.id==='dAqua'||g.id==='dGnu'||g.id==='dMatch'||g.id==='dFeel'||g.id==='dSink'||g.id==='dMix'||g.id==='dDots'||g.id==='dShop'||g.id==='dMusic'?' flat':'');$('gArea').style.background=ZH[g.id]||WHY[g.id]||MIG[g.id]||g.id==='dBlocks'||g.id==='dSort'||g.id==='dFind'||g.id==='dAqua'||g.id==='dGnu'||g.id==='dMatch'||g.id==='dFeel'||g.id==='dSink'||g.id==='dMix'||g.id==='dDots'||g.id==='dShop'||g.id==='dMusic'?`linear-gradient(${g.sky[0]},${g.sky[1]})`:'';
+  $('gName').innerHTML=`${g.name}<span>${g.hint}</span>`;$('gArea').innerHTML='';$('gArea').className='garea '+g.id+(PZ[g.id]?' pzarea':'')+(ZH[g.id]||WHY[g.id]||MIG[g.id]||g.id==='dBlocks'||g.id==='dSort'||g.id==='dFind'||g.id==='dAqua'||g.id==='dGnu'||g.id==='dMatch'||g.id==='dFeel'||g.id==='dSink'||g.id==='dMix'||g.id==='dDots'||g.id==='dShop'||g.id==='dMusic'||g.id==='dMaze'?' flat':'');$('gArea').style.background=ZH[g.id]||WHY[g.id]||MIG[g.id]||g.id==='dBlocks'||g.id==='dSort'||g.id==='dFind'||g.id==='dAqua'||g.id==='dGnu'||g.id==='dMatch'||g.id==='dFeel'||g.id==='dSink'||g.id==='dMix'||g.id==='dDots'||g.id==='dShop'||g.id==='dMusic'||g.id==='dMaze'?`linear-gradient(${g.sky[0]},${g.sky[1]})`:'';
   if(PZ[g.id]){startPuzzle();return}
   if(ZH[g.id]){startZh();return}
   if(MIG[g.id]){startMig(g.id);return}
   if(WHY[g.id]){startWhy();return}
-  if(DF[g.id]){({dMonster:startMonster,dTrain:startTrain,dBlocks:startBlocks,dSort:startSort,dFind:startFind,dAqua:startAqua,dGnu:startGnu,dMatch:startMatch,dFeel:startFeel,dSink:startSink,dMix:startMix,dDots:startDots,dShop:startShop,dMusic:startMusic})[g.id]();return}
+  if(DF[g.id]){({dMonster:startMonster,dTrain:startTrain,dBlocks:startBlocks,dSort:startSort,dFind:startFind,dAqua:startAqua,dGnu:startGnu,dMatch:startMatch,dFeel:startFeel,dSink:startSink,dMix:startMix,dDots:startDots,dShop:startShop,dMusic:startMusic,dMaze:startMaze})[g.id]();return}
   ({gBubble:startBubbles,gPeek:startPeek,gShadow:startShadow,gPiano:startPiano,gMath:startMath,gABC:startABC,gRoll:startRoll})[g.id]();
 }
 /* Roll the Ball: push an animal ball along a track, level by level */
@@ -3725,7 +3756,8 @@ const DAILY=[
  {id:'dDots',name:'Dot to Dot',ground:'#d7efff',edge:'#f4fbff',sky:['#cfe8ff','#f7fbff'],pad:['#3a4fa8','#1b2a6b'],hint:'Tap the numbers in order. What picture will it be?'},
  {id:'dMusic',name:'Music Island',ground:'#e0a85a',edge:'#fff1c2',sky:['#ffb3d9','#ffe7a8'],pad:['#9b5de5','#5a2a9a'],hint:'Put singers on the stage and listen to the show!'},
  {id:'dShop',name:'Mod Shop',ground:'#dfe8f5',edge:'#f7faff',sky:['#e9f0fa','#f7faff'],pad:['#2f6fd6','#1b4a96'],hint:'Find a game, tap Download, then Play!'},
- {id:'dBlocks',name:'Block World',ground:'#86c45a',edge:'#c9e9a8',sky:['#8fd3ff','#dff5ff'],pad:['#6cc24a','#3f7a2a'],hint:'Pick a block or an animal, then tap the world.'}];
+ {id:'dBlocks',name:'Block World',ground:'#86c45a',edge:'#c9e9a8',sky:['#8fd3ff','#dff5ff'],pad:['#6cc24a','#3f7a2a'],hint:'Pick a block or an animal, then tap the world.'},
+ {id:'dMaze',name:'Maze Walk',ground:'#c9eab0',edge:'#f1fbe8',sky:['#c6f0b0','#f3fff0'],pad:['#6cc24a','#3f7a2a'],hint:'Walk the animal to its snack, one step at a time.'}];
 const DF=Object.fromEntries(DAILY.map(g=>[g.id,g]));Object.assign(GAME,DF);
 MINI.dMonster=`<g transform="translate(-60 -130) scale(.62)">${''}<ellipse cx="100" cy="120" rx="80" ry="74" fill="#9b5de5" stroke="${O}" stroke-width="7"/><circle cx="100" cy="88" r="28" fill="#fff" stroke="${O}" stroke-width="6"/><circle cx="104" cy="92" r="12" fill="${O}"/><ellipse cx="100" cy="146" rx="34" ry="20" fill="#3a1450" stroke="${O}" stroke-width="6"/></g><g font-family="Fredoka,sans-serif" font-weight="700" font-size="64" text-anchor="middle" stroke="${O}" stroke-width="4" paint-order="stroke"><text x="130" y="-14" fill="#ffd23f">3</text></g><text x="-150" y="-10" font-size="50" text-anchor="middle">🍎</text>`;
 MINI.dGnu=`<rect x="-150" y="-120" width="300" height="130" rx="18" fill="#f6c76b" stroke="${O}" stroke-width="6"/><g font-size="50" text-anchor="middle" stroke="none"><text x="-95" y="-20">🦓</text><text x="-35" y="-30">🐃</text><text x="25" y="-20">🐃</text><text x="85" y="-30">🦓</text><text x="0" y="-75" font-size="40">☀️</text></g>`;
@@ -4119,6 +4151,81 @@ function ddWin(m){m.done=true;celebrate();$('gArea').querySelector('.ddin').clas
   $('gArea').querySelector('.ddwrap').innerHTML=`<div class="ddall">${m.q.map(q=>{const P=DDP[q];return `<button class="ddmini" data-d="ddmini" data-q="${q}" aria-label="${P.n}"><svg viewBox="0 0 100 100"><g stroke="${O}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><polygon points="${P.p.map(a=>a.join(',')).join(' ')}" fill="${P.c}"/>${P.d}</g></svg></button>`}).join('')}</div><div class="sfend"><button class="fft" data-d="ddagain">🔄 Play again</button></div>`;
   talk([{t:'You joined all the dots and made five pictures! Great counting!',lang:'en-US'}],()=>{if(ddLive(m))awardShow()})}
 MINI.dDots=(()=>{const P=DDP[1].p.map(([x,y])=>[(x-50)*3.1,(y-54)*2.9-30]);return `<polygon points="${P.map(a=>a.join(',')).join(' ')}" fill="#ffd23f" opacity=".35"/><polyline points="${P.slice(0,7).map(a=>a.join(',')).join(' ')}" fill="none" stroke="#3a4fa8" stroke-width="9" stroke-linejoin="round"/>${P.map(([x,y],k)=>`<circle cx="${x}" cy="${y}" r="24" fill="${k<7?'#57cc99':'#fff'}" stroke="${O}" stroke-width="5"/><text x="${x}" y="${y+10}" font-family="Fredoka,sans-serif" font-weight="700" font-size="30" text-anchor="middle" fill="${O}">${k+1}</text>`).join('')}`})();
+/* ---------- Maze Walk: tap the square next to the animal to walk it, one step at a time, to its snack. Says Up/Down/Left/Right (上下左右). ---------- */
+const MZMAP=[
+ ['S..#...','##.#.#.','...*.#.','.###.#.','.....#G'],
+ ['S.#....','#.#.##.','#...#..','###.#.#','G...*..'],
+ ['S...#.G','.##.#.#','.#..*..','.#.###.','...#...'],
+ ['..S#...','.#.#.#.','.#...#.','.###.#.','*....#G'],
+ ['S#...#G','.#.#.#.','.#.#.#.','...#...','##*##.#'],
+ ['S..#..G','.#.#.#.','.#...#.','.#####.','...*...']];
+const MZWHO=[
+ {k:'safari:2',g:'🍌',gn:'banana',zh:'香蕉',py:'xiāng jiāo'},{k:'wild:2',g:'🍯',gn:'honey',zh:'蜂蜜',py:'fēng mì'},
+ {k:'farm:3',g:'🍎',gn:'apple',zh:'苹果',py:'píng guǒ'},{k:'farm:1',g:'🌽',gn:'corn',zh:'玉米',py:'yù mǐ'},
+ {k:'ice:0',g:'🐟',gn:'fish',zh:'鱼',py:'yú',ice:1},{k:'wild:4',g:'🪷',gn:'lily pad',zh:'荷叶',py:'hé yè'},
+ {k:'farm:0',g:'🌾',gn:'hay',zh:'干草',py:'gān cǎo'},{k:'jungle:4',g:'🌿',gn:'leaves',zh:'树叶',py:'shù yè'},
+ {k:'wild:3',g:'🫐',gn:'berries',zh:'浆果',py:'jiāng guǒ'},{k:'ice:1',g:'🐟',gn:'fish',zh:'鱼',py:'yú',ice:1},
+ {k:'safari:1',g:'💧',gn:'water',zh:'水',py:'shuǐ'},{k:'jungle:0',g:'🥭',gn:'mango',zh:'芒果',py:'máng guǒ'}];
+const MZDIR={u:['Up','上',0],d:['Down','下',180],l:['Left','左',270],r:['Right','右',90]};
+let mz=null,mzLang='en';
+const mzLive=m=>mz===m&&state.gId==='dMaze'&&state.view==='g';
+const mzLater=(m,f,t)=>gTimers.push(setTimeout(()=>{if(mzLive(m))f()},t));
+const mzNm=w=>byKey(w.k).a.n;
+function startMaze(){gClear();
+  const maps=MZMAP.map((_,i)=>i).sort(()=>Math.random()-.5).slice(0,4),who=MZWHO.map((_,i)=>i).sort(()=>Math.random()-.5).slice(0,4);
+  mz={q:maps.map((mp,i)=>({mp,w:who[i]})),i:0,done:false};
+  $('gArea').innerHTML=`<div class="mz"><div class="mzin"><div class="mztop"><div class="ffdots" style="position:static" id="mzDots"></div><div class="sfq mzq" id="mzQ"></div><button class="fft" data-d="mzlang" aria-label="Say directions in English or Chinese">${mzLang==='zh'?'🀄 上下左右':'🔤 Up Down'}</button><button class="sfpal" data-d="mzpal" id="mzPal" aria-label="Animal"></button></div>
+   <div class="mzwrap"><div class="mzbd" id="mzB"></div></div></div></div>`;
+  mzRound(true)}
+function mzRound(first){const m=mz,R=m.q[m.i],M=MZMAP[R.mp],W=MZWHO[R.w];m.busy=false;m.miss=0;m.stars=0;
+  $('mzDots').innerHTML=m.q.map((_,k)=>`<i class="${k<m.i?'on':k===m.i?'now':''}"></i>`).join('');
+  m.g=M.map(r=>r.split(''));m.g.forEach((r,y)=>r.forEach((c,x)=>{if(c==='S')m.at=[y,x]}));
+  $('mzB').className='mzbd'+(W.ice?' ice':'');
+  $('mzB').innerHTML=m.g.map((r,y)=>r.map((c,x)=>c==='#'?`<button class="mzc w" data-d="mzc" data-y="${y}" data-x="${x}" aria-label="${W.ice?'Ice block':'Bush'}"></button>`:
+    `<button class="mzc p" data-d="mzc" data-y="${y}" data-x="${x}" aria-label="${c==='G'?W.gn:'Path'}">${c==='*'?'<span class="mzs">⭐</span>':c==='G'?`<span class="mzg">${W.g}</span>`:''}</button>`).join('')).join('')+`<div class="mzme" id="mzMe">${spr(W.k)}</div>`;
+  $('mzPal').innerHTML=spr(W.k);$('mzPal').setAttribute('aria-label',mzNm(W));
+  mzPlace();mzHints();
+  $('mzQ').innerHTML=`Help ${mzNm(W)} find the ${W.gn}! ${W.g}<small>Tap the yellow square next to ${mzNm(W)}.</small>`;
+  const L=[{t:`${mzNm(W)} is hungry! Help ${mzNm(W)} find the ${W.gn}.`,lang:'en-US'},{t:`Tap the yellow square next to ${mzNm(W)}, one step at a time.`,lang:'en-US'}];
+  if(first)mzLater(m,()=>talk([{t:'Let us walk through the maze!',lang:'en-US'},...L]),500);else talk(L)}
+function mzPlace(){const [y,x]=mz.at,e=$('mzMe');e.style.left=(x*100/7)+'%';e.style.top=(y*20)+'%'}
+function mzOpen(y,x){return y>=0&&y<5&&x>=0&&x<7&&mz.g[y][x]!=='#'}
+function mzHints(){const m=mz,[y,x]=m.at;$('mzB').querySelectorAll('.mzc.nx').forEach(c=>{c.classList.remove('nx');c.querySelector('.mza')?.remove()});
+  if(m.busy)return;
+  [['u',-1,0],['d',1,0],['l',0,-1],['r',0,1]].forEach(([k,dy,dx])=>{if(!mzOpen(y+dy,x+dx))return;const c=$('mzB').querySelector(`.mzc[data-y="${y+dy}"][data-x="${x+dx}"]`);c.classList.add('nx');
+    if(m.g[y+dy][x+dx]!=='G'&&!(m.g[y+dy][x+dx]==='*'))c.insertAdjacentHTML('beforeend',`<span class="mza"><svg viewBox="0 0 40 40" style="transform:rotate(${MZDIR[k][2]}deg)"><path d="M20 5l14 16h-8v14h-12V21H6z" fill="#ffd23f" stroke="#3a2a10" stroke-width="3" stroke-linejoin="round"/></svg></span>`)})}
+function mazeTap(b){const d=b.dataset.d,m=mz;if(!m)return;
+  if(d==='mzagain'){softPop();startMaze();return}
+  if(d==='mzlang'){softPop();mzLang=mzLang==='zh'?'en':'zh';b.textContent=mzLang==='zh'?'🀄 上下左右':'🔤 Up Down';
+    talk(mzLang==='zh'?[{t:'Now I say the way in Chinese!',lang:'en-US'},{t:'上，下，左，右！',lang:'zh-CN'}]:[{t:'Now I say the way in English! Up, down, left, right!',lang:'en-US'}]);return}
+  if(d==='mzpal'){ddHop(b);const W=MZWHO[m.q[m.i].w];kidCall(byKey(W.k).a,.45);return}
+  if(d==='mznext'){softPop();b.remove();m.i++;if(m.i>=m.q.length)mzWin(m);else mzRound();return}
+  if(d==='mzmini'){const W=MZWHO[+b.dataset.w];ddHop(b);kidCall(byKey(W.k).a,.4);talk([{t:`${mzNm(W)} found the ${W.gn}!`,lang:'en-US'},{t:W.zh,lang:'zh-CN'}]);return}
+  if(d!=='mzc'||m.busy||m.done)return;
+  const y=+b.dataset.y,x=+b.dataset.x,[ay,ax]=m.at,W=MZWHO[m.q[m.i].w];
+  if(y===ay&&x===ax){ddHop($('mzMe'));kidCall(byKey(W.k).a,.45);return}
+  if(m.g[y][x]==='#'){b.classList.remove('wig');void b.offsetWidth;b.classList.add('wig');softPop();
+    talk([{t:W.ice?'Bump! An ice block. Let us go another way.':'Oops, a bush! Let us go another way.',lang:'en-US'}]);return}
+  const dy=y-ay,dx=x-ax;
+  if(Math.abs(dy)+Math.abs(dx)!==1){m.miss++;b.classList.remove('wig');void b.offsetWidth;b.classList.add('wig');
+    talk([{t:`One step at a time! Tap a yellow square next to ${mzNm(W)}.`,lang:'en-US'}]);return}
+  const k=dy<0?'u':dy>0?'d':dx<0?'l':'r';
+  $('mzB').querySelector(`.mzc[data-y="${ay}"][data-x="${ax}"]`).classList.add('walk');
+  m.at=[y,x];mzPlace();ddHop($('mzMe'));softPop();
+  const c=m.g[y][x],say=[mzLang==='zh'?{t:MZDIR[k][1],lang:'zh-CN',pause:80}:{t:MZDIR[k][0]+'!',lang:'en-US',pause:80}];
+  if(c==='*'){m.g[y][x]='.';b.classList.add('got');addStar();chime();const G=$('gArea').getBoundingClientRect(),r=b.getBoundingClientRect();sparkle(r.left-G.left+r.width/2,r.top-G.top);say.push({t:'A star! Yay!',lang:'en-US'})}
+  if(c==='G'){m.busy=true;mzHints();mzGoal(m,W,say);return}
+  mzHints();talk(say)}
+function mzGoal(m,W,say){mzLater(m,()=>{$('mzB').classList.add('done');$('mzB').querySelector('.mzc.nx')?.classList.remove('nx');kidCall(byKey(W.k).a,.5);celebrate();addStar();
+  $('mzQ').innerHTML=`Yummy! ${mzNm(W)} found the ${W.gn}! ${W.g}<small>${W.zh} ${W.py}</small>`;
+  const nb=document.createElement('button');nb.className='fft mznext';nb.dataset.d='mznext';nb.textContent=m.i+1>=m.q.length?'🎉 Finish':'➡️ Next maze';
+  const i0=m.i,add=()=>{if(mzLive(m)&&m.i===i0&&!nb.isConnected)$('gArea').querySelector('.mztop').appendChild(nb)};
+  talk([...say,{t:`Yummy! ${mzNm(W)} found the ${W.gn}!`,lang:'en-US'},{t:W.zh,lang:'zh-CN'},{t:'You found the way. Great job!',lang:'en-US'}],add);mzLater(m,add,9000)},380)}
+function mzWin(m){m.done=true;celebrate();$('gArea').querySelector('.mzin').classList.add('mzwin');$('mzDots').innerHTML=m.q.map(()=>'<i class="on"></i>').join('');
+  $('mzQ').innerHTML='You solved all the mazes! 🌟<small>Tap a friend to hear them.</small>';$('mzPal').style.display='none';
+  $('gArea').querySelector('.mzwrap').innerHTML=`<div class="mzall">${m.q.map(R=>{const W=MZWHO[R.w];return `<button class="mzmini" data-d="mzmini" data-w="${R.w}" aria-label="${mzNm(W)}">${spr(W.k)}<b>${W.g}</b></button>`}).join('')}</div><div class="sfend"><button class="fft" data-d="mzagain">🔄 Play again</button></div>`;
+  talk([{t:'You solved four mazes! Every friend got a yummy snack. Great walking!',lang:'en-US'}],()=>{if(mzLive(m))awardShow()})}
+MINI.dMaze=(()=>{const M=MZMAP[0],s=40;return `<rect x="-146" y="-128" width="292" height="210" rx="16" fill="#7cc45a" stroke="${O}" stroke-width="6"/>`+M.map((r,y)=>r.split('').map((c,x)=>{const X=-140+x*s,Y=-122+y*s;return c==='#'?`<rect x="${X+4}" y="${Y+4}" width="${s-8}" height="${s-8}" rx="14" fill="#3f9a3a" stroke="#2a6a2a" stroke-width="3"/>`:`<rect x="${X}" y="${Y}" width="${s}" height="${s}" fill="#f3dfae"/>`}).join('')).join('')+`<text x="-120" y="-90" font-size="32" text-anchor="middle" stroke="none">🐒</text><text x="100" y="70" font-size="32" text-anchor="middle" stroke="none">🍌</text>`})();
 /* ---------- Mod Shop: a store screen like a mods app. Search, tabs, cards with stars and downloads; Download, then Play.
    To add a game: push {id,name,tabs,stars,dl,say,art,play(el)} into SHOP (play draws the game into el), or {open} to open an island. ---------- */
 const MS_TABS=[['trend','⭐ Trending'],['animals','🐾 Animals'],['builds','🧱 Builds'],['blocks','🎁 Lucky Blocks'],['worlds','🏝️ Worlds'],['new','✨ New']];
@@ -4521,7 +4628,7 @@ function openBuild(){if(busy)return;stop();closeComp();bwTheme=state.isle;state.
 function backToIsle(){gClear();bw=null;state.view='isle';$('gView').hidden=true;const v=$('isleView');v.hidden=false;bwTheme='daily';renderStage();render();$('build').focus({preventScroll:true})}
 addEventListener('resize',()=>{if(bw&&state.view==='g'&&state.gId==='dBlocks')bwLayout()});
 
-function dTap(b){const d=b.dataset.d;if(d&&d.startsWith('aq')){aqTap(b);return}if(d&&d.startsWith('gm')){gmTap(b);return}if(d==='bw'){bwPick(b);return}if(d==='sort'){sortTap(b);return}if(d&&d.startsWith('mm')){matchTap(b);return}if(d&&d.startsWith('ff')){feelTap(b);return}if(d&&d.startsWith('sf')){sinkTap(b);return}if(d&&d.startsWith('cm')){mixTap(b);return}if(d&&d.startsWith('dd')){dotsTap(b);return}if(d==='find'||d==='findc'||d==='findsay'){findTap(b);return}
+function dTap(b){const d=b.dataset.d;if(d&&d.startsWith('aq')){aqTap(b);return}if(d&&d.startsWith('gm')){gmTap(b);return}if(d==='bw'){bwPick(b);return}if(d==='sort'){sortTap(b);return}if(d&&d.startsWith('mm')){matchTap(b);return}if(d&&d.startsWith('ff')){feelTap(b);return}if(d&&d.startsWith('sf')){sinkTap(b);return}if(d&&d.startsWith('cm')){mixTap(b);return}if(d&&d.startsWith('dd')){dotsTap(b);return}if(d&&d.startsWith('mz')){mazeTap(b);return}if(d==='find'||d==='findc'||d==='findsay'){findTap(b);return}
   if(d==='mlv'){dMax=+b.dataset.m;startMonster()}else if(d==='food')monFeed(b);else if(d==='mon')monTap(b);
   else if(d==='opt')trainPick(b);else if(d==='car')trainCar(b);else if(d==='eng'){toot();b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop')}else if(d==='slot'&&dt&&!dt.done){softPop();sayKid('Who goes here?')}}
 let why=null;
