@@ -94,3 +94,86 @@ Credit: NOAA/NOS/NMS/CINMS; National Marine Sanctu, Public domain
 - croc: [Kenyan crocodile (Crocodylus niloticus pauciscutatus).jpg](https://commons.wikimedia.org/wiki/File:Kenyan_crocodile_(Crocodylus_niloticus_pauciscutatus).jpg) by Charles J. Sharp, CC BY-SA 4.0
 
 - Shader Worlds real animals: cut-outs (background removed) made from the same Wikimedia Commons photos already credited above for My Farm, Aquarium and Great Migration; same licences apply.
+
+## Shader Worlds real animals (more)
+Cut-outs (background removed) of these Wikimedia Commons photos. Each file page on commons.wikimedia.org names the photographer and licence (CC BY, CC BY-SA, CC0 or public domain), which apply to the cut-outs too.
+- Alligator: https://commons.wikimedia.org/wiki/File:American_Alligator.jpg
+- Armadillo: https://commons.wikimedia.org/wiki/File:Dasypus_novemcinctus_5zz.jpg
+- Axolotl: https://commons.wikimedia.org/wiki/File:Ambystoma_mexicanum_at_Vancouver_Aquarium.jpg
+- Badger: https://commons.wikimedia.org/wiki/File:European_badger_(Meles_meles_taxus)_Drenthe.jpg
+- Beaver: https://commons.wikimedia.org/wiki/File:Castor_canadensis.jpg
+- Bee: https://commons.wikimedia.org/wiki/File:Apis_mellifera_2_Luc_Viatour.JPG
+- Bison: https://commons.wikimedia.org/wiki/File:American_bison_k5680-1.jpg
+- Brown bear: https://commons.wikimedia.org/wiki/File:Eurasian_brown_bear_(Ursus_arctos_arctos)_female_1.jpg
+- Butterfly: https://commons.wikimedia.org/wiki/File:Monarch_Butterfly_Danaus_plexippus_Male_2664px.jpg
+- Camel: https://commons.wikimedia.org/wiki/File:07._Camel_Profile,_near_Silverton,_NSW,_07.07.2007.jpg
+- Capybara: https://commons.wikimedia.org/wiki/File:Capivara(Hydrochoerus_hydrochaeris).jpg
+- Cat: https://commons.wikimedia.org/wiki/File:Felis_catus-cat_on_snow.jpg
+- Chameleon: https://commons.wikimedia.org/wiki/File:Panther_chameleon_(Furcifer_pardalis)_male_Nosy_Be.jpg
+- Cheetah: https://commons.wikimedia.org/wiki/File:Cheetah_(Acinonyx_jubatus)_female_2.jpg
+- Chimpanzee: https://commons.wikimedia.org/wiki/File:015_Chimpanzee_at_Kibale_forest_National_Park_Photo_by_Giles_Laurent.jpg
+- Cow: https://commons.wikimedia.org/wiki/File:Cow_female_black_white.jpg
+- Crab: https://commons.wikimedia.org/wiki/File:Carcinus_maenas.jpg
+- Deer: https://commons.wikimedia.org/wiki/File:Cervus_elaphus_Luc_Viatour_6.jpg
+- Dog: https://commons.wikimedia.org/wiki/File:A_Golden_Retriever-9_(Barras).JPG
+- Donkey: https://commons.wikimedia.org/wiki/File:Perry-miniature-donkey-in-Palo-Alto-CA-2016.jpg
+- Elephant: https://commons.wikimedia.org/wiki/File:African_Bush_Elephant.jpg
+- Emperor penguin: https://commons.wikimedia.org/wiki/File:Emperor_penguin.jpg
+- Emu: https://commons.wikimedia.org/wiki/File:Emu_1_-_Tidbinbilla.jpg
+- Flamingo: https://commons.wikimedia.org/wiki/File:American_flamingo_(Phoenicopterus_ruber).JPG
+- Fox: https://commons.wikimedia.org/wiki/File:Red_Fox_(Vulpes_vulpes)_-British_Wildlife_Centre-8.jpg
+- Tree frog: https://commons.wikimedia.org/wiki/File:Agalychnis_callidryas.jpg
+- German shepherd: https://commons.wikimedia.org/wiki/File:German_Shepherd_Dog.jpg
+- Giraffe: https://commons.wikimedia.org/wiki/File:Giraffe_Mikumi_National_Park.jpg
+- Goose: https://commons.wikimedia.org/wiki/File:Canada_Goose_(Branta_Canadensis).jpg
+- Guinea pig: https://commons.wikimedia.org/wiki/File:Caviidae_Cavia_porcellus_1.jpg
+- Hamster: https://commons.wikimedia.org/wiki/File:Cricetus_cricetus_01.jpg
+- Hedgehog: https://commons.wikimedia.org/wiki/File:Erinaceus_europaeus_(Linnaeus,_1758).jpg
+- Horse: https://commons.wikimedia.org/wiki/File:Standardbred_Hunter.jpg
+- Hummingbird: https://commons.wikimedia.org/wiki/File:Archilochus_colubris_(Male).jpg
+- Kangaroo: https://commons.wikimedia.org/wiki/File:Red_kangaroo_-_melbourne_zoo.jpg
+- Kingfisher: https://commons.wikimedia.org/wiki/File:Common_Kingfisher_Alcedo_atthis.jpg
+- Kitten: https://commons.wikimedia.org/wiki/File:A_kitten_on_the_lawn_(Pixabay).jpg
+- Koala: https://commons.wikimedia.org/wiki/File:Koala_in_Zoo_Duisburg.jpg
+- Ladybug: https://commons.wikimedia.org/wiki/File:Coccinella_septempunctata_Luc_Viatour.JPG
+- Lemur: https://commons.wikimedia.org/wiki/File:Ring-tailed_lemur_(Lemur_catta).jpg
+- Leopard: https://commons.wikimedia.org/wiki/File:Leopard_(Panthera_pardus_pardus)_young_female_Kruger.jpg
+- Llama: https://commons.wikimedia.org/wiki/File:Lama_glama_Laguna_Colorada_2.jpg
+- Macaw: https://commons.wikimedia.org/wiki/File:Ara_macao_qtl1.jpg
+- Meerkat: https://commons.wikimedia.org/wiki/File:Meerkat_(Suricata_suricatta)_Tswalu.jpg
+- Moose: https://commons.wikimedia.org/wiki/File:Moose_superior.jpg
+- Mountain goat: https://commons.wikimedia.org/wiki/File:Mountain_Goat_USFWS.jpg
+- Okapi: https://commons.wikimedia.org/wiki/File:Okapia_johnstoni_-Marwell_Wildlife,_Hampshire,_England-8a.jpg
+- Orangutan: https://commons.wikimedia.org/wiki/File:Bornean_orangutan_(Pongo_pygmaeus),_Tanjung_Putting_National_Park_05.jpg
+- Ostrich: https://commons.wikimedia.org/wiki/File:Masai_Mara_National_Reserve_17_-_common_ostrich_(Struthio_camelus).jpg
+- Owl: https://commons.wikimedia.org/wiki/File:Flickr_-_Rainbirder_-_Barn_Owl_(Tyto_alba).jpg
+- Panda: https://commons.wikimedia.org/wiki/File:Giant_Panda_Washington_DC.JPG
+- Peacock: https://commons.wikimedia.org/wiki/File:Indian_Peafowl_(Pavo_cristatus)_(2855058812).jpg
+- Pelican: https://commons.wikimedia.org/wiki/File:American_White_Pelican_(Las_Gallinas_Wildlife_Ponds).jpg
+- Pig: https://commons.wikimedia.org/wiki/File:Middle_White_Sow.jpg
+- Pigeon: https://commons.wikimedia.org/wiki/File:Columba_livia_Luc_Viatour.jpg
+- Polar bear: https://commons.wikimedia.org/wiki/File:Polarbearonice.jpg
+- Pony: https://commons.wikimedia.org/wiki/File:Shetland_pony_(3).jpg
+- Porcupine: https://commons.wikimedia.org/wiki/File:Porcupine-BioDome.jpg
+- Puffin: https://commons.wikimedia.org/wiki/File:Puffin_(Fratercula_arctica).jpg
+- Rabbit: https://commons.wikimedia.org/wiki/File:Oryctolagus_cuniculus_Tasmania_2.jpg
+- Raccoon: https://commons.wikimedia.org/wiki/File:Procyon_lotor_(Common_raccoon).jpg
+- Red panda: https://commons.wikimedia.org/wiki/File:Red_Panda_(24986761703).jpg
+- Reindeer: https://commons.wikimedia.org/wiki/File:20070818-0001-strolling_reindeer.jpg
+- Rhino: https://commons.wikimedia.org/wiki/File:Ceratotherium_simum_(male).jpg
+- River otter: https://commons.wikimedia.org/wiki/File:North_American_river_otter.jpg
+- Seal: https://commons.wikimedia.org/wiki/File:Common_seal_(Phoca_vitulina)_2.jpg
+- Sloth: https://commons.wikimedia.org/wiki/File:Bradypus_variegatus.jpg
+- Snail: https://commons.wikimedia.org/wiki/File:Grapevinesnail_01.jpg
+- Stork: https://commons.wikimedia.org/wiki/File:White_Stork,_Ciconia_ciconia.jpg
+- Swan: https://commons.wikimedia.org/wiki/File:Mute_swan_Vrhnika.jpg
+- Tapir: https://commons.wikimedia.org/wiki/File:Tapirus_bairdii_-Franklin_Park_Zoo,_Massachusetts,_USA-8a.jpg
+- Tiger: https://commons.wikimedia.org/wiki/File:Panthera_tigris_tigris_Tidoba_20150306.jpg
+- Giant tortoise: https://commons.wikimedia.org/wiki/File:Galapagos_giant_tortoise_(Chelonoidis_nigra)_(5526013597).jpg
+- Toucan: https://commons.wikimedia.org/wiki/File:Toco_Toucan_(Ramphastos_toco)_-_48153967707.jpg
+- Turkey: https://commons.wikimedia.org/wiki/File:Male_wild_turkey_(Meleagris_gallopavo)_strutting.jpg
+- Walrus: https://commons.wikimedia.org/wiki/File:Noaa-walrus22.jpg
+- Warthog: https://commons.wikimedia.org/wiki/File:Southern_warthog_(Phacochoerus_africanus_sundevallii)_male.jpg
+- Wild dog: https://commons.wikimedia.org/wiki/File:African_wild_dog_lycaon_pictus.jpg
+- Wolf: https://commons.wikimedia.org/wiki/File:Canis_lupus_standing_in_snow.jpg
+- Yak: https://commons.wikimedia.org/wiki/File:Bos_grunniens_-_Syracuse_Zoo.jpg
