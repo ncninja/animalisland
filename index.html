@@ -1054,6 +1054,28 @@ h1{font:700 clamp(34px,5.4vw,54px)/1.05 Fredoka,system-ui,sans-serif;letter-spac
 .swtray{flex:none;display:flex;gap:8px;overflow-x:auto;touch-action:pan-x;scrollbar-width:none;padding:4px 2px 6px}
 .swpick{flex:none;width:72px;height:72px;border:4px solid var(--o);border-radius:16px;background:#fff;padding:4px;cursor:pointer;box-shadow:0 3px 0 var(--o)}
 .swpick svg{width:100%;height:100%}.swpick.on{background:#ffd23f;transform:translateY(-3px)}
+.mi{position:absolute;inset:0;display:flex;flex-direction:column;gap:8px;padding:clamp(70px,11vh,92px) 16px 10px;background:linear-gradient(#5a2a9a,#2a1d5a)}
+.mibar{flex:none;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.mistage{position:relative;flex:1;min-height:0;border:5px solid var(--o);border-radius:22px;overflow:hidden;box-shadow:0 5px 0 var(--o)}
+.mibg{position:absolute;inset:0;width:100%;height:100%}
+.mispot{position:absolute;width:clamp(44px,7vh,70px);height:clamp(16px,2.4vh,24px);transform:translate(-50%,-50%);border-radius:50%;background:rgba(255,255,255,.45);border:3px dashed rgba(138,90,43,.6)}
+.milayer{position:absolute;inset:0}
+.misinger{position:absolute;width:calc(clamp(62px,13vh,128px)*var(--z));aspect-ratio:1;transform:translate(-50%,-88%);border:0;background:none;padding:0;cursor:pointer}
+.misinger svg,.misinger .swpic{width:100%;height:100%;overflow:visible;transform-origin:50% 100%}
+.mistage.on .misinger:not(.asleep) svg,.mistage.on .misinger:not(.asleep) .swpic{animation:mibob var(--beat) ease-in-out infinite alternate}
+.misinger.sing svg,.misinger.sing .swpic{animation:misung .22s ease-out!important}
+.misinger.new svg,.misinger.new .swpic{animation:zpop .5s ease-out!important}
+.misinger.asleep{filter:saturate(.4) brightness(.85)}.misinger.asleep svg,.misinger.asleep .swpic{transform:rotate(-8deg) scaleY(.92)}
+.misinger b{position:absolute;right:0;top:0;font-size:30px;pointer-events:none}
+.misinger::after{content:'';position:absolute;left:18%;right:18%;bottom:2%;height:9%;border-radius:50%;background:rgba(0,0,0,.2);z-index:-1}
+@keyframes mibob{from{transform:translateY(0) scaleY(1)}to{transform:translateY(-5%) scaleY(1.03)}}
+@keyframes misung{0%{transform:scale(1)}40%{transform:scale(1.14,.9)}100%{transform:scale(1)}}
+.milights{position:absolute;inset:0;pointer-events:none;z-index:150}
+.minote{position:absolute;bottom:30%;font-size:40px;color:#fff;text-shadow:0 3px 0 var(--o);animation:minote 2.6s ease-out forwards}
+@keyframes minote{0%{opacity:0;transform:translateY(0)}15%{opacity:1}100%{opacity:0;transform:translateY(-220px) rotate(20deg)}}
+.mitabs{flex:none;display:flex;gap:4px;border-bottom:3px solid rgba(255,255,255,.25)}.mitabs .mstab{color:#e9dcff;height:52px}.mitabs .mstab.on{color:#ffd23f;border-bottom-color:#ffd23f}
+.swpick.mimon{background:#fff6d6}
+@media (orientation:portrait){#gStage.msq .mi .misinger{width:calc(clamp(56px,10vh,110px)*var(--z))}}
 .lbslot b{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);white-space:nowrap;background:#fff;border:3px solid var(--o);border-radius:12px;padding:0 8px;font:700 15px Fredoka,sans-serif;color:var(--o)}
 @keyframes lbbob{50%{transform:translateY(-6%)}}
 .slegg{width:54px;height:54px;margin:-27px 0 0 -27px;background:radial-gradient(circle at 35% 30%,#fff3d6,#ffa94d 45%,#f76707)}
@@ -3259,14 +3281,14 @@ function addStar(){gStars++;$('gStars').textContent='⭐ '+gStars}
 function celebrate(){chime();for(let i=0;i<14;i++){const s=document.createElement('span');s.className='confetti';s.textContent=pick(['🎉','⭐','🎈','💛','🌈']);s.style.left=(5+Math.random()*90)+'%';s.style.animationDelay=(Math.random()*.4)+'s';$('gArea').appendChild(s);setTimeout(()=>s.remove(),2600)}}
 const spr=(key,cls='')=>{const x=byKey(key);return `<svg class="${cls}" viewBox="0 0 120 120" aria-hidden="true"><use href="#sp-${x.isl.id}-${x.k}"/></svg>`};
 function renderG(){
-  const g=GAME[state.gId];gClear();$('gStage').classList.toggle('msq',g.id==='dShop');
+  const g=GAME[state.gId];gClear();$('gStage').classList.toggle('msq',g.id==='dShop'||g.id==='dMusic');
   $('gStage').style.background=`linear-gradient(${g.sky[0]},${g.sky[1]})`;
-  $('gName').innerHTML=`${g.name}<span>${g.hint}</span>`;$('gArea').innerHTML='';$('gArea').className='garea '+g.id+(PZ[g.id]?' pzarea':'')+(ZH[g.id]||WHY[g.id]||MIG[g.id]||g.id==='dBlocks'||g.id==='dSort'||g.id==='dFind'||g.id==='dAqua'||g.id==='dGnu'||g.id==='dMatch'||g.id==='dFeel'||g.id==='dSink'||g.id==='dMix'||g.id==='dDots'||g.id==='dShop'?' flat':'');$('gArea').style.background=ZH[g.id]||WHY[g.id]||MIG[g.id]||g.id==='dBlocks'||g.id==='dSort'||g.id==='dFind'||g.id==='dAqua'||g.id==='dGnu'||g.id==='dMatch'||g.id==='dFeel'||g.id==='dSink'||g.id==='dMix'||g.id==='dDots'||g.id==='dShop'?`linear-gradient(${g.sky[0]},${g.sky[1]})`:'';
+  $('gName').innerHTML=`${g.name}<span>${g.hint}</span>`;$('gArea').innerHTML='';$('gArea').className='garea '+g.id+(PZ[g.id]?' pzarea':'')+(ZH[g.id]||WHY[g.id]||MIG[g.id]||g.id==='dBlocks'||g.id==='dSort'||g.id==='dFind'||g.id==='dAqua'||g.id==='dGnu'||g.id==='dMatch'||g.id==='dFeel'||g.id==='dSink'||g.id==='dMix'||g.id==='dDots'||g.id==='dShop'||g.id==='dMusic'?' flat':'');$('gArea').style.background=ZH[g.id]||WHY[g.id]||MIG[g.id]||g.id==='dBlocks'||g.id==='dSort'||g.id==='dFind'||g.id==='dAqua'||g.id==='dGnu'||g.id==='dMatch'||g.id==='dFeel'||g.id==='dSink'||g.id==='dMix'||g.id==='dDots'||g.id==='dShop'||g.id==='dMusic'?`linear-gradient(${g.sky[0]},${g.sky[1]})`:'';
   if(PZ[g.id]){startPuzzle();return}
   if(ZH[g.id]){startZh();return}
   if(MIG[g.id]){startMig(g.id);return}
   if(WHY[g.id]){startWhy();return}
-  if(DF[g.id]){({dMonster:startMonster,dTrain:startTrain,dBlocks:startBlocks,dSort:startSort,dFind:startFind,dAqua:startAqua,dGnu:startGnu,dMatch:startMatch,dFeel:startFeel,dSink:startSink,dMix:startMix,dDots:startDots,dShop:startShop})[g.id]();return}
+  if(DF[g.id]){({dMonster:startMonster,dTrain:startTrain,dBlocks:startBlocks,dSort:startSort,dFind:startFind,dAqua:startAqua,dGnu:startGnu,dMatch:startMatch,dFeel:startFeel,dSink:startSink,dMix:startMix,dDots:startDots,dShop:startShop,dMusic:startMusic})[g.id]();return}
   ({gBubble:startBubbles,gPeek:startPeek,gShadow:startShadow,gPiano:startPiano,gMath:startMath,gABC:startABC,gRoll:startRoll})[g.id]();
 }
 /* Roll the Ball: push an animal ball along a track, level by level */
@@ -3701,6 +3723,7 @@ const DAILY=[
  {id:'dSink',name:'Sink or Float',ground:'#bfe9ff',edge:'#eef9ff',sky:['#9fdcff','#eef9ff'],pad:['#1aa0d8','#0b4f78'],hint:'Will it sink or float? Guess, then watch!'},
  {id:'dMix',name:'Mix Colours',ground:'#e3d7ff',edge:'#f7f3ff',sky:['#eadfff','#fff7fb'],pad:['#a566dd','#5a2a9a'],hint:'Tap two paints. What colour will you make?'},
  {id:'dDots',name:'Dot to Dot',ground:'#d7efff',edge:'#f4fbff',sky:['#cfe8ff','#f7fbff'],pad:['#3a4fa8','#1b2a6b'],hint:'Tap the numbers in order. What picture will it be?'},
+ {id:'dMusic',name:'Music Island',ground:'#e0a85a',edge:'#fff1c2',sky:['#ffb3d9','#ffe7a8'],pad:['#9b5de5','#5a2a9a'],hint:'Put singers on the stage and listen to the show!'},
  {id:'dShop',name:'Mod Shop',ground:'#dfe8f5',edge:'#f7faff',sky:['#e9f0fa','#f7faff'],pad:['#2f6fd6','#1b4a96'],hint:'Find a game, tap Download, then Play!'},
  {id:'dBlocks',name:'Block World',ground:'#86c45a',edge:'#c9e9a8',sky:['#8fd3ff','#dff5ff'],pad:['#6cc24a','#3f7a2a'],hint:'Pick a block or an animal, then tap the world.'}];
 const DF=Object.fromEntries(DAILY.map(g=>[g.id,g]));Object.assign(GAME,DF);
@@ -4241,6 +4264,99 @@ function swRun(){const S=ms.sw,w=SWS.find(x=>x.id===S.scene);if($('swRun'))retur
     if(b&&b.classList.contains('swrunner')){const a=swA(b.dataset.key);b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop');kidCall(a,.5);sayKid(a.n+'!');return}
     if(!b){const y=Math.max(w.ground,Math.min(.95,e.clientY/innerHeight));add(S.sel,y,true);const a=swA(S.sel);kidCall(a,.45);sayKid('One more '+a.n+'!')}});
   talk([{t:'Stampede! Everybody run!',lang:'en-US'},{t:'大家一起跑！',lang:'zh-CN'}])}
+/* ---------- Music Island: a concert stage. Put singing monsters (and any animal) on the stage; each one sings its own part of the same song, all in time. ---------- */
+function miStar(cx,cy,R,r,n=5){let p='';for(let i=0;i<n*2;i++){const a=-Math.PI/2+i*Math.PI/n,q=i%2?r:R;p+=(i?'L':'M')+(cx+Math.cos(a)*q).toFixed(1)+' '+(cy+Math.sin(a)*q).toFixed(1)}return p+'Z'}
+function miFuzz(cx,cy,rx,ry,n=18){let p='';for(let i=0;i<=n;i++){const a=i/n*Math.PI*2,b=(i+.5)/n*Math.PI*2;const x=cx+Math.cos(a)*rx,y=cy+Math.sin(a)*ry,qx=cx+Math.cos(b)*rx*1.12,qy=cy+Math.sin(b)*ry*1.12;p+=i?`Q${qx.toFixed(1)} ${qy.toFixed(1)} `:`M${x.toFixed(1)} ${y.toFixed(1)}`;if(i)p+=`${x.toFixed(1)} ${y.toFixed(1)}`}return p+'Z'}
+const MI_MON=[
+ {id:'boomba',n:'Boomba',zh:'砰砰',part:'drums',say:'Boomba plays the drums! Boom, boom!',
+  svg:()=>`<path d="M30 42l-8-20 18 10zM90 42l8-20-18 10z" fill="#9cc3ff"/><path d="M24 72l-14-16M96 72l14-16" stroke-width="6" stroke-linecap="round"/><circle cx="9" cy="54" r="6" fill="#ffd23f"/><circle cx="111" cy="54" r="6" fill="#ffd23f"/><ellipse cx="44" cy="108" rx="11" ry="6" fill="#2a5fbf"/><ellipse cx="76" cy="108" rx="11" ry="6" fill="#2a5fbf"/><ellipse cx="60" cy="70" rx="40" ry="38" fill="#3a86ff"/><ellipse cx="60" cy="86" rx="23" ry="15" fill="#ffe8c7"/><path d="M39 90l6 7 6-7 6 7 6-7 6 7 6-7 6 7" fill="none" stroke="#e63946" stroke-width="3"/>${eye(47,52,9)}${eye(73,52,9)}<path d="M50 67q10 9 20 0" fill="#7a1f2b" stroke-width="3"/>`},
+ {id:'tiktok',n:'Tik Tok',zh:'嘀嗒',part:'shaker',say:'Tik Tok shakes the maracas! Chick-a, chick-a!',
+  svg:()=>`<path d="M22 62l-6-8M98 62l6-8" stroke-width="5" stroke-linecap="round"/><ellipse cx="13" cy="44" rx="9" ry="12" fill="#ff8fab"/><ellipse cx="107" cy="44" rx="9" ry="12" fill="#57cc99"/><path d="M${miStar(60,68,46,25).slice(1)}" fill="#ffd23f"/>${eye(52,64,7)}${eye(68,64,7)}<path d="M53 77q7 6 14 0" fill="none" stroke-width="3"/><circle cx="46" cy="74" r="3.5" fill="#ff8fab" stroke="none"/><circle cx="74" cy="74" r="3.5" fill="#ff8fab" stroke="none"/>`},
+ {id:'grumble',n:'Grumble',zh:'咕噜',part:'bass',say:'Grumble sings the low bass. Bum, bum, bum!',
+  svg:()=>`<ellipse cx="42" cy="110" rx="12" ry="6" fill="#5a2a9a"/><ellipse cx="78" cy="110" rx="12" ry="6" fill="#5a2a9a"/><path d="${miFuzz(60,68,46,42,20)}" fill="#9b5de5"/><path d="M38 50q8-6 14 0M68 50q8-6 14 0" fill="none" stroke-width="3"/>${eye(45,56,6)}${eye(75,56,6)}<path d="M34 50h22M64 50h22" stroke="#9b5de5" stroke-width="7"/><path d="M40 76q20 18 40 0z" fill="#3b1260" stroke-width="3"/><path d="M48 78h6v5h-6zM66 78h6v5h-6z" fill="#fff" stroke-width="2"/>`},
+ {id:'twinkle',n:'Twinkle',zh:'闪闪',part:'bells',say:'Twinkle rings the bells. Ting, ting, ting!',
+  svg:()=>`<path d="M48 26L40 8M72 26l8-18" stroke-width="4"/><path d="M33 4h14l-2 10h-10zM73 4h14l-2 10h-10z" fill="#ffd23f" stroke-width="3"/><path d="M60 22l34 30-12 52H38L26 52z" fill="#ff8fd8"/><path d="M60 22l-12 30 12 52 12-52zM26 52h68" fill="none" stroke="#ffd1f0" stroke-width="3"/>${eye(50,58,7)}${eye(70,58,7)}<path d="M54 72q6 5 12 0" fill="none" stroke-width="3"/><path d="M40 104l-4 10h14M80 104l4 10H70" fill="none" stroke-width="4"/>`},
+ {id:'moonie',n:'Moonie',zh:'月月',part:'choir',say:'Moonie sings oooh, nice and soft.',
+  svg:()=>`<ellipse cx="44" cy="110" rx="10" ry="6" fill="#1b2a6b"/><ellipse cx="76" cy="110" rx="10" ry="6" fill="#1b2a6b"/><path d="M26 108q-6-60 34-66 40 6 34 66z" fill="#3a4fa8"/><path d="M40 36a26 26 0 1 0 44-16 20 20 0 1 1-44 16z" fill="#ffe36b"/><circle cx="36" cy="80" r="3" fill="#fff" stroke="none"/><circle cx="84" cy="92" r="3" fill="#fff" stroke="none"/><circle cx="78" cy="70" r="2" fill="#fff" stroke="none"/>${eye(50,66,7)}${eye(70,66,7)}<ellipse cx="60" cy="86" rx="7" ry="9" fill="#2b0f3a" stroke-width="3"/>`},
+ {id:'pipi',n:'Pipi',zh:'皮皮',part:'flute',say:'Pipi plays the tune on the flute!',
+  svg:()=>`<path d="M84 84q34-6 30-40-10 22-34 26z" fill="#ffb35c"/><path d="M100 60q8-4 10-12" fill="none" stroke="#fff" stroke-width="4"/><ellipse cx="46" cy="110" rx="10" ry="6" fill="#c2551a"/><ellipse cx="72" cy="110" rx="10" ry="6" fill="#c2551a"/><circle cx="60" cy="72" r="38" fill="#ff8c42"/><path d="M40 38l-6-18 16 10zM80 38l6-18-16 10z" fill="#ff8c42"/><ellipse cx="60" cy="84" rx="20" ry="16" fill="#ffe3c7" stroke="none"/>${eye(48,62,7)}${eye(72,62,7)}<path d="M30 84h38" stroke="#8a5a2b" stroke-width="7" stroke-linecap="round"/><path d="M38 84h1M46 84h1M54 84h1" stroke="#ffd23f" stroke-width="4" stroke-linecap="round"/>`},
+ {id:'clappy',n:'Clappy',zh:'啪啪',part:'claps',say:'Clappy claps along. Clap, clap!',
+  svg:()=>`<path d="M40 40V24M80 40V24" stroke-width="4"/>${eye(40,20,8)}${eye(80,20,8)}<path d="M30 70L12 46M90 70l18-24" stroke-width="6"/><path d="M4 44q4-22 22-14-6 4-4 10 6 0 6 8-14 8-24-4zM116 44q-4-22-22-14 6 4 4 10-6 0-6 8 14 8 24-4z" fill="#ff6b6b"/><path d="M40 106l-8 8M80 106l8 8M50 108l-2 8M70 108l2 8" stroke-width="5" stroke-linecap="round"/><ellipse cx="60" cy="78" rx="38" ry="30" fill="#e63946"/><path d="M46 84q14 12 28 0" fill="#7a1f2b" stroke-width="3"/><circle cx="40" cy="74" r="4" fill="#ffb3b3" stroke="none"/><circle cx="80" cy="74" r="4" fill="#ffb3b3" stroke="none"/>`},
+ {id:'strummy',n:'Strummy',zh:'叮咚',part:'ukulele',say:'Strummy strums the ukulele. Strum, strum!',
+  svg:()=>`<ellipse cx="44" cy="110" rx="11" ry="6" fill="#2a7a55"/><ellipse cx="76" cy="110" rx="11" ry="6" fill="#2a7a55"/><path d="M60 14c26 0 40 40 36 66-3 20-18 28-36 28s-33-8-36-28c-4-26 10-66 36-66z" fill="#57cc99"/><path d="M52 16l-4-10M68 16l4-10" stroke-width="4"/><circle cx="60" cy="44" r="15" fill="#fff"/><circle cx="62" cy="46" r="8" fill="${O}" stroke="none"/><circle cx="65" cy="42" r="3" fill="#fff" stroke="none"/><path d="M50 62q10 7 20 0" fill="none" stroke-width="3"/><path d="M86 70L104 46" stroke="#8a5a2b" stroke-width="7" stroke-linecap="round"/><ellipse cx="74" cy="84" rx="16" ry="13" fill="#c98a4b" transform="rotate(-35 74 84)"/><circle cx="74" cy="84" r="4" fill="${O}" stroke="none"/><path d="M30 84q20-6 36-2" fill="none" stroke-width="5"/>`}];
+const MI_SPOTS=[[42,80],[58,80],[25,77],[75,77],[37,61],[63,61],[17,62],[83,62],[42,46],[58,46],[27,48],[73,48]];
+const MI_BPM=96,MI_STEP=60/MI_BPM/4;
+const MI_CH=[[48,52,55],[45,48,52],[41,45,48],[43,47,50]];
+const MI_MEL=[[[0,72,4],[4,76,2],[6,79,2],[8,76,4],[12,74,4]],[[0,72,4],[4,69,4],[8,72,2],[10,76,2],[12,74,4]],[[0,77,4],[4,76,2],[6,74,2],[8,72,4],[12,69,4]],[[0,71,4],[4,74,4],[8,79,6],[14,76,2]]];
+const miHz=m=>440*2**((m-69)/12);
+let mi=null,miSave=[];try{miSave=JSON.parse(localStorage.getItem('ai-music')||'[]')||[]}catch(e){}
+const miLive=m=>mi===m&&state.gId==='dMusic'&&state.view==='g';
+function miStore(){try{localStorage.setItem('ai-music',JSON.stringify(mi.line.map(x=>x.k)))}catch(e){}}
+const miMon=k=>k.startsWith('m:')?MI_MON.find(x=>x.id===k.slice(2)):null;
+function miName(k){const m=miMon(k);return m?m.n:swN(k)}
+function miPic(k){const m=miMon(k);if(m)return `<svg viewBox="0 0 120 120" aria-hidden="true"><g stroke="${O}" stroke-width="4" stroke-linejoin="round">${m.svg()}</g></svg>`;return swPic(k)}
+function startMusic(){const first=!mi;mi={line:[],tab:mi?mi.tab:'mon',playing:false,step:0,next:0,timer:null,muted:{}};const m=mi;
+  $('gArea').innerHTML=`<div class="mi"><div class="mibar"><button class="lbmore" data-mi="play" id="miPlay">▶ Play</button><button class="lbback" data-mi="all">🎲 All monsters</button><button class="lbback" data-mi="clear">🧹 Clear</button></div>
+   <div class="mistage" id="miStage"><svg class="mibg" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">${miBg()}</svg><div class="milights" id="miLights"></div><div class="mispots" id="miSpots">${MI_SPOTS.map(([x,y],i)=>`<i class="mispot" style="left:${x}%;top:${y}%"></i>`).join('')}</div><div class="milayer" id="miLayer"></div><div class="lbsay swsay" id="lbSay"></div></div>
+   <div class="mitabs">${[['mon','🎵 Monsters'],['ani','🐾 Animals'],['real','📷 Real animals']].map(([k,t])=>`<button class="mstab${k===m.tab?' on':''}" data-mi="tab" data-k="${k}">${t}</button>`).join('')}</div><div class="swtray" id="miTray"></div></div>`;
+  if(!$('gArea').dataset.mi){$('gArea').dataset.mi=1;$('gArea').addEventListener('click',e=>{if(state.gId!=='dMusic')return;const b=e.target.closest('[data-mi]');if(b)miTap(b)})}
+  miTray();miSave.slice(0,12).forEach(k=>{try{if(miMon(k)||swR(k)||byKey(k))m.line.push({k})}catch(e){}});miDraw();
+  lbSay(first?'Welcome to Music Island! Tap a monster or an animal to put it on the stage. Each one sings a different part of the song!':'Music Island! Tap Play to start the show.');
+  if(m.line.length)gTimers.push(setTimeout(()=>{if(miLive(m)&&!m.playing)miPlay(true)},2500))}
+function miBg(){return `<defs><linearGradient id="misky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9ad0"/><stop offset=".5" stop-color="#ffc58f"/><stop offset="1" stop-color="#ffe7a8"/></linearGradient><radialGradient id="mispot" cx=".5" cy=".4"><stop offset="0" stop-color="#fff7d6"/><stop offset="1" stop-color="#f2cf8a"/></radialGradient></defs>
+  <rect width="1000" height="600" fill="url(#misky)"/><g stroke="${O}" stroke-width="5" stroke-linejoin="round"><circle cx="840" cy="90" r="46" fill="#fff3b0"/>${P.cloud(120,40,.7)}${P.cloud(560,20,.55)}
+  <path d="M0 250q250-20 500 0t500 0V600H0z" fill="#4cc9f0"/><path d="M60 290q30-10 60 0M800 300q30-10 60 0M300 270q30-10 60 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="500" cy="420" rx="480" ry="190" fill="#7cc85a"/><ellipse cx="500" cy="410" rx="430" ry="160" fill="#c98a4b"/>${[...Array(18).keys()].map(i=>{const a=Math.PI+i/17*Math.PI;return `<path d="M${(500+Math.cos(a)*430).toFixed(0)} ${(410+Math.sin(a)*160).toFixed(0)}L${(500+Math.cos(a)*395).toFixed(0)} ${(410+Math.sin(a)*140).toFixed(0)}" stroke="#8a5a2b" stroke-width="4"/>`}).join('')}
+  <ellipse cx="500" cy="400" rx="390" ry="135" fill="#e0a85a"/><ellipse cx="500" cy="395" rx="350" ry="115" fill="url(#mispot)"/>
+  ${P.palm(70,380,.7)}${P.palm(930,380,.7)}
+  ${[[160,250,'#ff595e'],[330,215,'#ffca3a'],[500,205,'#8ac926'],[670,215,'#1982c4'],[840,250,'#6a4c93']].map(([x,y,c])=>`<path d="M${x} ${y+40}v-40" stroke-width="6"/><circle cx="${x}" cy="${y}" r="14" fill="${c}"/>`).join('')}</g>`}
+function miTray(){const m=mi;let keys=m.tab==='mon'?MI_MON.map(x=>'m:'+x.id):m.tab==='real'?SW_REAL.map(r=>'r:'+r.id):[...new Set([...FRIENDLY,...ALL.filter(x=>x.isl.id==='spawn').map(x=>x.key)])];
+  $('miTray').innerHTML=keys.map(k=>`<button class="swpick${k.startsWith('m:')?' mimon':''}" data-mi="pick" data-key="${k}" aria-label="${miName(k)}">${miPic(k)}</button>`).join('')}
+function miDraw(pop){const m=mi;$('miLayer').innerHTML=m.line.map((x,i)=>{const [sx,sy]=MI_SPOTS[i],z=(.8+(sy-44)/36*.45).toFixed(2);return `<button class="misinger${m.muted[i]?' asleep':''}${pop===i?' new':''}${miMon(x.k)?'':' animal'}" data-mi="singer" data-i="${i}" style="left:${sx}%;top:${sy}%;--z:${z};z-index:${sy}" aria-label="${miName(x.k)}">${miPic(x.k)}<b>${m.muted[i]?'💤':''}</b></button>`}).join('');
+  $('miStage').style.setProperty('--beat',(60/MI_BPM)+'s');$('miStage').classList.toggle('on',m.playing)}
+function miAdd(k){const m=mi;if(m.line.length>=12){m.line.shift();const mu={};Object.keys(m.muted).forEach(i=>{if(+i>0)mu[i-1]=m.muted[i]});m.muted=mu}m.line.push({k});miStore();miDraw(m.line.length-1);
+  const mo=miMon(k);if(mo)lbSay(mo.say);else{const a=swA(k);kidCall(a,.45);lbSay(`${miName(k)} sings along!`)}
+  if(!m.playing)gTimers.push(setTimeout(()=>{if(miLive(m)&&!m.playing)miPlay(true)},mo?1800:1400))}
+function miTap(b){const m=mi;if(!m)return;const a=b.dataset.mi;
+  if(a==='tab'){softPop();m.tab=b.dataset.k;$('gArea').querySelectorAll('.mitabs .mstab').forEach(t=>t.classList.toggle('on',t===b));miTray();return}
+  if(a==='pick'){softPop();miAdd(b.dataset.key);return}
+  if(a==='singer'){const i=+b.dataset.i;m.muted[i]=!m.muted[i];softPop();miDraw();sayKid(m.muted[i]?miName(m.line[i].k)+' is taking a nap.':miName(m.line[i].k)+' is singing again!');return}
+  if(a==='play'){softPop();miPlay(!m.playing);return}
+  if(a==='all'){softPop();MI_MON.forEach(x=>{if(!m.line.some(y=>y.k==='m:'+x.id)&&m.line.length<12)m.line.push({k:'m:'+x.id})});miStore();miDraw();lbSay('All the monsters are on the stage! Let\'s sing!');if(!m.playing)gTimers.push(setTimeout(()=>{if(miLive(m)&&!m.playing)miPlay(true)},2200));return}
+  if(a==='clear'){softPop();m.line=[];m.muted={};miStore();miPlay(false);miDraw();sayKid('The stage is empty. Who will sing next?')}}
+function miPlay(on){const m=mi;if(on&&!m.line.length){lbSay('Put a singer on the stage first!');return}
+  m.playing=on;const b=$('miPlay');if(b)b.textContent=on?'⏸ Pause':'▶ Play';clearInterval(m.timer);
+  if(on&&audio()){ac.resume();m.step=0;m.next=ac.currentTime+.1;m.timer=setInterval(()=>{if(!miLive(m)){clearInterval(m.timer);return}while(m.next<ac.currentTime+.15){miSched(m.step,m.next);m.next+=MI_STEP;m.step++}},25);gTimers.push(m.timer)}
+  miDraw()}
+function miV(t,d,g,build){if(!kidSound)return;const out=env(t,d,g*kidSound);build(out)}
+function miOsc(type,hz,t,d,g,o={}){miV(t,d,g,out=>{let dest=out;if(o.lp){const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=o.lp;f.connect(out);dest=f}
+  const s=ac.createOscillator();s.type=type;s.frequency.setValueAtTime(hz,t);if(o.to)s.frequency.exponentialRampToValueAtTime(o.to,t+d);
+  if(o.vib){const l=ac.createOscillator(),lg=ac.createGain();l.frequency.value=5.5;lg.gain.value=hz*.012;l.connect(lg);lg.connect(s.frequency);l.start(t);l.stop(t+d+.05)}
+  s.connect(dest);s.start(t);s.stop(t+d+.05)})}
+function miNoise(t,d,g,type,f,q=1){miV(t,d,g,out=>{const fl=ac.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;fl.connect(out);const s=ac.createBufferSource();s.buffer=noiseBuf;s.connect(fl);s.start(t,Math.random());s.stop(t+d+.05)})}
+function miSing(i,t,ms=200){const m=mi;gTimers.push(setTimeout(()=>{if(!miLive(m))return;const el=$('miLayer')?.querySelector(`[data-i="${i}"]`);if(!el)return;el.classList.remove('sing');void el.offsetWidth;el.classList.add('sing')},Math.max(0,(t-ac.currentTime)*1000)))}
+function miSched(n,t){const m=mi,s=n%16,bar=Math.floor(n/16)%4,ch=MI_CH[bar];let animalN=0;
+  if(s===0&&Math.random()<.6){const L=$('miLights');if(L)gTimers.push(setTimeout(()=>{if(!L.isConnected)return;const e=document.createElement('span');e.className='minote';e.textContent=pick(['♪','♫','🎵','🎶']);e.style.left=(15+Math.random()*70)+'%';L.appendChild(e);setTimeout(()=>e.remove(),2600)},Math.max(0,(t-ac.currentTime)*1000)))}
+  m.line.forEach((x,i)=>{if(m.muted[i])return;const mo=miMon(x.k);
+    if(mo){const p=mo.part;
+      if(p==='drums'){if(s===0||s===8||(s===10&&bar%2)){miOsc('sine',150,t,.28,.9,{to:45});miSing(i,t,150)}if(s===4||s===12){miNoise(t,.16,.5,'bandpass',1800,.8);miOsc('triangle',190,t,.1,.3);miSing(i,t)}}
+      else if(p==='shaker'){if(s%2===0){miNoise(t,.05,s%4===0?.28:.16,'highpass',6500);if(s%4===0)miSing(i,t)}}
+      else if(p==='claps'){if(s===4||s===12||(bar===3&&(s===14||s===15))){[0,.012,.024].forEach(o=>miNoise(t+o,.09,.4,'bandpass',1300,1.2));miSing(i,t)}}
+      else if(p==='bass'){const nn={0:ch[0],6:ch[0],8:ch[0],12:ch[0]+7,14:ch[0]+12};if(nn[s]!=null){miOsc('sawtooth',miHz(nn[s]-12),t,.26,.55,{lp:520});miSing(i,t)}}
+      else if(p==='ukulele'){if(s===0||s===6||s===10){ch.forEach((c,j)=>miOsc('triangle',miHz(c+12),t+j*.018,.45,.22,{lp:2600}));miSing(i,t)}}
+      else if(p==='bells'){if(s%2===0){const seq=[0,1,2,1,0,1,2,1],c=ch[seq[(s/2)%8]]+24;miOsc('sine',miHz(c),t,.3,.18);if(s%4===0)miSing(i,t)}}
+      else if(p==='choir'){if(s===0){ch.forEach((c,j)=>{miV(t,MI_STEP*16*.95,.11,out=>{const o=ac.createOscillator();o.type='triangle';o.frequency.value=miHz(c+12);const f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=500;f.Q.value=1.4;const l=ac.createOscillator(),lg=ac.createGain();l.frequency.value=5;lg.gain.value=3;l.connect(lg);lg.connect(o.frequency);o.connect(f);f.connect(out);o.start(t);o.stop(t+MI_STEP*16);l.start(t);l.stop(t+MI_STEP*16)})});miSing(i,t,600)}}
+      else if(p==='flute'){const nt=MI_MEL[bar].find(q=>q[0]===s);if(nt){miOsc('triangle',miHz(nt[1]),t,nt[2]*MI_STEP*.95,.3,{vib:1,lp:3000});miSing(i,t)}}
+      return}
+    const a=swA(x.k),v=animalN++%4;let hz=0;
+    if(v===0&&(s===0||s===8))hz=miHz(ch[0]+12);
+    else if(v===1){const nt=MI_MEL[bar].find(q=>q[0]===s&&s>=8);if(nt)hz=miHz(nt[1]-12)}
+    else if(v===3&&(s===2||s===10))hz=miHz(ch[1]+12);
+    else if(v===3&&(s===6||s===14))hz=miHz(ch[2]+12);
+    if(v===2&&(s===4||s===12)){call(a,t,{gain:.35*kidSound,short:true});miSing(i,t);return}
+    if(hz){if(a.s)tone(a,hz,t,.32,.7*kidSound);miSing(i,t)}
+  })}
+MINI.dMusic=`<g stroke="${O}" stroke-width="5" stroke-linejoin="round"><ellipse cx="0" cy="-30" rx="150" ry="52" fill="#e0a85a"/><ellipse cx="0" cy="-34" rx="128" ry="40" fill="#fff1c2"/></g><g transform="translate(-118 -128) scale(.8)"><g stroke="${O}" stroke-width="4" stroke-linejoin="round">${MI_MON[0].svg()}</g></g><g transform="translate(-30 -142) scale(.75)"><g stroke="${O}" stroke-width="4" stroke-linejoin="round">${MI_MON[1].svg()}</g></g><g transform="translate(50 -128) scale(.8)"><g stroke="${O}" stroke-width="4" stroke-linejoin="round">${MI_MON[5].svg()}</g></g><text x="140" y="-120" font-size="44" text-anchor="middle" stroke="none">🎵</text><text x="-150" y="-110" font-size="36" text-anchor="middle" stroke="none">🎶</text>`;
 /* Lucky Blocks: the first small game in the shop */
 function startLucky(el){ms.lb={found:0,n:0};el.innerHTML=`<div class="lbbar"><button class="lbback" data-ms="back">◀ Shop</button><div class="lbcount" id="lbCnt"></div><button class="lbmore" data-ms="lbmore">🎁 More blocks</button></div><div class="lbsay" id="lbSay"></div><div class="lbfield" id="lbField"></div>`;
   lbFill();lbSay('Tap a lucky block. What will pop out?')}
