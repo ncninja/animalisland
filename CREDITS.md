@@ -177,3 +177,5 @@ Cut-outs (background removed) of these Wikimedia Commons photos. Each file page 
 - Wild dog: https://commons.wikimedia.org/wiki/File:African_wild_dog_lycaon_pictus.jpg
 - Wolf: https://commons.wikimedia.org/wiki/File:Canis_lupus_standing_in_snow.jpg
 - Yak: https://commons.wikimedia.org/wiki/File:Bos_grunniens_-_Syracuse_Zoo.jpg
+
+- Migration Map (ABC page): world outlines made from Natural Earth data (naturalearthdata.com), public domain. Old MacDonald Had a Farm is a traditional song (public domain).
