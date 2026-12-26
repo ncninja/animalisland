@@ -1247,6 +1247,9 @@ h1{font:700 clamp(34px,5.4vw,54px)/1.05 Fredoka,system-ui,sans-serif;letter-spac
 .sldot{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3d6,#ff922b 55%);border:3px solid var(--o);pointer-events:none;animation:zpop .5s ease-out backwards}
 .mga.slwig .mgsp{animation:wig .35s ease-in-out 3}
 .mga.slleap{transition:left 1.1s ease-in-out,top 1.1s cubic-bezier(.3,1.6,.6,1)}.mga.slleap .mgsp{animation:mgbreach 1.1s ease-in-out}
+.mga.pgslide{transition:left 1.2s cubic-bezier(.3,.9,.4,1),top 1s}.mga.pgslide .mgsp{animation:none;transform:rotate(80deg);transition:transform .35s}
+.mgpg .pgegg{width:56px;height:56px;margin:-28px 0 0 -28px;transition:left .9s ease-in-out,top .9s ease-in-out}
+.mga.pghud{transition:left 1.2s ease-in-out,top 1.2s ease-in-out}.mga.pghud .mgsp{animation:wig .4s ease-in-out 3,breathe 2.6s ease-in-out 1.2s infinite}
 .mgbadge{font:700 26px Fredoka,sans-serif;color:var(--o);background:var(--sun);border:4px solid var(--o);border-radius:18px;padding:6px 16px;box-shadow:0 4px 0 var(--o)}
 #award{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%) scale(.3);opacity:0;z-index:200;pointer-events:none;background:#fff8d6;border:6px solid var(--o);border-radius:30px;box-shadow:0 10px 0 var(--o),0 0 0 10px rgba(255,210,63,.5);padding:14px 34px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
 #award .awe{font-size:clamp(70px,13vh,120px);line-height:1;animation:wspin 1.6s ease-in-out}
@@ -2956,6 +2959,17 @@ EXTRA.animals.push({n:'Arctic tern',role:'call',s:{w:'sine',f:[1900,1500],d:.09,
 SPR.xtra.push(`<path d="M32 72L6 58l12 16-14 8z" fill="#e8eef4"/><path d="M52 62Q44 24 80 8q-8 30-4 52z" fill="#cfd9e4"/><ellipse cx="60" cy="72" rx="34" ry="15" fill="#fff"/><path d="M42 68Q30 36 60 14q-2 30 10 54z" fill="#e8eef4"/>
  <circle cx="88" cy="64" r="15" fill="#fff"/><path d="M74 60q12-18 29-6-13-1-29 6z" fill="#2b1d0e"/><path d="M101 66l17 5-17 4z" fill="#e63946"/>${eye(93,65,3.5)}<path d="M56 86l-3 9M66 87l-2 9" stroke="#e63946" stroke-width="4"/>`);
 const TERN='xtra:'+(EXTRA.animals.length-1);
+EXTRA.animals.push({n:'Emperor penguin',role:'call',s:{w:'sawtooth',f:[520,720,480],d:.32,r:2,g:.08,fl:['bandpass',1100,3]}});
+SPR.xtra.push(`<ellipse cx="47" cy="111" rx="12" ry="5" fill="#ff9f1c"/><ellipse cx="73" cy="111" rx="12" ry="5" fill="#ff9f1c"/><path d="M33 56q-16 20-10 40 9-6 13-22z" fill="#25283a"/><path d="M87 56q16 20 10 40-9-6-13-22z" fill="#25283a"/>
+ <path d="M60 10q-27 0-31 42-4 42 7 58h48q11-16 7-58-4-42-31-42z" fill="#25283a"/><path d="M60 42q-19 4-21 32-2 26 7 35h28q9-9 7-35-2-28-21-32z" fill="#fff"/><path d="M44 54q16-12 32 0-4 9-16 9t-16-9z" fill="#ffe08a" stroke="none"/>
+ <path d="M37 36q-7 12 3 18 7-8 3-19z" fill="#ffc43d"/><path d="M83 36q7 12-3 18-7-8-3-19z" fill="#ffc43d"/>${eye(50,30,5.5)}${eye(70,30,5.5)}<path d="M53 39q7 11 14 0-7-5-14 0z" fill="#ff9f1c"/><circle cx="44" cy="42" r="3.5" fill="#ff8fab" stroke="none" opacity=".8"/><circle cx="76" cy="42" r="3.5" fill="#ff8fab" stroke="none" opacity=".8"/>`);
+const EMPP='xtra:'+(EXTRA.animals.length-1);
+EXTRA.animals.push({n:'Penguin chick',role:'call',s:{w:'sine',f:[1600,2200,1700],d:.12,r:3,g:.05}});
+SPR.xtra.push(`<ellipse cx="50" cy="110" rx="9" ry="4" fill="#5a5f6e"/><ellipse cx="70" cy="110" rx="9" ry="4" fill="#5a5f6e"/><path d="M36 70q-14 12-10 26 8-4 12-14zM84 70q14 12 10 26-8-4-12-14z" fill="#a7adb8"/>
+ <path d="M60 52q-30 0-31 30 0 26 31 28 31-2 31-28-1-30-31-30z" fill="#b9bec7"/><path d="M34 92l-4 6 8-2M86 92l4 6-8-2M44 106l-2 6 6-3M76 106l2 6-6-3" fill="#b9bec7" stroke-width="3"/>
+ <circle cx="60" cy="40" r="25" fill="#2b2d3a"/><path d="M41 44q0-14 19-14t19 14q0 17-19 19-19-2-19-19z" fill="#fff"/><path d="M57 16q2-9 9-7M60 15q-4-8-10-6" fill="none" stroke-width="3"/>
+ ${eye(52,43,5.5)}${eye(68,43,5.5)}<path d="M56 51l4 5 4-5z" fill="#2b2d3a"/><circle cx="46" cy="53" r="3.5" fill="#ff8fab" stroke="none" opacity=".8"/><circle cx="74" cy="53" r="3.5" fill="#ff8fab" stroke="none" opacity=".8"/>`);
+const PCHICK='xtra:'+(EXTRA.animals.length-1);
 /* ---------- SPAWN EGG ISLAND characters: blocky friends built from little cubes ---------- */
 const VXK=.5;
 function vxSh(h,f){const n=parseInt(h.slice(1),16),t=f>1?255:0,a=f>1?f-1:1-f,m=v=>Math.round(v+(t-v)*a);return '#'+((1<<24)|(m(n>>16)<<16)|(m(n>>8&255)<<8)|m(n&255)).toString(16).slice(1)}
@@ -3111,7 +3125,7 @@ CAT_NAME.cold=['Caribou','Block Penguin','Block Polar Bear'];
 const CAT_POOL={farm:'farm',baby:'farm',pet:'farm',sea:'sea',sea2:'sea',wild:'wild',jungle:'wild',xtra:'wild',wx:'wild',ice:'cold',stone:'cold',safari:'safari',saf2:'safari',prehistoric:'dino',dn:'dino',dino2:'dino',fire:'magic',creepy:'spooky',hw:'spooky',holi:'holiday',veh:'vehicle',space:'space',alien:'space',cool:'robot'};
 CAT_POOL.spawn='farm';CAT_NAME.wild.push('Block Panda','Block Fox','Block Bee','Block Wolf','Block Rabbit','Block Frog','Block Parrot','Block Armadillo');CAT_NAME.safari.push('Block Wildebeest','Block Camel','Block Llama');CAT_NAME.sea.push('Block Turtle','Block Axolotl','Block Dolphin');CAT_NAME.dino=['Block Dino'];CAT_NAME.spooky=['Pumpkin Kid','Friendly Spider'];
 CAT_NAME.sea.push('Baby sea turtle');
-CAT_NAME.sea.push('Salmon','Red salmon');CAT_NAME.cold.push('Arctic tern');
+CAT_NAME.sea.push('Salmon','Red salmon');CAT_NAME.cold.push('Arctic tern');CAT_NAME.cold.push('Emperor penguin','Penguin chick');
 function catOf(key){if(typeof key==='string'&&key.startsWith('real:'))return 'real';const x=byKey(key);for(const [c,ns] of Object.entries(CAT_NAME))if(ns.includes(x.a.n))return c;return CAT_POOL[x.isl.id]||'wild'}
 const catKeys=c=>c==='real'?realKeys():ALL.map(x=>x.key).filter(k=>c==='all'||catOf(k)===c);
 let pkCat='all';
@@ -4832,7 +4846,7 @@ const WM_R=[
   say:'Siberian cranes fly from the cold north of Siberia to Poyang Lake in China for the winter.',zs:'白鹤从寒冷的西伯利亚飞到中国的鄱阳湖过冬。',q:'Which bird flies from Siberia to a lake in China?'},
  {id:'crab',key:()=>agKey('Crab'),n:'Red crab',zh:'圣诞岛红蟹',pin:[-10.5,105.6],pts:[[-14,100],[-8.5,110]],rt:1,ft:'Forest → sea, Christmas Island',km:'a walk of about one week',
   say:'On Christmas Island, millions of red crabs walk from the forest down to the sea, all at the same time. The roads turn red!',zs:'圣诞岛上几千万只红蟹一起从森林走到海边。',q:'Who walks from the forest to the sea, millions at a time?'},
- {id:'penguin',key:()=>agKey('Penguin'),n:'Emperor penguin',zh:'帝企鹅',pin:[-67,104],pts:[[-65.5,112],[-68,100],[-72,86]],rt:1,ft:'Sea → ice nursery, Antarctica',km:'about 100 km',
+ {id:'penguin',game:'jPenguin',key:()=>agKey('Penguin'),n:'Emperor penguin',zh:'帝企鹅',pin:[-67,104],pts:[[-65.5,112],[-68,100],[-72,86]],rt:1,ft:'Sea → ice nursery, Antarctica',km:'about 100 km',
   say:'Emperor penguins march in a long line across the ice, to the place where they lay their eggs.',zs:'帝企鹅排着长队走过冰面，去下蛋的地方。',q:'Who marches across the ice in a long line?'}];
 let wm=null,wmSeen={};try{wmSeen=JSON.parse(localStorage.getItem('ai-wmap')||'{}')||{}}catch(e){}
 const wmLive=s=>wm===s&&state.gId==='aMig'&&state.view==='g';
@@ -5488,6 +5502,8 @@ MIGJ.push({id:'jTurtle',name:'Sea Turtle Journey',ground:'#f3d9a4',edge:'#fff1d0
 MINI.jTurtle=`<path d="M-150 -20q80-60 150-20t150-20" fill="none" stroke="#1d7f8c" stroke-width="8" stroke-dasharray="14 10"/>${[[-150,-20,'🌿'],[-40,-50,'🌊'],[60,-40,'🏖️'],[150,-40,'🥚']].map(([x,y,e])=>`<text x="${x}" y="${y+12}" font-size="34" text-anchor="middle" stroke="none">${e}</text>`).join('')}<use href="#sp-sea2-0" x="-80" y="-150" width="100" height="100"/>${[[40,-112,50],[90,-100,44],[-130,-100,44]].map(([x,y,w])=>`<use href="#sp-${BABYT.replace(':','-')}" x="${x}" y="${y}" width="${w}" height="${w}"/>`).join('')}`;
 MIGJ.push({id:'jSalmon',name:'Salmon Journey',ground:'#7fc8a9',edge:'#d8f3e6',sky:['#c8ecff','#f0fbff'],pad:['#e85d4a','#a63a2d'],hint:'Swim home with the salmon, up the river and the waterfall!'});
 MINI.jSalmon=`<path d="M-150 -20q80-60 150-20t150-20" fill="none" stroke="#2a7f9e" stroke-width="8" stroke-dasharray="14 10"/>${[[-150,-20,'🥚'],[-40,-50,'🌊'],[60,-40,'💦'],[150,-40,'🏡']].map(([x,y,e])=>`<text x="${x}" y="${y+12}" font-size="34" text-anchor="middle" stroke="none">${e}</text>`).join('')}<use href="#sp-${SALMON.replace(':','-')}" x="-110" y="-140" width="100" height="100"/><use href="#sp-${REDSAL.replace(':','-')}" x="10" y="-130" width="90" height="90"/>`;
+MIGJ.push({id:'jPenguin',name:'Penguin March',ground:'#e7f4ff',edge:'#ffffff',sky:['#a9dcff','#f2fbff'],pad:['#3a4a7a','#25283a'],hint:'March across the ice with the emperor penguins!'});
+MINI.jPenguin=`<path d="M-150 -20q80-60 150-20t150-20" fill="none" stroke="#3a4a7a" stroke-width="8" stroke-dasharray="14 10"/>${[[-150,-20,'🐟'],[-40,-50,'🧊'],[60,-40,'🥚'],[150,-40,'🐣']].map(([x,y,e])=>`<text x="${x}" y="${y+12}" font-size="34" text-anchor="middle" stroke="none">${e}</text>`).join('')}<use href="#sp-${EMPP.replace(':','-')}" x="-110" y="-150" width="100" height="100"/><use href="#sp-${EMPP.replace(':','-')}" x="-20" y="-140" width="90" height="90"/><use href="#sp-${PCHICK.replace(':','-')}" x="60" y="-105" width="60" height="60"/>`;
 const MIG=Object.fromEntries(MIGJ.map(z=>[z.id,z]));Object.assign(GAME,MIG);
 const GNU='saf2:8',ZEB='safari:3';
 const MSTOP=[['🍼','Serengeti','Tanzania'],['💧','Grumeti River',''],['🌊','Mara River',''],['🌿','Masai Mara','Kenya']];
@@ -5932,6 +5948,74 @@ JRN.jSalmon={hero:SALMON,line:'#2a7f9e',bg:slBg,badge:'🏅 Salmon Hero!',
     const f=herd.querySelector('.mga');if(f){f.classList.remove('slwig');void f.offsetWidth;f.classList.add('slwig')}
     splash(`calc(${b.style.left})`,`calc(${b.style.top} - 12%)`,'🫧');snd({n:1,d:.12,fl:['lowpass',900,1]},0,.12,.4);snd({n:1,d:.12,fl:['lowpass',900,1]},.18,.12,.4);
     if(mg.count<4)migSay([['Swish, swish!','Wiggle that tail!','Deeper and deeper!'][mg.count-1]]);else migGood('What a cozy pebble nest!',true);return true}
+  return false}};
+/* Penguin March: emperor penguins march over the sea ice to their home, dads keep the eggs warm in a huddle, chicks hatch and mums find them by their song (uses JRN build/tap hooks) */
+function pgBg(kind){
+  const sky={sea:['#8fd3ff','#e6f7ff'],ice:['#8fd3ff','#eaf8ff'],colony:['#5a5f9f','#d9b8e0'],storm:['#8193b2','#d3dcea'],summer:['#7fd0ff','#f0fbff']}[kind]||['#8fd3ff','#eaf8ff'];
+  let s=`<defs><linearGradient id="mgsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient><linearGradient id="pgsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fa9d9"/><stop offset="1" stop-color="#1d4e89"/></linearGradient></defs><rect width="1000" height="460" fill="url(#mgsky)"/><g stroke="${O}" stroke-width="5" stroke-linejoin="round">`;
+  if(kind==='sea'){s+=`<rect x="-10" y="40" width="1020" height="440" fill="url(#pgsea)" stroke="none"/><g stroke="none" fill="#fff" opacity=".13"><path d="M300 40l-80 420h60l60-420zM560 40l-40 420h70l10-420zM760 40l20 420h60l-40-420z"/></g>`;
+    s+=`<path d="M-10 -10H1010V60l-40 18-50-12-60 20-70-14-60 16-80-18-70 22-60-16-70 14-60-20-80 18-60-12-70 16-50-14-60 18-50-10z" fill="#f4fbff"/><path d="M0 425q250-22 500 0t500 0V470H0z" fill="#8fa3b8"/><g class="mgscroll">`;
+    s+=[[200,300],[450,240],[640,330],[880,260],[1100,300],[1500,250]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="rgba(255,255,255,.5)" stroke-width="2"/><circle cx="${x+12}" cy="${y-22}" r="4" fill="rgba(255,255,255,.5)" stroke-width="2"/>`).join('');
+    return s+`</g></g>`}
+  if(kind==='colony'){s+=[[120,60],[260,110],[420,50],[820,70],[930,130],[360,150],[700,40],[540,120]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="#fff" stroke="none"/>`).join('');
+    s+=`<path d="M-20 120q260-80 520-10t540-40" fill="none" stroke="#7cf0b0" stroke-width="22" opacity=".45" stroke-linecap="round"/><path d="M-20 150q300-70 560 0t480-30" fill="none" stroke="#c38cff" stroke-width="12" opacity=".35" stroke-linecap="round"/><circle cx="860" cy="70" r="30" fill="#fff6c8"/>`}
+  else if(kind==='storm')s+=`${P.cloud(60,20,.9)}${P.cloud(420,0,1)}${P.cloud(780,30,.8)}`;
+  else s+=`<circle cx="860" cy="80" r="38" fill="#ffe36b"/>${P.cloud(140,40,.6)}${P.cloud(520,20,.5)}`;
+  const hz=kind==='summer'?290:240;
+  s+=`<path d="M-10 ${hz-8}l90-72 60 40 100-92 130 124z" fill="#e7eef7"/><path d="M600 ${hz-6}l110-102 70 60 80-50 160 92z" fill="#dbe7f3"/>`;
+  if(kind==='summer')s+=`<rect x="-10" y="220" width="1020" height="80" fill="#2f8fd8"/><path d="M60 250q20-10 40 0M380 262q20-10 40 0M700 248q20-10 40 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M150 236l40-14 50 14zM820 240l30-10 40 10z" fill="#fff" stroke-width="3"/>`;
+  s+=`<path d="M0 ${hz}q250-20 500 0t500 0V470H0z" fill="#f4fbff"/><g class="mgscroll">`;
+  for(let x=-100;x<2200;x+=260)s+=`<path d="M${x} ${hz+60+((x/260+3)%3)*50}q40-8 80 0" fill="none" stroke="#b8d8f0" stroke-width="5" stroke-linecap="round"/><path d="M${x+130} ${hz+40+((x/260+4)%3)*45}q30-24 60 0z" fill="#e6f2fc" stroke="#b8d8f0" stroke-width="3"/>`;
+  s+=`</g>`;
+  if(kind==='storm')s+=[0,1].map(k=>`<g stroke="none" fill="#fff" opacity=".85"><animateTransform attributeName="transform" type="translate" from="${k*40} -460" to="${k*40-90} 0" dur="${6+k*2}s" begin="-${k*3}s" repeatCount="indefinite"/>${[...Array(26).keys()].map(i=>`<circle cx="${(i*137)%1100}" cy="${(i*89)%920}" r="${4+(i%3)*2}"/>`).join('')}</g>`).join('');
+  return s+`</g>`}
+JRN.jPenguin={hero:EMPP,line:'#3a4a7a',bg:pgBg,badge:'🏅 Penguin Hero!',
+ stops:[['🐟','Sea'],['🧊','Sea Ice'],['🥚','Penguin Home'],['🐣','Chicks'],['🌊','Back to Sea']],
+ steps:[
+  {stop:0,bg:'sea',say:['This is Antarctica, at the very bottom of the world. It is the coldest place on Earth!','Emperor penguins are the biggest penguins of all. They are super swimmers, and they dive deep to catch fish.','Tap the fish to feed the hungry penguins.'],act:'pfish'},
+  {stop:1,bg:'ice',say:['Autumn is here, and the sea is freezing into thick ice.','The penguins hop out of the water and march across the ice to their home, where they lay their eggs. Some walk about one hundred kilometers!','Tap the March button to march.'],act:'pmarch'},
+  {stop:1,bg:'ice',say:['Penguins waddle slowly on their short legs. But they know a faster trick!','They lie down and slide on their tummies, pushing with their feet. Wheee!','Tap each penguin to slide.'],act:'pslide'},
+  {stop:2,bg:'colony',say:['We made it to the penguin home! Each mommy penguin lays one big egg.','Then she gives the egg to the daddy. He holds it on top of his feet, under a warm, cozy flap of tummy skin.','Tap each egg to pass it to the daddy. Gently!'],act:'pegg'},
+  {stop:2,bg:'storm',say:['Mommy goes back to the sea to eat. Daddy stays and keeps the egg warm for about two months!','Winter is very cold and windy. So the daddies snuggle close together in a big huddle, and they take turns in the warm middle.','Tap the penguins outside to bring them into the huddle.'],act:'phuddle'},
+  {stop:3,bg:'colony',say:['At last, the eggs start to crack!','A fluffy grey chick pops out. Daddy keeps the chick warm on his feet, too.','Tap each egg to help it hatch.'],act:'phatch'},
+  {stop:3,bg:'ice',say:['Mommy is back from the sea, with yummy fish for the baby!','There are so many penguins. How does she find her family? Every penguin has its very own song, and the family knows it!','Tap each mommy to sing. Listen to her chick sing back!'],act:'pcall'},
+  {stop:4,bg:'summer',say:['In summer, the chicks grow big and get waterproof feathers.','Then the ice breaks up, and they jump into the sea for their very first swim. Splash!','Emperor penguins make this big march every single year. You are a penguin hero!'],act:'end'}],
+ build(S,put,W){const st=$('gArea').querySelector('.mgstage');if(st)st.classList.add('mgpg');mg.put=put;const C=PCHICK,cls=(h,c)=>h.replace('class="mga"',`class="mga ${c}"`);
+  if(S.act==='pfish'){mg.wh=[[6,52],[38,60],[66,50]];return mg.wh.map(([x,y],i)=>cls(put(W,x,y,1,'pf'+i),'ttsw')).join('')+[[24,30],[54,28],[86,32],[26,84],[56,84],[86,80]].map(([x,y],i)=>`<button class="mgkrill" data-mg="k${i}" style="left:${x}%;top:${y}%" aria-label="Fish">🐟</button>`).join('')}
+  if(S.act==='pmarch'){$('mgBar').innerHTML=`<button class="zb mic ready" data-mg="pmarch">🐧 March!</button><div class="mgprog"><i id="mgProg"></i></div>`;return [...Array(7).keys()].map(i=>put(W,4+i*13,ttY(350+(i%2)*30),.85)).join('')}
+  if(S.act==='pslide')return [[4,300],[16,360],[4,420],[18,425]].map(([x,y],i)=>put(W,x,ttY(y),.95,'sl'+i)).join('');
+  if(S.act==='pegg'){const y=ttY(330),ey=ttY(410);mg.fam=[4,36,68];return mg.fam.map(x=>put(W,x,y,1.05)+put(W,x+14,y,1.1,'dad')).join('')+mg.fam.map((x,i)=>`<button class="ttegg pgegg" data-mg="e${i}" style="left:${x+4}%;top:${ey}%" aria-label="Egg"></button>`).join('')}
+  if(S.act==='phuddle'){mg.hd=[[33,370],[53,370],[38,420],[48,420]];return [[38,320],[48,320],[43,370]].map(([x,y])=>put(W,x,ttY(y),1)).join('')+[[4,300],[82,300],[6,420],[80,420]].map(([x,y],i)=>put(W,x,ttY(y),1,'hd'+i)).join('')}
+  if(S.act==='phatch'){const y=ttY(330),ey=ttY(408)-4;mg.fam=[6,38,70];return mg.fam.map(x=>put(W,x,y,1.1)).join('')+mg.fam.map((x,i)=>`<button class="ttegg pgegg" data-mg="h${i}" style="left:${x+4.5}%;top:${ey}%" aria-label="Egg"></button>`).join('')}
+  if(S.act==='pcall'){mg.fam=[4,32,60];return mg.fam.map((x,i)=>put(W,x,ttY(330),1)+cls(put(C,x+9,ttY(405),.65,'ch'+i),'baby')).join('')+[270,345,420].map((y,i)=>put(W,86,ttY(y),.9,'mm'+i)).join('')}
+  if(S.act==='end'){$('mgBar').innerHTML=`<div class="mgbadge">${this.badge}</div><button class="zb" data-mg="again">🔁 Go again</button>`;
+    return [4,34,64].map(x=>put(W,x,ttY(340),1.05)).join('')+[18,48,78].map(x=>cls(put(C,x,ttY(410),.75),'baby')).join('')}
+  return null},
+ tap(S,v,b,herd){const J=this,done=()=>{b.dataset.done=1;mg.count++},snd=(o,t=0,d=.1,g=.35)=>{if(audio()){ac.resume();one(o,ac.currentTime+.02+t,d,g,1)}},
+   bub=(txt,el)=>{const h=document.createElement('div');h.className='mghonk';h.textContent=txt;h.style.left=`calc(${el.style.left} + 5%)`;h.style.top=`calc(${el.style.top} - 16%)`;herd.appendChild(h);setTimeout(()=>h.remove(),1400)},
+   hop=el=>{if(!el)return;el.classList.remove('jump');void el.offsetWidth;el.classList.add('jump')},
+   later=(ms,f)=>gTimers.push(setTimeout(()=>{if(mg&&J.steps[mg.step]===S)f()},ms));
+  if(S.act==='pfish'&&v.startsWith('k')&&!b.dataset.done){done();const i=+v.slice(1)%3,[x,y]=mg.wh[i];b.style.left=(x+9)+'%';b.style.top=y+'%';b.classList.add('gone');
+    const w=herd.querySelector(`[data-mg="pf${i}"]`);later(600,()=>{hop(w);snd({w:'sine',f:[300,120]},0,.25,.4)});
+    if(mg.count<6)migSay([['Gulp!','Yum, fish!','Gulp, gulp!','Yummy!','More please!'][mg.count-1]]);else later(800,()=>migGood('Six fish! The penguins are full and strong for the long walk.',true));return true}
+  if(S.act==='pmarch'&&v==='pmarch'){mg.count++;$('mgProg').style.width=Math.min(100,mg.count*20)+'%';herd.classList.remove('step');void herd.offsetWidth;herd.classList.add('step');
+    const sc=document.querySelector('.mgscroll');if(sc)sc.setAttribute('transform',`translate(${-mg.count*110} 0)`);for(let i=0;i<4;i++)snd({n:1,d:.06,fl:['bandpass',1400,1]},i*.14,.06,.3);
+    if(mg.count===1)migSay(['March, march, march!']);else if(mg.count===3)migSay(['Waddle, waddle, waddle!']);
+    if(mg.count>=5){b.disabled=true;migGood('Look! Smooth, slippery ice ahead!',true)}return true}
+  if(S.act==='pslide'&&v.startsWith('sl')&&!b.dataset.done){done();b.classList.add('pgslide');b.style.left=(56+((mg.count-1)%2)*18)+'%';snd({n:1,d:.9,fl:['highpass',2500,1]},0,.9,.25);snd({w:'sine',f:[500,900]},0,.4,.2);
+    if(mg.count<4)migSay([['Wheee!','Slide, slide!','Zoom! Wheee!'][mg.count-1]]);else later(1100,()=>migGood('Wheee! Everybody slid on their tummies!',true));return true}
+  if(S.act==='pegg'&&v.startsWith('e')&&!b.dataset.done){done();const i=+v.slice(1);b.style.left=(mg.fam[i]+18)+'%';b.style.top=(parseFloat(b.style.top)-4)+'%';snd({w:'sine',f:[600,800]},0,.3,.2);
+    const ds=herd.querySelectorAll('[data-mg="dad"]');later(950,()=>{hop(ds[i]);bub('Got it!',ds[i])});
+    if(mg.count<3)migSay([['Gently, gently. Here you go, daddy!','Roll, roll, onto his feet!'][mg.count-1]]);else later(1100,()=>migGood('All the daddies have an egg on their feet. Keep it warm!',true));return true}
+  if(S.act==='phuddle'&&v.startsWith('hd')&&!b.dataset.done){done();const [x,y]=mg.hd[+v.slice(2)];b.classList.add('pghud');b.style.left=x+'%';b.style.top=ttY(y)+'%';snd({w:'sine',f:[400,600]},0,.3,.2);
+    if(mg.count<4)migSay([['Come in, come in! Snuggle up!','Cozy and warm!','Squeeze in close!'][mg.count-1]]);else later(1300,()=>migGood('Snuggle, snuggle! A big warm huddle. Now everybody is warm.',true));return true}
+  if(S.act==='phatch'&&v.startsWith('h')&&!b.dataset.done){done();b.classList.add('ttcrack');snd({n:1,d:.04,fl:['highpass',3000,1]},0,.04,.4);snd({n:1,d:.04,fl:['highpass',3000,1]},.2,.04,.4);
+    later(650,()=>{if(!b.isConnected)return;const x=parseFloat(b.style.left),y=parseFloat(b.style.top);herd.insertAdjacentHTML('beforeend',mg.put(PCHICK,x-3,y-6,.62).replace('class="mga"','class="mga baby"'));b.remove();snd({w:'sine',f:[1600,2200]},0,.15,.25)});
+    if(mg.count<3)migSay([['Crack! Hello, little chick!','Peep, peep! Another one!'][mg.count-1]]);else later(900,()=>migGood('Three fluffy chicks! Hello, little ones!',true));return true}
+  if(S.act==='pcall'&&v.startsWith('mm')&&!b.dataset.done){done();const i=+v.slice(2),c=herd.querySelector(`[data-mg="ch${i}"]`);bub('🎶',b);jrTone(i);
+    later(1000,()=>{if(c){bub('Peep! Peep!',c);hop(c)}snd({w:'sine',f:[1700,2300,1800]},0,.35,.2)});
+    later(1600,()=>{b.classList.add('pghud');b.style.left=(mg.fam[i]+16)+'%';b.style.top=ttY(330)+'%'});
+    if(mg.count<3)migSay([['Listen! The chick knows her song!','Mommy found her family!'][mg.count-1]]);else later(2400,()=>migGood('Every family is together again! Mommy feeds the chick yummy fish.',true));return true}
   return false}};
 function jrStep(J){
   const S=J.steps[mg.step],A=$('gArea');mg.busy=true;mg.count=0;
